@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   КАЗИНО НОЛЬ — основные стили
+   КАЗИНО НОЛЬ — основные стили (итоговая версия)
    ═══════════════════════════════════════════════════════════ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -459,6 +459,7 @@ body {
   align-items: start;
 }
 
+/* — Панель Маэстро — */
 .maestro-panel {
   position: sticky;
   top: 90px;
@@ -487,11 +488,23 @@ body {
 
 .maestro-panel:hover { border-color: var(--border-strong); }
 
+/* ═══ Маэстро: контейнер в хабе ═══ */
 .maestro-container {
   width: 100%;
   height: 300px;
   position: relative;
   margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maestro-container .maestro-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
 }
 
 .maestro-name {
@@ -761,9 +774,21 @@ body {
   min-height: calc(100vh - 120px);
 }
 
+/* ═══ Маэстро: контейнер в диалоге ═══ */
 .dialogue-maestro {
   width: 100%;
   height: 460px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialogue-maestro .maestro-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  display: block;
 }
 
 .dialogue-body {
@@ -877,9 +902,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.88);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(5, 2, 10, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   padding: 20px;
   animation: overlayFade 0.3s ease;
   overflow-y: auto;
@@ -1644,7 +1669,7 @@ body {
   }
 
   .maestro-container {
-    height: 160px;
+    height: 200px;
     margin: 0;
   }
 
@@ -1664,8 +1689,8 @@ body {
   }
 
   .dialogue-maestro {
-    height: 260px;
-    max-width: 200px;
+    height: 300px;
+    max-width: 240px;
     margin: 0 auto;
   }
 }
@@ -1737,6 +1762,15 @@ body {
   }
 
   .rules-link { margin-left: 0; }
+
+  .maestro-container {
+    height: 180px;
+  }
+
+  .dialogue-maestro {
+    height: 260px;
+    max-width: 200px;
+  }
 }
 
 @media (max-width: 420px) {
