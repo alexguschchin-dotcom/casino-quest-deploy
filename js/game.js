@@ -1,186 +1,195 @@
-/* ═══════════════════════════════════════════════════════
-   ЭТАЖ НОЛЬ — Логика игры
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   ЭТАЖ НОЛЬ — игровая логика
+   ═══════════════════════════════════════════════════════════ */
 
 (function () {
   'use strict';
 
-  // ═══════════ СОСТОЯНИЕ ═══════════
   const STATE = {
+    started: false,
+    finished: false,
+    balance: STARTING_BALANCE,
     favor: 50,
     currentRoomId: 1,
     completedRooms: [],
-    results: {},              // roomId -> { cost, win, mult, success }
-    dialogueChoices: {},      // dialogueId -> choiceIndex
-    chatViewers: [],          // имена зрителей
-    endingMod: null,          // 'self' | 'maestro'
-    roomOverrides: {},        // roomId -> кастомный task (от диалога)
-    started: false,
-    finished: false
+    results: {},
+    dialogueChoices: {},
+    chatViewers: [],
+    endingMod: null,
+    roomOverrides: {}
   };
 
-  // ═══════════ DOM ═══════════
   const $ = (id) => document.getElementById(id);
-  const screens = {
-    intro: $('screen-intro'),
-    hub: $('screen-hub'),
-    dialogue: $('screen-dialogue'),
-    room: $('screen-room'),
-    chat: $('screen-chat-pick'),
-    finale: $('screen-finale')
-  };
-
+  const SCREENS = ['intro', 'hub', 'dialogue', 'room', 'chat-pick', 'finale'];
   let currentDialogueId = null;
   let pendingRoomAfterDialogue = null;
 
-  // ═══════════ СОХРАНЕНИЕ ═══════════
+  // ═══════════════ УТИЛИТЫ ═══════════════
+
+  function formatMoney(n) {
+    return Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽';
+  }
+
   function saveState() {
-    try {
-      localStorage.setItem('etazh_nol_save', JSON.stringify(STATE));
-    } catch (e) {}
+    try { localStorage.setItem('etazh_nol_v2', JSON.stringify(STATE)); } catch (e) {}
   }
 
   function loadState() {
     try {
-      const raw = localStorage.getItem('etazh_nol_save');
+      const raw = localStorage.getItem('etazh_nol_v2');
       if (!raw) return false;
       const data = JSON.parse(raw);
       Object.assign(STATE, data);
       return STATE.started;
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
-  // ═══════════ УТИЛИТЫ ═══════════
   function showScreen(name) {
-    Object.values(screens).forEach(s => s.classList.remove('active'));
-    screens[name].classList.add('active');
-    window.scrollTo(0, 0);
+    const curtain = $('transitionCurtain');
+    curtain.classList.add('active');
+    setTimeout(() => {
+      SCREENS.forEach(s => {
+        const el = $('screen-' + s);
+        if (el) el.classList.toggle('active', s === name);
+      });
+      window.scrollTo(0, 0);
+      setTimeout(() => curtain.classList.remove('active'), 150);
+    }, 300);
   }
 
-  function updateFavorBar() {
-    const bar = $('favorBar');
-    const fill = $('favorFill');
-    const val = $('favorValue');
-    if (!bar) return;
+  function updateTopBars() {
+    const bb = $('balanceBar');
+    const fb = $('favorBar');
+    if (!bb || !fb) return;
 
-    if (STATE.started) bar.classList.remove('hidden');
-    else bar.classList.add('hidden');
+    if (STATE.started) { bb.classList.remove('hidden'); fb.classList.remove('hidden'); }
+    else { bb.classList.add('hidden'); fb.classList.add('hidden'); }
 
-    fill.style.width = Math.max(0, Math.min(100, STATE.favor)) + '%';
-    val.textContent = Math.round(STATE.favor);
+    // Баланс
+    $('balanceValue').textContent = formatMoney(STATE.balance);
+    const pct = Math.max(0, Math.min(100, (STATE.balance / STARTING_BALANCE) * 100));
+    const fill = $('balanceFill');
+    fill.style.width = pct + '%';
+    fill.classList.remove('warn', 'danger');
+    if (pct < 15) fill.classList.add('danger');
+    else if (pct < 40) fill.classList.add('warn');
 
-    // Цвет по уровню
-    if (STATE.favor >= 70) {
-      fill.style.background = 'linear-gradient(90deg, #f5c542, #ffdb6b)';
-    } else if (STATE.favor >= 40) {
-      fill.style.background = 'linear-gradient(90deg, #a8872e, #f5c542)';
-    } else {
-      fill.style.background = 'linear-gradient(90deg, #8a2be2, #a8872e)';
-    }
+    // Уважение
+    $('favorValue').textContent = Math.round(STATE.favor);
+    $('favorFill').style.width = STATE.favor + '%';
+  }
+
+  function animateBalance(delta) {
+    if (delta === 0) return;
+    const el = document.createElement('div');
+    el.className = 'floating-number ' + (delta > 0 ? 'gain' : 'loss');
+    el.textContent = (delta > 0 ? '+' : '') + formatMoney(delta);
+    el.style.right = '40px';
+    el.style.top = '120px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+
+  function animateFavor(delta) {
+    if (delta === 0) return;
+    const el = document.createElement('div');
+    el.className = 'floating-number ' + (delta > 0 ? 'favor-gain' : 'favor-loss');
+    el.textContent = (delta > 0 ? '+' : '') + delta + ' ✦';
+    el.style.right = '40px';
+    el.style.top = '180px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2000);
+  }
+
+  function changeBalance(delta) {
+    const old = STATE.balance;
+    STATE.balance = Math.max(0, STATE.balance + delta);
+    const real = STATE.balance - old;
+    animateBalance(real);
+    updateTopBars();
+    saveState();
   }
 
   function changeFavor(delta) {
+    if (delta === 0) return;
     STATE.favor = Math.max(0, Math.min(100, STATE.favor + delta));
-    updateFavorBar();
+    animateFavor(delta);
+    updateTopBars();
     saveState();
-
-    if (delta !== 0) {
-      const flash = document.createElement('div');
-      flash.textContent = (delta > 0 ? '+' : '') + delta + ' ✦';
-      flash.style.cssText = `
-        position: fixed; top: 80px; right: 40px; z-index: 4000;
-        font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 700;
-        color: ${delta > 0 ? '#f5c542' : '#ff4d4d'};
-        text-shadow: 0 0 20px currentColor;
-        pointer-events: none;
-        animation: fadeInUp 0.6s ease, fadeInUp 1.5s ease 0.6s reverse forwards;
-      `;
-      document.body.appendChild(flash);
-      setTimeout(() => flash.remove(), 2200);
-    }
-  }
-
-  function playSound(type) {
-    // Опционально: подключай Web Audio API здесь
   }
 
   function spawnGoldParticles() {
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 40; i++) {
       setTimeout(() => {
         const p = document.createElement('div');
-        p.className = 'gold-particle';
+        p.className = 'gold-particle' + (Math.random() > 0.5 ? ' diamond' : '');
         p.style.left = Math.random() * 100 + 'vw';
         p.style.top = '-20px';
-        p.style.animationDelay = Math.random() * 0.5 + 's';
+        p.style.animationDelay = Math.random() * 0.6 + 's';
+        p.style.animationDuration = (2 + Math.random() * 1.5) + 's';
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 2500);
-      }, i * 40);
+        setTimeout(() => p.remove(), 4000);
+      }, i * 30);
     }
   }
 
-  // ═══════════ ИНТРО ═══════════
+  // ═══════════════ ИНТРО ═══════════════
+
   function runIntro() {
     showScreen('intro');
-
     document.querySelectorAll('.intro-line').forEach(line => {
-      const delay = parseInt(line.dataset.delay);
+      const d = parseInt(line.dataset.delay);
       setTimeout(() => {
-        line.style.animationDelay = '0s';
         line.style.opacity = '1';
-        line.style.transform = 'translateY(0)';
-      }, delay);
+      }, d);
     });
-
     setTimeout(() => {
       const btn = $('introContinue');
       btn.classList.remove('hidden');
-      btn.addEventListener('click', startGame);
-    }, 8000);
+      btn.onclick = startGame;
+    }, 11000);
   }
 
   function startGame() {
     STATE.started = true;
     saveState();
+    updateTopBars();
     showScreen('hub');
-    updateFavorBar();
-    renderHub();
-    setMaestroSpeech('Двадцать комнат. Девяносто минут. Пройдёшь — получишь всё, что захочешь. Не пройдёшь — останешься здесь. Со мной.');
+    setTimeout(renderHub, 400);
+    setMaestroSpeech('Двадцать комнат. Девяносто минут. Баланс — один миллион. Пройдёшь — получишь всё. Не пройдёшь — останешься здесь.');
   }
 
-  // ═══════════ HUB ═══════════
+  // ═══════════════ HUB ═══════════════
+
   function renderHub() {
     mountMaestro('#maestroContainer');
-
-    const actHeader = $('actHeader');
     const grid = $('roomsGrid');
     grid.innerHTML = '';
 
-    // Определяем акт по текущей комнате
     const current = ROOMS.find(r => r.id === STATE.currentRoomId);
-    const currentAct = current ? current.act : 1;
-    actHeader.textContent = ACTS[currentAct] || ACTS[1];
+    const act = current ? current.act : 1;
+    const actData = ACTS[act];
+    $('actTitle').textContent = actData.num;
+    $('actSubtitle').textContent = actData.title;
 
     ROOMS.forEach(room => {
       const tile = document.createElement('div');
       tile.className = 'room-tile';
-      tile.dataset.id = room.id;
-
       const isDone = STATE.completedRooms.includes(room.id);
-      const isCurrent = room.id === STATE.currentRoomId;
       const isLocked = room.id > STATE.currentRoomId;
+      const isCurrent = room.id === STATE.currentRoomId && !isDone;
 
       if (isDone) tile.classList.add('done');
       else if (isLocked) tile.classList.add('locked');
-      else if (room.chatType) tile.classList.add('chat-room');
-      else if (room.isFinal) tile.classList.add('final-room');
+      else if (isCurrent) tile.classList.add('current');
 
+      if (room.chatType) tile.classList.add('chat-room');
       if (room.isFinal) tile.classList.add('final-room');
 
+      const diff = DIFFICULTY[room.difficulty];
       const num = document.createElement('div');
       num.className = 'room-num';
-      num.textContent = isDone ? '✓' : room.id;
+      num.textContent = isDone ? '✓' : String(room.id).padStart(2, '0');
 
       const name = document.createElement('div');
       name.className = 'room-name';
@@ -189,17 +198,21 @@
       tile.appendChild(num);
       tile.appendChild(name);
 
-      if (isCurrent && !isDone) {
-        tile.addEventListener('click', () => enterRoom(room));
+      if (!isDone && !room.isFinal) {
+        const badge = document.createElement('div');
+        badge.className = 'room-difficulty ' + diff.class;
+        badge.textContent = diff.label;
+        tile.appendChild(badge);
       }
+
+      if (isCurrent) tile.onclick = () => enterRoom(room);
 
       grid.appendChild(tile);
     });
 
-    // Кнопка сброса
     $('resetBtn').onclick = () => {
       if (confirm('Сбросить весь прогресс?')) {
-        localStorage.removeItem('etazh_nol_save');
+        localStorage.removeItem('etazh_nol_v2');
         location.reload();
       }
     };
@@ -209,74 +222,65 @@
     const el = $('maestroSpeech');
     if (!el) return;
     el.style.opacity = '0';
-    setTimeout(() => {
-      el.textContent = text;
-      el.style.opacity = '1';
-    }, 300);
+    setTimeout(() => { el.textContent = text; el.style.opacity = '1'; }, 300);
   }
 
-  // ═══════════ ВХОД В КОМНАТУ ═══════════
+  // ═══════════════ ВХОД В КОМНАТУ ═══════════════
+
   function enterRoom(room) {
-    // Сначала диалог, если есть
-    if (room.dialogueBefore) {
-      const dialogue = DIALOGUES[room.dialogueBefore];
-      if (dialogue) {
-        startDialogue(room.dialogueBefore, room);
-        return;
-      }
-    }
-
-    // Чат-выбор, если нужен
-    if (room.chatType) {
-      startChatPick(room);
+    if (room.isFinal) { showScreen('finale'); setTimeout(startFinale, 400); return; }
+    if (room.dialogueBefore && DIALOGUES[room.dialogueBefore]) {
+      startDialogue(room.dialogueBefore, room);
       return;
     }
-
-    // Финальная комната
-    if (room.isFinal) {
-      startFinale();
-      return;
-    }
-
-    // Обычная комната
+    if (room.chatType) { startChatPick(room); return; }
     renderRoom(room);
   }
 
-  // ═══════════ ДИАЛОГ ═══════════
+  // ═══════════════ ДИАЛОГ ═══════════════
+
   function startDialogue(dialogueId, room) {
     currentDialogueId = dialogueId;
     pendingRoomAfterDialogue = room;
-    const dialogue = DIALOGUES[dialogueId];
-    if (!dialogue) {
-      finishDialogue();
-      return;
-    }
+    const d = DIALOGUES[dialogueId];
+    if (!d) { finishDialogue(); return; }
 
     showScreen('dialogue');
-    mountMaestro('#dialogueMaestro');
-    setDialogueText(dialogue.text);
-    renderChoices(dialogue);
+    setTimeout(() => {
+      mountMaestro('#dialogueMaestro');
+      typeText(d.text, () => {
+        renderChoices(d);
+      });
+    }, 400);
   }
 
-  function setDialogueText(text) {
+  function typeText(text, onDone) {
     const el = $('dialogueText');
+    if (!el) return;
     el.textContent = '';
+    el.classList.remove('typed-done');
     let i = 0;
+    const speed = 20;
     const interval = setInterval(() => {
       el.textContent = text.slice(0, i);
       i++;
-      if (i > text.length) clearInterval(interval);
-    }, 18);
+      if (i > text.length) {
+        clearInterval(interval);
+        el.classList.add('typed-done');
+        if (onDone) onDone();
+      }
+    }, speed);
   }
 
   function renderChoices(dialogue) {
-    const container = $('dialogueChoices');
-    container.innerHTML = '';
-    $('dialogueContinue').classList.add('hidden');
+    const wrap = $('dialogueChoices');
+    wrap.innerHTML = '';
+    const cont = $('dialogueContinue');
+    cont.classList.add('hidden');
 
     if (!dialogue.choices) {
-      $('dialogueContinue').classList.remove('hidden');
-      $('dialogueContinue').onclick = finishDialogue;
+      cont.classList.remove('hidden');
+      cont.onclick = finishDialogue;
       return;
     }
 
@@ -284,31 +288,30 @@
       const btn = document.createElement('button');
       btn.className = 'dialogue-choice';
       btn.textContent = choice.text;
+      btn.style.animationDelay = (idx * 0.12) + 's';
       btn.onclick = () => selectChoice(dialogue, idx, choice);
-      container.appendChild(btn);
+      wrap.appendChild(btn);
     });
   }
 
   function selectChoice(dialogue, idx, choice) {
     STATE.dialogueChoices[currentDialogueId] = idx;
-    changeFavor(choice.favor || 0);
 
-    // Сохраняем override задания
-    if (choice.task && pendingRoomAfterDialogue) {
-      STATE.roomOverrides[pendingRoomAfterDialogue.id] = choice.task;
+    if (choice.favor) changeFavor(choice.favor);
+
+    if (choice.override && pendingRoomAfterDialogue) {
+      STATE.roomOverrides[pendingRoomAfterDialogue.id] = choice.override;
     }
-    if (choice.endingMod) {
-      STATE.endingMod = choice.endingMod;
-    }
+    if (choice.endingMod) STATE.endingMod = choice.endingMod;
 
     saveState();
 
-    // Показываем ответ
-    const container = $('dialogueChoices');
-    container.innerHTML = '';
-    setDialogueText(choice.reply || '...');
-    $('dialogueContinue').classList.remove('hidden');
-    $('dialogueContinue').onclick = finishDialogue;
+    $('dialogueChoices').innerHTML = '';
+    typeText(choice.reply || '...', () => {
+      const cont = $('dialogueContinue');
+      cont.classList.remove('hidden');
+      cont.onclick = finishDialogue;
+    });
   }
 
   function finishDialogue() {
@@ -316,138 +319,134 @@
     pendingRoomAfterDialogue = null;
     currentDialogueId = null;
 
-    if (!room) {
-      showScreen('hub');
-      return;
-    }
-
-    // Если это чат-комната, запускаем выбор
-    if (room.chatType) {
-      startChatPick(room);
-      return;
-    }
-
+    if (!room) { showScreen('hub'); setTimeout(renderHub, 400); return; }
+    if (room.chatType) { startChatPick(room); return; }
     renderRoom(room);
   }
 
-  // ═══════════ КОМНАТА ═══════════
+  // ═══════════════ КОМНАТА ═══════════════
+
+  function getEffectiveRoom(room) {
+    const o = STATE.roomOverrides[room.id];
+    if (o) {
+      return Object.assign({}, room, {
+        cost: o.cost !== undefined ? o.cost : room.cost,
+        targetMult: o.targetMult !== undefined ? o.targetMult : room.targetMult,
+        task: o.task || room.task
+      });
+    }
+    return room;
+  }
+
   function renderRoom(room) {
+    const eff = getEffectiveRoom(room);
     showScreen('room');
 
-    $('roomAct').textContent = ACTS[room.act] || '';
-    $('roomTitle').textContent = room.title;
-    $('roomLocation').textContent = room.location;
+    setTimeout(() => {
+      $('roomNumBig').textContent = String(eff.id).padStart(2, '0');
+      const diff = DIFFICULTY[eff.difficulty];
+      const diffEl = $('roomDiff');
+      diffEl.textContent = diff.label;
+      diffEl.className = 'room-diff ' + diff.class;
 
-    // Task — либо override от диалога, либо обычный
-    const override = STATE.roomOverrides[room.id];
-    $('roomTask').textContent = override || room.task;
-    $('roomHint').textContent = room.hint || '';
+      $('roomTitle').textContent = eff.title;
+      $('roomLocation').textContent = eff.location;
+      $('roomCost').textContent = formatMoney(eff.cost);
+      $('roomTask').textContent = eff.task;
+      $('roomTarget').textContent = 'x' + eff.targetMult + ' (нужно выиграть ' + formatMoney(eff.cost * eff.targetMult) + ')';
 
-    // Очищаем поля
-    $('costInput').value = '';
-    $('winInput').value = '';
-    $('multInput').value = '';
+      const winInput = $('winInput');
+      winInput.value = '';
+      $('roomPreview').textContent = '';
+      $('roomPreview').className = 'room-preview';
 
-    // Обработчики
-    $('costInput').oninput = updateMultiplier;
-    $('winInput').oninput = updateMultiplier;
+      winInput.oninput = () => {
+        const win = parseFloat(winInput.value) || 0;
+        const targetWin = eff.cost * eff.targetMult;
+        const preview = $('roomPreview');
+        if (win === 0) { preview.textContent = ''; preview.className = 'room-preview'; return; }
+        if (win >= targetWin) {
+          preview.textContent = '✓ ЦЕЛЬ ДОСТИГНУТА · +' + formatMoney(win - eff.cost);
+          preview.className = 'room-preview success';
+        } else {
+          preview.textContent = '✕ ЦЕЛЬ НЕ ДОСТИГНУТА · ' + formatMoney(win - eff.cost);
+          preview.className = 'room-preview fail';
+        }
+      };
 
-    $('btnSuccess').onclick = () => completeRoom(true);
-    $('btnFail').onclick = () => completeRoom(false);
+      $('btnConfirm').onclick = () => confirmRoom(eff);
+    }, 400);
   }
 
-  function updateMultiplier() {
-    const cost = parseFloat($('costInput').value) || 0;
+  function confirmRoom(room) {
     const win = parseFloat($('winInput').value) || 0;
-    if (cost > 0) {
-      $('multInput').value = (win / cost).toFixed(2);
-    } else {
-      $('multInput').value = '';
-    }
-  }
-
-  function completeRoom(success) {
-    const room = ROOMS.find(r => r.id === STATE.currentRoomId);
-    if (!room) return;
-
-    const cost = parseFloat($('costInput').value) || 0;
-    const win = parseFloat($('winInput').value) || 0;
-    const mult = cost > 0 ? win / cost : 0;
-
-    if (!cost || !win) {
-      alert('Заполни стоимость и выигрыш.');
+    if (win <= 0 && !confirm('Ты правда ничего не выиграл? Баланс уйдёт в минус на ' + formatMoney(room.cost) + '.')) {
       return;
     }
 
+    const targetWin = room.cost * room.targetMult;
+    const success = win >= targetWin;
+
     STATE.results[room.id] = {
-      cost, win, mult, success, title: room.title
+      cost: room.cost, win: win, mult: room.cost > 0 ? win / room.cost : 0,
+      success, title: room.title
     };
     STATE.completedRooms.push(room.id);
 
-    // Влияние на уважение (небольшое, за игру)
+    // Баланс
+    changeBalance(win - room.cost);
+
+    // Уважение
     if (success) {
-      // Победы повышают уважение, если игрок ставил много
-      if (mult >= 20) changeFavor(3);
-      else if (mult >= 50) changeFavor(5);
+      const bonusFavor = room.targetMult >= 60 ? 8 : room.targetMult >= 40 ? 5 : 3;
+      changeFavor(bonusFavor);
     } else {
-      // Провал — небольшой минус, но не критичный
-      changeFavor(-2);
+      changeFavor(-4);
     }
 
-    // Переход к следующей комнате
     STATE.currentRoomId = Math.min(20, room.id + 1);
-
     saveState();
     showResult(success, room);
   }
 
   function showResult(success, room) {
     const overlay = $('resultOverlay');
-    const content = $('resultContent');
-    const result = STATE.results[room.id];
+    const inner = $('resultInner');
+    const res = STATE.results[room.id];
 
-    content.className = 'result-content ' + (success ? 'win' : 'lose');
+    inner.className = 'result-inner ' + (success ? 'win' : 'lose');
 
-    let icon, title, subtitle;
-    if (success) {
-      icon = '✦';
-      title = 'ПОБЕДА';
-      subtitle = `Иксовка x${result.mult.toFixed(2)}`;
-      spawnGoldParticles();
-    } else {
-      icon = '✕';
-      title = 'ПРОВАЛ';
-      subtitle = 'Маэстро запомнит.';
-      document.body.classList.add('flash-red');
-      setTimeout(() => document.body.classList.remove('flash-red'), 500);
-    }
+    if (success) spawnGoldParticles();
+    else document.body.classList.add('flash-red') || setTimeout(() => document.body.classList.remove('flash-red'), 600);
 
-    content.innerHTML = `
-      <span class="result-icon">${icon}</span>
-      <h2 class="result-title">${title}</h2>
-      <p class="result-subtitle">${subtitle}</p>
-      <p class="result-favor">Уважение: ${Math.round(STATE.favor)} / 100</p>
-      <button class="btn-gold result-continue">ПРОДОЛЖИТЬ</button>
+    const balanceDelta = res.win - room.cost;
+    const sign = balanceDelta >= 0 ? '+' : '';
+
+    inner.innerHTML = `
+      <span class="result-icon">${success ? '✦' : '✕'}</span>
+      <h2 class="result-title">${success ? 'ПОБЕДА' : 'ПРОВАЛ'}</h2>
+      <div class="result-amount">${sign}${formatMoney(balanceDelta)}</div>
+      <div class="result-detail">
+        ${success
+          ? `Ты поймал x${res.mult.toFixed(2)}. Маэстро доволен.`
+          : `Ты поймал только x${res.mult.toFixed(2)}. Маэстро запомнит.`}
+      </div>
+      <div class="result-favor">УВАЖЕНИЕ: ${Math.round(STATE.favor)} / 100 · БАЛАНС: ${formatMoney(STATE.balance)}</div>
+      <button class="btn-gold" id="resultContinue">ПРОДОЛЖИТЬ</button>
     `;
 
     overlay.classList.remove('hidden');
-
-    content.querySelector('.result-continue').onclick = () => {
+    $('resultContinue').onclick = () => {
       overlay.classList.add('hidden');
-      if (STATE.currentRoomId > 20) {
-        // Всё пройдено
-        showScreen('hub');
-        renderHub();
-      } else {
-        showScreen('hub');
-        renderHub();
-      }
+      showScreen('hub');
+      setTimeout(renderHub, 400);
     };
   }
 
-  // ═══════════ ЧАТ-ВЫБОР ═══════════
+  // ═══════════════ ЧАТ-ВЫБОР ═══════════════
+
   function startChatPick(room) {
-    showScreen('chat');
+    showScreen('chat-pick');
 
     const titles = {
       slot: 'СЛОТ НА ВЫБОР ЗАЛА',
@@ -459,57 +458,65 @@
       slot: 'Маэстро приглашает зрителя. Назови ник — или доверься случаю. Слот выбирает он.',
       slot_and_bet: 'Случайный зритель выбирает и слот, и ставку. Это его право.',
       two_slots: 'Выбери зрителя. Пусть назовёт слот, в котором хочет увидеть х30.',
-      mirror: 'Голосование зрителя определит порядок: какой слот играем первым.'
+      mirror: 'Голос зрителя определит, какой слот играем первым.'
     };
 
-    $('chatPickTitle').textContent = titles[room.chatType] || 'ЗРИТЕЛЬ ИЗ ЗАЛА';
-    $('chatPickDesc').textContent = descs[room.chatType] || '';
+    setTimeout(() => {
+      $('chatPickTitle').textContent = titles[room.chatType] || 'ЗРИТЕЛЬ';
+      $('chatPickDesc').textContent = descs[room.chatType] || '';
+      $('chatPickResult').classList.add('hidden');
+      $('chatPickExtra').innerHTML = '';
+      $('chatPickContinue').classList.add('hidden');
+      $('chatPickRandomWrap').classList.remove('hidden');
+      $('chatPickManualWrap').classList.add('hidden');
+      $('randomPickBtn').disabled = false;
+      $('viewerNameInput').value = '';
 
-    $('chatPickRandom').classList.remove('hidden');
-    $('chatPickManual').classList.add('hidden');
-    $('randomResult').classList.add('hidden');
-    $('chatPickContinue').classList.add('hidden');
-    $('chatPickExtra').innerHTML = '';
-    $('viewerName').value = '';
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === 'random');
+        btn.onclick = () => {
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const isRand = btn.dataset.mode === 'random';
+          $('chatPickRandomWrap').classList.toggle('hidden', !isRand);
+          $('chatPickManualWrap').classList.toggle('hidden', isRand);
+        };
+      });
 
-    document.querySelectorAll('.mode-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.mode === 'random');
-      btn.onclick = () => {
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (btn.dataset.mode === 'random') {
-          $('chatPickRandom').classList.remove('hidden');
-          $('chatPickManual').classList.add('hidden');
-        } else {
-          $('chatPickRandom').classList.add('hidden');
-          $('chatPickManual').classList.remove('hidden');
+      $('randomPickBtn').onclick = () => {
+        const name = 'Зритель_' + Math.floor(Math.random() * 900 + 100);
+        pickViewer(name, room);
+      };
+
+      $('viewerNameInput').oninput = () => {
+        const v = $('viewerNameInput').value.trim();
+        $('randomPickBtn').disabled = v.length < 2;
+      };
+      $('viewerNameInput').onkeydown = (e) => {
+        if (e.key === 'Enter') {
+          const v = $('viewerNameInput').value.trim();
+          if (v.length >= 2) pickViewer(v, room);
         }
       };
-    });
 
-    $('randomPickBtn').onclick = () => {
-      const nickname = 'Зритель_' + Math.floor(Math.random() * 900 + 100);
-      showViewerPicked(nickname, room);
-    };
-
-    $('chatPickContinue').onclick = () => {
-      renderRoom(room);
-    };
+      $('chatPickContinue').onclick = () => renderRoom(room);
+    }, 400);
   }
 
-  function showViewerPicked(nickname, room) {
-    STATE.chatViewers.push(nickname);
+  function pickViewer(name, room) {
+    STATE.chatViewers.push(name);
     saveState();
 
-    const result = $('randomResult');
-    result.textContent = '✦ ' + nickname;
+    const result = $('chatPickResult');
+    result.textContent = '✦ ' + name;
     result.classList.remove('hidden');
 
-    // Дополнительные поля — слот и/или ставка
     const extra = $('chatPickExtra');
     extra.innerHTML = '';
 
-    if (room.chatType === 'slot' || room.chatType === 'slot_and_bet' || room.chatType === 'two_slots') {
+    const needsSlot = ['slot', 'slot_and_bet', 'two_slots', 'mirror'].includes(room.chatType);
+
+    if (needsSlot) {
       const label = document.createElement('label');
       label.textContent = 'Слот, который выбрал зритель';
       const input = document.createElement('input');
@@ -519,49 +526,37 @@
       extra.appendChild(label);
       extra.appendChild(input);
     }
-
     if (room.chatType === 'slot_and_bet') {
       const label = document.createElement('label');
       label.textContent = 'Ставка, которую выбрал зритель (₽)';
       const input = document.createElement('input');
       input.type = 'number';
-      input.placeholder = '200';
+      input.placeholder = '100';
       input.id = 'chatBetInput';
       extra.appendChild(label);
       extra.appendChild(input);
     }
 
-    if (room.chatType === 'mirror') {
-      const label = document.createElement('label');
-      label.textContent = 'Какой слот играем первым?';
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.placeholder = 'Название слота';
-      input.id = 'chatSlotInput';
-      extra.appendChild(label);
-      extra.appendChild(input);
-    }
-
-    $('chatPickContinue').classList.remove('hidden');
     $('randomPickBtn').disabled = true;
+    $('chatPickContinue').classList.remove('hidden');
   }
 
-  // ═══════════ ФИНАЛ ═══════════
+  // ═══════════════ ФИНАЛ ═══════════════
+
   function startFinale() {
-    showScreen('finale');
     $('finaleCodeHint').textContent = 'КОД: ' + FINAL_CODE;
     $('finaleEnding').classList.add('hidden');
-    $('codeInputWrap').classList.remove('hidden');
+    $('codeWrap').classList.remove('hidden');
     $('finaleText').classList.remove('hidden');
+    $('vault').classList.remove('open');
     $('codeInput').value = '';
 
     $('codeSubmit').onclick = () => {
-      const entered = $('codeInput').value.trim();
-      if (entered === FINAL_CODE) {
+      if ($('codeInput').value.trim() === FINAL_CODE) {
         openVault();
       } else {
         $('codeInput').classList.add('shake');
-        setTimeout(() => $('codeInput').classList.remove('shake'), 400);
+        setTimeout(() => $('codeInput').classList.remove('shake'), 500);
         $('codeInput').value = '';
       }
     };
@@ -569,31 +564,27 @@
 
   function openVault() {
     $('vault').classList.add('open');
-    $('codeInputWrap').classList.add('hidden');
+    $('codeWrap').classList.add('hidden');
     $('finaleText').classList.add('hidden');
     spawnGoldParticles();
-    setTimeout(showEnding, 1200);
-  }
-
-  function showEnding() {
-    const ending = determineEnding();
-    const endingEl = $('finaleEnding');
-    endingEl.classList.remove('hidden');
-    endingEl.innerHTML = ending;
-
-    // Отмечаем игру как завершённую
-    STATE.finished = true;
-    saveState();
+    setTimeout(() => {
+      const ending = determineEnding();
+      const el = $('finaleEnding');
+      el.innerHTML = ending;
+      el.classList.remove('hidden');
+      STATE.finished = true;
+      saveState();
+    }, 1400);
   }
 
   function determineEnding() {
     const favor = STATE.favor;
     const mod = STATE.endingMod;
 
-    let endingHTML = '';
+    let html = '';
 
     if (favor >= 80 || mod === 'maestro') {
-      endingHTML = `
+      html = `
         <h2>МАЭСТРО СВОБОДЕН</h2>
         <p>Сейф открывается. За ним — не деньги. За ним — <span class="gold">свет</span>. Утренний свет, которого Маэстро не видел сто лет.</p>
         <p>Он делает шаг. И ещё один. И вдруг — смеётся. Впервые за всё время, что ты его знал.</p>
@@ -602,7 +593,7 @@
         <p>Ты остаёшься с джекпотом и легендой, которую будут рассказывать в каждом казино мира.</p>
       `;
     } else if (favor >= 40) {
-      endingHTML = `
+      html = `
         <h2>ТЫ УШЁЛ С ДЕНЬГАМИ</h2>
         <p>Сейф открывается. Деньги. Много денег. Ты берёшь их.</p>
         <p>Маэстро стоит в стороне и улыбается — грустно, но искренне.</p>
@@ -610,52 +601,44 @@
         <p>Ты выходишь. За спиной закрывается дверь. Где-то в мире снова загорается вывеска «ЭТАЖ НОЛЬ». Но это уже не твоя история.</p>
       `;
     } else {
-      endingHTML = `
+      html = `
         <h2>ТЫ ЗАБРАЛ ВСЁ</h2>
         <p>Сейф открывается. Ты берёшь всё — деньги, фишки, что-то ещё, что блестит.</p>
         <p>Маэстро не смотрит. Он отвернулся.</p>
         <p class="gold">«Я знал», — говорит он тихо. — «С самого начала знал».</p>
-        <p>Ты выходишь. За спиной — тишина. Через минуту ты уже не помнишь его лица. Но где-то глубоко внутри — что-то ноет. Может, совесть. Может, что-то другое.</p>
+        <p>Ты выходишь. За спиной — тишина. Через минуту ты уже не помнишь его лица. Но где-то глубоко внутри — что-то ноет.</p>
       `;
     }
 
-    // Зрители
-    if (STATE.chatViewers.length > 0) {
-      endingHTML += `
-        <div class="viewers">
-          <strong>Зрители, участвовавшие в игре:</strong><br>
-          ${STATE.chatViewers.map(v => '✦ ' + v).join('<br>')}
-        </div>
-      `;
-    }
-
-    // Статистика
-    const totalRooms = STATE.completedRooms.length;
-    endingHTML += `
-      <div class="viewers">
-        <strong>Итог:</strong> пройдено ${totalRooms} из 20 комнат · Уважение: ${Math.round(STATE.favor)}/100
+    html += `
+      <div class="ending-stats">
+        <strong>Уважение Маэстро:</strong> ${Math.round(favor)}/100<br>
+        <strong>Итоговый баланс:</strong> ${formatMoney(STATE.balance)}<br>
+        <strong>Пройдено комнат:</strong> ${STATE.completedRooms.length} из 20
+        ${STATE.chatViewers.length > 0 ? '<br><strong>Зрители в игре:</strong> ' + STATE.chatViewers.join(', ') : ''}
       </div>
     `;
 
-    return endingHTML;
+    return html;
   }
 
-  // ═══════════ ИНИЦИАЛИЗАЦИЯ ═══════════
-  function init() {
-    const wasStarted = loadState();
+  // ═══════════════ ИНИЦИАЛИЗАЦИЯ ═══════════════
 
-    if (wasStarted && STATE.currentRoomId > 1) {
+  function init() {
+    spawnBgFloaters();
+    const started = loadState();
+    if (started && STATE.currentRoomId > 1) {
+      updateTopBars();
       showScreen('hub');
-      updateFavorBar();
-      renderHub();
-      setMaestroSpeech('Ты вернулся. Я знал.');
+      setTimeout(renderHub, 400);
     } else {
       runIntro();
     }
-
-    updateFavorBar();
   }
 
-  document.addEventListener('DOMContentLoaded', init);
-  if (document.readyState !== 'loading') init();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
 })();
