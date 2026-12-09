@@ -17,8 +17,7 @@
   const SCREENS = ['intro', 'hub', 'dialogue', 'finale'];
   let currentDialogueId = null;
   let pendingRoomAfterDialogue = null;
-  let currentChatRoom = null;
-  let currentRoomTemp = null;
+  let currentRoom = null;
 
   function formatMoney(n) {
     const sign = n < 0 ? '−' : '';
@@ -26,10 +25,10 @@
     return sign + abs.toLocaleString('ru-RU').replace(/,/g, ' ') + ' ₽';
   }
 
-  function saveState() { try { localStorage.setItem('kazino_nol_v1', JSON.stringify(STATE)); } catch (e) {} }
+  function saveState() { try { localStorage.setItem('kazino_nol_v2', JSON.stringify(STATE)); } catch (e) {} }
   function loadState() {
     try {
-      const raw = localStorage.getItem('kazino_nol_v1');
+      const raw = localStorage.getItem('kazino_nol_v2');
       if (!raw) return false;
       Object.assign(STATE, JSON.parse(raw));
       return STATE.started;
@@ -112,7 +111,6 @@
     }
   }
 
-  // ═══════════ ИНТРО ═══════════
   function runIntro() {
     showScreen('intro');
     document.querySelectorAll('.intro-line').forEach(line => {
@@ -134,7 +132,6 @@
     setMaestroSpeech('Двадцать комнат. Баланс — миллион. Каждая комната — реальное задание. Не подведи.');
   }
 
-  // ═══════════ HUB ═══════════
   function renderHub() {
     mountMaestro('#maestroContainer');
     const grid = $('roomsGrid');
@@ -189,10 +186,9 @@
       grid.appendChild(tile);
     });
 
-    // Прогресс кода
     const codeProgress = $('codeProgress');
     codeProgress.innerHTML = `
-      <div class="lbl">ЦИФРЫ КОДА (${STATE.collectedDigits.length}/4)</div>
+      <div class="lbl">ЦИФРЫ КОДА (${STATE.collectedDigits.filter(Boolean).length}/4)</div>
       <div class="digits">
         ${[0,1,2,3].map(i => {
           const d = STATE.collectedDigits[i] || '·';
@@ -203,7 +199,7 @@
 
     $('rulesOpenBtn').onclick = () => openModal('modalRules');
     $('resetBtn').onclick = () => {
-      if (confirm('Сбросить весь прогресс?')) { localStorage.removeItem('kazino_nol_v1'); location.reload(); }
+      if (confirm('Сбросить весь прогресс?')) { localStorage.removeItem('kazino_nol_v2'); location.reload(); }
     };
   }
 
@@ -214,7 +210,6 @@
     setTimeout(() => { el.textContent = text; el.style.opacity = '1'; }, 300);
   }
 
-  // ═══════════ ВХОД В КОМНАТУ ═══════════
   function enterRoom(room) {
     if (room.isFinal) { showScreen('finale'); setTimeout(startFinale, 400); return; }
     if (room.dialogueBefore && DIALOGUES[room.dialogueBefore]) { startDialogue(room.dialogueBefore, room); return; }
@@ -294,17 +289,14 @@
     if (o) return Object.assign({}, room, {
       cost: o.cost !== undefined ? o.cost : room.cost,
       targetWin: o.targetWin !== undefined ? o.targetWin : room.targetWin,
-      task: o.task || room.task,
-      targetHint: o.targetHint || room.targetHint,
-      isMultTarget: o.isMultTarget || room.isMultTarget,
-      targetMult: o.targetMult || room.targetMult
+      task: o.task || room.task
     });
     return room;
   }
 
   function renderRoom(room) {
     const eff = getEffectiveRoom(room);
-    currentRoomTemp = eff;
+    currentRoom = eff;
     showScreen('hub');
 
     setTimeout(() => {
@@ -316,23 +308,23 @@
 
       $('roomTitle').textContent = eff.title;
       $('roomLocation').textContent = eff.location;
+      $('roomSlot').textContent = eff.slot;
       $('roomCost').textContent = formatMoney(eff.cost);
       $('roomTask').textContent = eff.task;
 
+      let actionText = 'Бонус';
+      if (eff.action === 'spins') actionText = 'Спины';
+      else if (eff.action === 'table') actionText = 'Стол';
+      else if (eff.action === 'live') actionText = 'Live';
+      $('roomAction').textContent = actionText;
+
       const mult = (eff.targetWin / eff.cost).toFixed(2).replace(/\.00$/, '').replace(/\.0$/, '');
-      if (eff.isMultTarget && eff.targetMult) {
-        $('roomTarget').textContent = 'x' + eff.targetMult + ' в бонусе';
-      } else {
-        $('roomTarget').textContent = formatMoney(eff.targetWin) + ' (x' + mult + ')';
-      }
+      $('roomTarget').textContent = formatMoney(eff.targetWin) + ' (x' + mult + ')';
 
       // Подсказка от уважения
       const hint = $('roomHint');
-      if (STATE.favor >= 50 && eff.targetMult) {
-        hint.textContent = '✦ Маэстро шепчет: этот слот часто даёт x' + eff.targetMult + ' при удачной сессии.';
-        hint.style.display = 'block';
-      } else if (STATE.favor >= 50 && eff.cost) {
-        hint.textContent = '✦ Маэстро шепчет: играй спокойно, не гонись за максимумом.';
+      if (STATE.favor >= 50) {
+        hint.textContent = '✦ Маэстро: «Не гонись за максимумом. Просто верни своё — это уже победа».';
         hint.style.display = 'block';
       } else {
         hint.style.display = 'none';
@@ -342,53 +334,61 @@
       winInput.value = '';
       $('roomPreview').textContent = '';
       $('roomPreview').className = 'room-preview';
+      $('btnCheck').disabled = true;
 
       winInput.oninput = () => {
         const win = parseFloat(winInput.value) || 0;
         const preview = $('roomPreview');
-        if (win === 0) { preview.textContent = ''; preview.className = 'room-preview'; return; }
-        const profit = win - eff.cost;
-        if (win >= eff.targetWin) {
-          preview.textContent = '✓ ЦЕЛЬ ДОСТИГНУТА · прибыль ' + formatMoney(profit);
-          preview.className = 'room-preview success';
-        } else {
-          preview.textContent = '✕ ЦЕЛЬ НЕ ДОСТИГНУТА · убыток ' + formatMoney(profit);
-          preview.className = 'room-preview fail';
+        const btn = $('btnCheck');
+
+        if (winInput.value === '') {
+          preview.textContent = '';
+          preview.className = 'room-preview';
+          btn.disabled = true;
+          return;
         }
+
+        const diff2 = win - eff.targetWin;
+        if (win >= eff.targetWin) {
+          preview.textContent = '✓ ЦЕЛЬ ДОСТИГНУТА · +' + formatMoney(diff2) + ' сверх цели';
+          preview.className = 'room-preview positive';
+        } else {
+          preview.textContent = '✕ ЦЕЛИ НЕ ХВАТАЕТ · ' + formatMoney(diff2) + ' до цели';
+          preview.className = 'room-preview negative';
+        }
+        btn.disabled = false;
       };
 
-      $('btnConfirm').onclick = () => confirmRoom(eff, true);
-      $('btnFail').onclick = () => {
-        if (confirm('Отметить как провал?')) confirmRoom(eff, false);
+      $('btnCheck').onclick = () => checkResult(eff);
+      $('btnSkip').onclick = () => {
+        if (confirm('Пропустить задание и засчитать провал?')) {
+          winInput.value = '0';
+          checkResult(eff);
+        }
       };
 
       openModal('modalRoom');
     }, 300);
   }
 
-  function confirmRoom(room, success) {
-    let win = parseFloat($('winInput').value) || 0;
+  // ═══════════ АВТОПРОВЕРКА ═══════════
+  function checkResult(room) {
+    const win = parseFloat($('winInput').value) || 0;
+    const success = win >= room.targetWin;
+    const profit = win - room.cost;
 
-    if (success && win < room.targetWin) {
-      if (!confirm('Ты ввёл ' + formatMoney(win) + ', а цель — ' + formatMoney(room.targetWin) + '. Всё равно отметить как победу?')) return;
-    }
-    if (!success) win = win || 0;
+    closeModal('modalRoom');
 
-    // Второй шанс от уважения (при провале)
+    // Второй шанс — только при провале, favor >= 70, не использован
     if (!success && STATE.favor >= 70 && !STATE.secondChanceUsed) {
       if (confirm('✦ Маэстро вмешивается: «Я дам тебе второй шанс. Один раз. Сыграй ещё». Использовать?')) {
         STATE.secondChanceUsed = true;
         saveState();
-        closeModal('modalRoom');
         setMaestroSpeech('Второй шанс использован. Не подведи.');
         return;
       }
     }
 
-    closeModal('modalRoom');
-
-    // Результат
-    const profit = win - room.cost;
     STATE.results[room.id] = { cost: room.cost, win, targetWin: room.targetWin, profit, success, title: room.title };
     if (!STATE.completedRooms.includes(room.id)) STATE.completedRooms.push(room.id);
 
@@ -415,9 +415,8 @@
 
     // Цифра кода
     let digit = null;
-    if (room.digit && !STATE.collectedDigits.includes(room.digit)) {
-      // сохраняем в правильном порядке (по комнатам 5,10,15,19)
-      const expectedOrder = [4, 8, 2, 1];
+    if (room.digit) {
+      const expectedOrder = ['4', '8', '2', '1'];
       const idx = expectedOrder.indexOf(room.digit);
       if (idx >= 0 && !STATE.collectedDigits[idx]) {
         STATE.collectedDigits[idx] = room.digit;
@@ -428,10 +427,10 @@
     STATE.currentRoomId = Math.min(20, room.id + 1);
     saveState();
 
-    showResult(success, room, profit, viewerReward, digit);
+    showResult(success, room, profit, viewerReward, digit, win);
   }
 
-  function showResult(success, room, profit, viewerReward, digit) {
+  function showResult(success, room, profit, viewerReward, digit, win) {
     const overlay = $('resultOverlay');
     const inner = $('resultInner');
     inner.className = 'result-inner ' + (success ? 'win' : 'lose');
@@ -447,11 +446,21 @@
       extraHTML += `<div class="result-digit">✦ Маэстро шепчет цифру: ${digit}</div>`;
     }
 
+    let detail = '';
+    if (success) {
+      const over = win - room.targetWin;
+      detail = `Выигрыш ${formatMoney(win)} ≥ цели ${formatMoney(room.targetWin)}. ` +
+        (over > 0 ? `Сверх цели: ${formatMoney(over)}.` : `Точно в цель.`);
+    } else {
+      const short = room.targetWin - win;
+      detail = `Выигрыш ${formatMoney(win)} < цели ${formatMoney(room.targetWin)}. Не хватило ${formatMoney(short)}.`;
+    }
+
     inner.innerHTML = `
       <span class="result-icon">${success ? '✦' : '✕'}</span>
-      <h2 class="result-title">${success ? 'ПОБЕДА' : 'ПРОВАЛ'}</h2>
+      <h2 class="result-title">${success ? 'ЗАДАНИЕ ВЫПОЛНЕНО' : 'ЗАДАНИЕ ПРОВАЛЕНО'}</h2>
       <div class="result-amount">${sign}${formatMoney(profit)}</div>
-      <div class="result-detail">${success ? 'Хорошо. Маэстро доволен.' : 'Бывает. Маэстро запомнит.'}</div>
+      <div class="result-detail">${detail}</div>
       ${extraHTML}
       <div class="result-stats">УВАЖЕНИЕ ${Math.round(STATE.favor)}/100 · БАЛАНС ${formatMoney(STATE.balance)}</div>
       <button class="btn-gold" id="resultContinue">ПРОДОЛЖИТЬ</button>
@@ -466,15 +475,14 @@
 
   // ═══════════ ЧАТ ═══════════
   function startChatPick(room) {
-    currentChatRoom = room;
     showScreen('hub');
     setTimeout(() => {
       const titles = { slot: 'СЛОТ НА ВЫБОР ЗАЛА', slot_and_bet: 'ЗРИТЕЛЬ РЕШАЕТ', two_slots: 'ДВА СЛОТА', mirror: 'ЗЕРКАЛА' };
       const descs = {
-        slot: 'Маэстро приглашает зрителя. Введи ник — или выбери случайного. Слот и ставку определит он.',
-        slot_and_bet: 'Зритель выбирает слот и ставку. Его выбор — закон.',
+        slot: 'Маэстро приглашает зрителя. Введи ник — или выбери случайного. Слот определит он.',
+        slot_and_bet: 'Зритель выбирает слот. Его выбор — закон.',
         two_slots: 'Выбери зрителя. Пусть назовёт слот, в котором хочет увидеть x2.',
-        mirror: 'Зритель выбирает, какой слот играем первым.'
+        mirror: 'Зритель выбирает, какой слот играем.'
       };
       $('chatTitle').textContent = titles[room.chatType] || 'ЗРИТЕЛЬ';
       $('chatDesc').textContent = descs[room.chatType] || '';
@@ -485,7 +493,6 @@
       $('viewerSubmit').disabled = true;
       $('viewerRandom').disabled = false;
       $('viewerNameInput').disabled = false;
-      $('viewerSubmit').disabled = false;
 
       $('viewerNameInput').oninput = () => {
         $('viewerSubmit').disabled = $('viewerNameInput').value.trim().length < 2;
@@ -522,25 +529,13 @@
     const extra = $('chatPickExtra');
     extra.innerHTML = '';
 
-    const needsSlot = ['slot', 'slot_and_bet', 'two_slots', 'mirror'].includes(room.chatType);
-    if (needsSlot) {
-      const label = document.createElement('label');
-      label.textContent = 'Слот, который выбрал зритель';
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.placeholder = 'Sweet Bonanza / Gates of Olympus / ...';
-      extra.appendChild(label);
-      extra.appendChild(input);
-    }
-    if (room.chatType === 'slot_and_bet') {
-      const label = document.createElement('label');
-      label.textContent = 'Ставка зрителя (₽)';
-      const input = document.createElement('input');
-      input.type = 'number';
-      input.placeholder = '100';
-      extra.appendChild(label);
-      extra.appendChild(input);
-    }
+    const label = document.createElement('label');
+    label.textContent = 'Слот, который выбрал зритель';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Sweet Bonanza / Gates of Olympus / ...';
+    extra.appendChild(label);
+    extra.appendChild(input);
 
     $('viewerNameInput').disabled = true;
     $('viewerSubmit').disabled = true;
@@ -550,7 +545,7 @@
 
   // ═══════════ ФИНАЛ ═══════════
   function startFinale() {
-    const hint = STATE.collectedDigits.length === 4
+    const hint = STATE.collectedDigits.filter(Boolean).length === 4
       ? 'КОД: ' + STATE.collectedDigits.join('')
       : 'Не все цифры собраны. Попробуй угадать.';
     $('finaleCodeHint').textContent = hint;
@@ -620,21 +615,21 @@
 
     const totalViewerRewards = Object.values(STATE.viewerRewards).reduce((a, b) => a + b, 0);
     const viewerList = Object.entries(STATE.viewerRewards).map(([name, sum]) => `${name} — ${formatMoney(sum)}`).join('<br>');
+    const totalProfit = STATE.balance - STARTING_BALANCE;
 
     html += `
       <div class="ending-stats">
         <strong>Уважение Маэстро:</strong> ${Math.round(favor)}/100<br>
         <strong>Итоговый баланс:</strong> ${formatMoney(STATE.balance)}<br>
-        <strong>Прибыль/убыток:</strong> ${formatMoney(STATE.balance - STARTING_BALANCE)}<br>
+        <strong>Прибыль/убыток:</strong> ${(totalProfit >= 0 ? '+' : '') + formatMoney(totalProfit)}<br>
         <strong>Пройдено комнат:</strong> ${STATE.completedRooms.length} из 20<br>
-        <strong>Цифры кода:</strong> ${STATE.collectedDigits.length}/4 (${STATE.collectedDigits.join('') || '—'})
+        <strong>Цифры кода:</strong> ${STATE.collectedDigits.filter(Boolean).length}/4 (${STATE.collectedDigits.join('') || '—'})
         ${totalViewerRewards > 0 ? '<br><br><strong>Награды зрителям:</strong><br>' + viewerList : ''}
       </div>
     `;
     return html;
   }
 
-  // ═══════════ INIT ═══════════
   function init() {
     spawnBgFloaters();
     document.querySelectorAll('[data-close]').forEach(btn => {
