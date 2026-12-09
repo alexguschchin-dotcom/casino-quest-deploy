@@ -127,25 +127,23 @@
 
   </div>
 
-  <!-- МОДАЛКА ПРАВИЛ -->
   <div id="modalRules" class="modal-overlay hidden">
     <div class="modal-box modal-rules-box">
       <button class="modal-close" data-close="modalRules">✕</button>
       <h2 class="modal-title">КАК ПРОЙТИ КАЗИНО НОЛЬ</h2>
       <div class="rules-list">
-        <div class="rule"><span class="rule-num">01</span><div><strong>Баланс 1 000 000 ₽</strong> — твой капитал. Каждая комната — реальное задание в казино. Стоимость бонуса списывается с баланса, выигрыш зачисляется обратно. В конце квеста разница — твоя прибыль или убыток.</div></div>
-        <div class="rule"><span class="rule-num">02</span><div><strong>Типы заданий разные:</strong> окупить бонус, поймать x, N спинов, конкретный слот, рулетка, блэкджек. Читай задание внимательно — цель отличается.</div></div>
-        <div class="rule"><span class="rule-num">03</span><div><strong>Уважение (0–100)</strong> — растёт от честных ответов и хорошей игры. При уважении <span class="gold">≥70</span> Маэстро даёт <strong>второй шанс</strong> на провал (1 раз). При <span class="gold">≥50</span> — подсказки слотов. Влияет на награду зрителям и финал.</div></div>
-        <div class="rule"><span class="rule-num">04</span><div><strong>Награда зрителю.</strong> Если в комнате выбирал зритель, и бонус окупился — он получает 5 000 ₽ (при уважении ≥50), 3 000 ₽ (≥30), 2 000 ₽ (&lt;30).</div></div>
-        <div class="rule"><span class="rule-num">05</span><div><strong>Диалоги меняют задания.</strong> В 12 комнатах перед заданием — диалог. Твой ответ меняет стоимость, цель, слот и уважение.</div></div>
+        <div class="rule"><span class="rule-num">01</span><div><strong>Баланс 1 000 000 ₽</strong> — твой капитал. В каждой комнате указана стоимость бонуса/сессии. Она списывается с баланса. Выигрыш зачисляется обратно. В конце квеста разница = твоя прибыль или убыток.</div></div>
+        <div class="rule"><span class="rule-num">02</span><div><strong>Цель комнаты</strong> — сумма, которую нужно выиграть. Если твой выигрыш ≥ цели → <span class="gold">победа</span>. Если меньше → <span class="red">провал</span>. Система считает автоматически, сам решать не можешь.</div></div>
+        <div class="rule"><span class="rule-num">03</span><div><strong>Уважение (0–100).</strong> Растёт от честных ответов и хорошей игры. При <span class="gold">≥ 70</span> — <strong>второй шанс</strong> (один раз за квест): при провале можно переиграть. При <span class="gold">≥ 50</span> — Маэстро даёт подсказку к заданию.</div></div>
+        <div class="rule"><span class="rule-num">04</span><div><strong>Награда зрителю.</strong> Если в комнате выбирал зритель, и задание выполнено — он получает <strong>5 000 ₽</strong> (уважение ≥50), <strong>3 000 ₽</strong> (≥30), <strong>2 000 ₽</strong> (ниже).</div></div>
+        <div class="rule"><span class="rule-num">05</span><div><strong>Диалоги меняют задания.</strong> В 12 комнатах перед заданием — разговор с Маэстро. Твой ответ меняет стоимость, цель и уважение.</div></div>
         <div class="rule"><span class="rule-num">06</span><div><strong>Цифры кода.</strong> После комнат 5, 10, 15, 19 Маэстро шепчет по одной цифре. Собери все 4 — введёшь в финале.</div></div>
-        <div class="rule"><span class="rule-num">07</span><div><strong>Три концовки</strong> зависят от уважения и последнего выбора. Пройди — узнаешь.</div></div>
+        <div class="rule"><span class="rule-num">07</span><div><strong>Три концовки</strong> зависят от уважения и последнего выбора.</div></div>
       </div>
       <button class="btn-gold btn-large" data-close="modalRules">ПОНЯТНО</button>
     </div>
   </div>
 
-  <!-- МОДАЛКА КОМНАТЫ -->
   <div id="modalRoom" class="modal-overlay hidden">
     <div class="modal-box modal-room-box">
       <div class="room-header">
@@ -157,9 +155,23 @@
         <div class="room-diff" id="roomDiff"></div>
       </div>
 
-      <div class="room-cost-row">
-        <div><div class="lbl">СТОИМОСТЬ БОНУСА</div><div class="val" id="roomCost">—</div></div>
-        <div><div class="lbl">ЦЕЛЬ</div><div class="val gold" id="roomTarget">—</div></div>
+      <div class="room-info-grid">
+        <div class="info-cell">
+          <div class="lbl">СЛОТ</div>
+          <div class="val" id="roomSlot">—</div>
+        </div>
+        <div class="info-cell">
+          <div class="lbl">ДЕЙСТВИЕ</div>
+          <div class="val" id="roomAction">—</div>
+        </div>
+        <div class="info-cell">
+          <div class="lbl">СТОИМОСТЬ</div>
+          <div class="val gold" id="roomCost">—</div>
+        </div>
+        <div class="info-cell">
+          <div class="lbl">ЦЕЛЬ</div>
+          <div class="val gold" id="roomTarget">—</div>
+        </div>
       </div>
 
       <div class="room-task-block">
@@ -168,24 +180,23 @@
         <div class="room-hint" id="roomHint"></div>
       </div>
 
-      <label class="input-lbl">Сколько ты выиграл с этого задания?</label>
-      <input type="number" id="winInput" placeholder="0" min="0">
+      <label class="input-lbl">Введи выигрыш с этого задания (₽)</label>
+      <input type="number" id="winInput" placeholder="0" min="0" autocomplete="off">
       <div class="room-preview" id="roomPreview"></div>
 
       <div class="room-btn-row">
-        <button class="btn-ghost" id="btnFail">✕ ПРОВАЛ</button>
-        <button class="btn-success" id="btnConfirm">✓ ПОДТВЕРДИТЬ</button>
+        <button class="btn-success" id="btnCheck" disabled>ПРОВЕРИТЬ РЕЗУЛЬТАТ</button>
       </div>
+      <button class="btn-ghost btn-skip" id="btnSkip">Пропустить (засчитать провал)</button>
     </div>
   </div>
 
-  <!-- МОДАЛКА ЧАТ-ВЫБОРА -->
   <div id="modalChat" class="modal-overlay hidden">
     <div class="modal-box modal-chat-box">
       <div class="chat-badge">ЗРИТЕЛЬ ИЗ ЗАЛА</div>
       <h2 class="chat-title" id="chatTitle">Слот на выбор зала</h2>
       <p class="chat-desc" id="chatDesc"></p>
-      <p class="chat-reward-hint">🎁 Окупится бонус — зритель получит 5 000 ₽</p>
+      <p class="chat-reward-hint">🎁 Окупится бонус — зритель получит до 5 000 ₽</p>
 
       <label class="input-lbl">Ник зрителя из чата</label>
       <input type="text" id="viewerNameInput" placeholder="Введи ник" maxlength="32">
