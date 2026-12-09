@@ -1,10 +1,10 @@
-/* ═══════════════════════════════════════════════════════
-   ЭТАЖ НОЛЬ — Анимации
-   ═══════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════
+   Анимации
+   ═══════════════════════════════════════════════════════════ */
 
-@keyframes screenFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@keyframes screenFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes overlayFade {
@@ -18,39 +18,30 @@
 }
 
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes cardEntry {
-  from {
-    opacity: 0;
-    transform: translateY(30px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+@keyframes introLineIn {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes cardFlipIn {
+  0% { opacity: 0; transform: perspective(1400px) rotateX(-8deg) translateY(30px) scale(0.96); }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0) translateY(0) scale(1); }
+}
+
+@keyframes choiceIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes bounceIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { opacity: 0; transform: scale(0.5); }
+  60% { opacity: 1; transform: scale(1.08); }
+  100% { transform: scale(1); }
 }
 
 @keyframes blink {
@@ -59,134 +50,160 @@
 }
 
 @keyframes pulseGold {
-  0%, 100% {
-    opacity: 0.7;
-    text-shadow: 0 0 8px rgba(245, 197, 66, 0.4);
-  }
-  50% {
-    opacity: 1;
-    text-shadow: 0 0 20px rgba(245, 197, 66, 0.9);
-  }
+  0%, 100% { opacity: 0.75; text-shadow: 0 0 8px var(--gold-shadow); }
+  50% { opacity: 1; text-shadow: 0 0 22px var(--gold); }
 }
 
-@keyframes rotateSlow {
+@keyframes vaultWheelSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-/* ═══════════ МАЭСТРО — SVG-анимации ═══════════ */
+@keyframes currentTilePulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(245, 197, 66, 0.25), inset 0 0 30px rgba(245, 197, 66, 0.05); }
+  50% { box-shadow: 0 0 50px rgba(245, 197, 66, 0.5), inset 0 0 40px rgba(245, 197, 66, 0.1); }
+}
 
-@keyframes float {
+/* ═══════════ ФОНОВЫЕ ОРБЫ ═══════════ */
+
+@keyframes orbFloat1 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(80px, 60px); }
+  66% { transform: translate(-40px, 120px); }
+}
+
+@keyframes orbFloat2 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-100px, -80px); }
+}
+
+@keyframes orbFloat3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@keyframes raysShift {
+  0%, 100% { opacity: 0.5; transform: translateX(-50%) rotate(0deg); }
+  50% { opacity: 0.8; transform: translateX(-50%) rotate(4deg); }
+}
+
+/* ═══════════ ПАРЯЩИЕ СИМВОЛЫ ФОНА ═══════════ */
+
+@keyframes floaterDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 100vh) rotate(0deg);
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.5; }
+  100% {
+    opacity: 0;
+    transform: translate(60px, -100px) rotate(360deg);
+  }
+}
+
+/* ═══════════ МАЭСТРО ═══════════ */
+
+@keyframes maestroFloat {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes eyePulse {
-  0%, 100% {
-    opacity: 0.85;
-    filter: drop-shadow(0 0 4px #f5c542);
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 12px #f5c542);
-  }
+  0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 6px #f5c542); }
+  50% { opacity: 1; filter: drop-shadow(0 0 16px #f5c542); }
 }
 
-@keyframes sparkFloat {
-  0% {
-    opacity: 0;
-    transform: translateY(0) translateX(0);
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-80px) translateX(20px);
-  }
+@keyframes eyeBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%, 97% { transform: scaleY(0.1); }
+}
+
+@keyframes sparkRise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(20px, -100px); }
 }
 
 @keyframes smokeDrift {
-  0%, 100% { transform: translateX(0); opacity: 0.3; }
-  50% { transform: translateX(8px); opacity: 0.5; }
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  50% { transform: translate(6px, -4px) scale(1.05); opacity: 0.6; }
 }
 
-@keyframes speaking {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.02); }
+@keyframes cardOrbit {
+  0% { transform: translate(0, 0) rotate(-15deg); }
+  50% { transform: translate(8px, -12px) rotate(15deg); }
+  100% { transform: translate(0, 0) rotate(-15deg); }
+}
+
+@keyframes caneTilt {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.05); }
 }
 
 .maestro-svg {
-  animation: float 5s ease-in-out infinite;
+  animation: maestroFloat 6s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
 }
 
-.maestro-svg .eye {
-  animation: eyePulse 2.5s ease-in-out infinite;
+.maestro-svg .eye-group {
+  animation: eyePulse 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.maestro-svg .eye-group.blink {
+  animation: eyePulse 2.8s ease-in-out infinite, eyeBlink 4s ease-in-out infinite;
 }
 
 .maestro-svg .spark {
-  animation: sparkFloat 4s ease-out infinite;
+  animation: sparkRise 4s ease-out infinite;
+  transform-origin: center;
+}
+.maestro-svg .spark:nth-child(1) { animation-delay: 0s; }
+.maestro-svg .spark:nth-child(2) { animation-delay: 0.8s; }
+.maestro-svg .spark:nth-child(3) { animation-delay: 1.6s; }
+.maestro-svg .spark:nth-child(4) { animation-delay: 2.4s; }
+.maestro-svg .spark:nth-child(5) { animation-delay: 3.2s; }
+
+.maestro-svg .smoke {
+  animation: smokeDrift 7s ease-in-out infinite;
+}
+.maestro-svg .smoke:nth-child(2) { animation-delay: 2s; }
+.maestro-svg .smoke:nth-child(3) { animation-delay: 4s; }
+
+.maestro-svg .floating-card {
+  animation: cardOrbit 8s ease-in-out infinite;
+  transform-origin: center;
+}
+.maestro-svg .floating-card.delay-1 { animation-delay: 2s; }
+.maestro-svg .floating-card.delay-2 { animation-delay: 4s; }
+
+.maestro-svg .cane {
+  animation: caneTilt 5s ease-in-out infinite;
+  transform-origin: top center;
 }
 
-.maestro-svg .spark-2 { animation-delay: 0.8s; }
-.maestro-svg .spark-3 { animation-delay: 1.6s; }
-.maestro-svg .spark-4 { animation-delay: 2.4s; }
-.maestro-svg .spark-5 { animation-delay: 3.2s; }
-
-.maestro-svg .smoke-wisp {
-  animation: smokeDrift 6s ease-in-out infinite;
-}
-
-.maestro-svg .smoke-wisp:nth-child(2) {
-  animation-delay: 3s;
-}
-
-.maestro-svg.speaking {
-  animation: float 5s ease-in-out infinite, speaking 0.4s ease-in-out infinite;
-}
-
-/* ═══════════ ВСПЫШКИ ═══════════ */
-
-.flash-gold {
-  animation: flashGold 0.6s ease;
-}
-
-@keyframes flashGold {
-  0%, 100% { box-shadow: none; }
-  50% { box-shadow: 0 0 80px 20px rgba(245, 197, 66, 0.6); }
-}
-
-.flash-red {
-  animation: flashRed 0.5s ease;
-}
-
-@keyframes flashRed {
-  0%, 100% { background-color: transparent; }
-  30% { background-color: rgba(255, 77, 77, 0.3); }
-}
-
-.shake {
-  animation: shake 0.4s ease;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-8px); }
-  40% { transform: translateX(8px); }
-  60% { transform: translateX(-5px); }
-  80% { transform: translateX(5px); }
+.maestro-svg .aura {
+  animation: auraPulse 5s ease-in-out infinite;
+  transform-origin: center;
 }
 
 /* ═══════════ ЧАСТИЦЫ ПОБЕДЫ ═══════════ */
 
-@keyframes particleFall {
+@keyframes goldParticleFall {
   0% {
     opacity: 1;
-    transform: translateY(0) rotate(0deg);
+    transform: translateY(0) rotate(0deg) scale(1);
   }
   100% {
     opacity: 0;
-    transform: translateY(100vh) rotate(720deg);
+    transform: translateY(120vh) rotate(720deg) scale(0.5);
   }
 }
 
@@ -198,6 +215,80 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 4000;
-  box-shadow: 0 0 10px var(--gold);
-  animation: particleFall 2s ease-out forwards;
+  box-shadow: 0 0 12px var(--gold), 0 0 24px var(--gold-shadow);
+  animation: goldParticleFall 3s ease-out forwards;
+}
+
+.gold-particle.diamond {
+  border-radius: 1px;
+  background: var(--gold-bright);
+  transform: rotate(45deg);
+}
+
+/* ═══════════ ВСПЫШКИ / ТРЯСКА ═══════════ */
+
+@keyframes flashRed {
+  0%, 100% { background-color: transparent; }
+  30% { background-color: rgba(255, 59, 59, 0.35); }
+}
+
+.flash-red { animation: flashRed 0.55s ease; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.shake { animation: shake 0.45s ease; }
+
+/* ═══════════ ВСПЛЫВАЮЩИЕ ЧИСЛА ═══════════ */
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(1);
+  }
+}
+
+.floating-number {
+  position: fixed;
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  pointer-events: none;
+  z-index: 4000;
+  animation: floatUpFade 2s ease-out forwards;
+}
+
+.floating-number.gain {
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold-shadow);
+}
+
+.floating-number.loss {
+  color: var(--red);
+  text-shadow: 0 0 20px var(--red), 0 0 40px var(--red-glow);
+}
+
+.floating-number.favor-gain {
+  color: var(--gold-bright);
+  text-shadow: 0 0 15px var(--gold);
+  font-size: 1.3rem;
+}
+
+.floating-number.favor-loss {
+  color: #ff7a7a;
+  text-shadow: 0 0 15px var(--red-glow);
+  font-size: 1.3rem;
 }
