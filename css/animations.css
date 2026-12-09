@@ -1,0 +1,203 @@
+/* ═══════════════════════════════════════════════════════
+   ЭТАЖ НОЛЬ — Анимации
+   ═══════════════════════════════════════════════════════ */
+
+@keyframes screenFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardEntry {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes pulseGold {
+  0%, 100% {
+    opacity: 0.7;
+    text-shadow: 0 0 8px rgba(245, 197, 66, 0.4);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 20px rgba(245, 197, 66, 0.9);
+  }
+}
+
+@keyframes rotateSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ═══════════ МАЭСТРО — SVG-анимации ═══════════ */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes eyePulse {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px #f5c542);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #f5c542);
+  }
+}
+
+@keyframes sparkFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) translateX(20px);
+  }
+}
+
+@keyframes smokeDrift {
+  0%, 100% { transform: translateX(0); opacity: 0.3; }
+  50% { transform: translateX(8px); opacity: 0.5; }
+}
+
+@keyframes speaking {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.maestro-svg {
+  animation: float 5s ease-in-out infinite;
+}
+
+.maestro-svg .eye {
+  animation: eyePulse 2.5s ease-in-out infinite;
+}
+
+.maestro-svg .spark {
+  animation: sparkFloat 4s ease-out infinite;
+}
+
+.maestro-svg .spark-2 { animation-delay: 0.8s; }
+.maestro-svg .spark-3 { animation-delay: 1.6s; }
+.maestro-svg .spark-4 { animation-delay: 2.4s; }
+.maestro-svg .spark-5 { animation-delay: 3.2s; }
+
+.maestro-svg .smoke-wisp {
+  animation: smokeDrift 6s ease-in-out infinite;
+}
+
+.maestro-svg .smoke-wisp:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.maestro-svg.speaking {
+  animation: float 5s ease-in-out infinite, speaking 0.4s ease-in-out infinite;
+}
+
+/* ═══════════ ВСПЫШКИ ═══════════ */
+
+.flash-gold {
+  animation: flashGold 0.6s ease;
+}
+
+@keyframes flashGold {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 80px 20px rgba(245, 197, 66, 0.6); }
+}
+
+.flash-red {
+  animation: flashRed 0.5s ease;
+}
+
+@keyframes flashRed {
+  0%, 100% { background-color: transparent; }
+  30% { background-color: rgba(255, 77, 77, 0.3); }
+}
+
+.shake {
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* ═══════════ ЧАСТИЦЫ ПОБЕДЫ ═══════════ */
+
+@keyframes particleFall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(720deg);
+  }
+}
+
+.gold-particle {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4000;
+  box-shadow: 0 0 10px var(--gold);
+  animation: particleFall 2s ease-out forwards;
+}
