@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0510">
+  <title>ЭТАЖ НОЛЬ — Казино, которого нет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+  <!-- ШКАЛА УВАЖЕНИЯ (постоянная) -->
+  <div id="favorBar" class="favor-bar hidden">
+    <span class="favor-icon">✦</span>
+    <span class="favor-label">УВАЖЕНИЕ</span>
+    <div class="favor-track">
+      <div class="favor-fill" id="favorFill"></div>
+    </div>
+    <span class="favor-value" id="favorValue">50</span>
+  </div>
+
+  <div id="app">
+
+    <!-- ═══════════ ИНТРО ═══════════ -->
+    <section id="screen-intro" class="screen active">
+      <div class="intro-container">
+        <div class="intro-text-container">
+          <p class="intro-line" data-delay="400">Ты получил сообщение.</p>
+          <p class="intro-line" data-delay="2200">«Лифт в твоём доме останавливается<br>не только на твоём этаже».</p>
+          <p class="intro-line" data-delay="4400">Ты нажимаешь кнопку с надписью <span class="gold">«0»</span>.</p>
+          <p class="intro-line" data-delay="6400">Двери открываются.</p>
+          <button id="introContinue" class="btn-gold hidden">ВОЙТИ В ЭТАЖ НОЛЬ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ HUB ═══════════ -->
+    <section id="screen-hub" class="screen">
+      <div class="hub-header">
+        <h1 class="hub-title">ЭТАЖ <span class="gold">НОЛЬ</span></h1>
+        <div class="hub-subtitle">казино, которого нет на картах</div>
+      </div>
+
+      <div class="hub-content">
+        <aside class="maestro-panel">
+          <div id="maestroContainer" class="maestro-container"></div>
+          <div class="maestro-speech" id="maestroSpeech">Добро пожаловать, мой друг.</div>
+        </aside>
+
+        <div class="rooms-area">
+          <div class="act-header" id="actHeader">АКТ I — ПРИГЛАШЕНИЕ</div>
+          <div class="rooms-grid" id="roomsGrid"></div>
+        </div>
+      </div>
+
+      <div class="hub-footer">
+        <button id="resetBtn" class="btn-ghost btn-danger">⟲ СБРОСИТЬ</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ ДИАЛОГ ═══════════ -->
+    <section id="screen-dialogue" class="screen">
+      <div class="dialogue-container">
+        <div class="dialogue-maestro" id="dialogueMaestro"></div>
+        <div class="dialogue-content">
+          <div class="dialogue-name">МАЭСТРО</div>
+          <div class="dialogue-text" id="dialogueText"></div>
+          <div class="dialogue-choices" id="dialogueChoices"></div>
+          <button id="dialogueContinue" class="btn-gold hidden">ПРОДОЛЖИТЬ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ КОМНАТА ═══════════ -->
+    <section id="screen-room" class="screen">
+      <div class="room-container">
+        <div class="room-card">
+          <div class="room-act" id="roomAct"></div>
+          <div class="room-title" id="roomTitle"></div>
+          <div class="room-location" id="roomLocation"></div>
+          <div class="room-task" id="roomTask"></div>
+          <div class="room-hint" id="roomHint"></div>
+
+          <div class="input-row">
+            <div class="input-field">
+              <label>Стоимость (₽)</label>
+              <input type="number" id="costInput" placeholder="0" min="0">
+            </div>
+            <div class="input-field">
+              <label>Выигрыш (₽)</label>
+              <input type="number" id="winInput" placeholder="0" min="0">
+            </div>
+            <div class="input-field">
+              <label>Иксовка (x)</label>
+              <input type="number" id="multInput" placeholder="авто" disabled>
+            </div>
+          </div>
+
+          <div class="room-actions">
+            <button class="btn-success" id="btnSuccess">✦ ВЫПОЛНЕНО</button>
+            <button class="btn-fail" id="btnFail">✕ ПРОВАЛЕНО</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ЧАТ-ВЫБОР ═══════════ -->
+    <section id="screen-chat-pick" class="screen">
+      <div class="chat-pick-container">
+        <div class="chat-pick-title" id="chatPickTitle">ЗРИТЕЛЬ ИЗ ЗАЛА</div>
+        <div class="chat-pick-desc" id="chatPickDesc"></div>
+
+        <div class="chat-pick-mode">
+          <button class="mode-btn active" data-mode="random">🎲 Случайный</button>
+          <button class="mode-btn" data-mode="manual">✍️ Ввести ник</button>
+        </div>
+
+        <div class="chat-pick-random" id="chatPickRandom">
+          <button class="btn-gold btn-large" id="randomPickBtn">ВЫБРАТЬ ИЗ ЗАЛА</button>
+          <div class="random-result hidden" id="randomResult"></div>
+        </div>
+
+        <div class="chat-pick-manual hidden" id="chatPickManual">
+          <input type="text" id="viewerName" placeholder="Ник зрителя">
+        </div>
+
+        <div class="chat-pick-extra" id="chatPickExtra"></div>
+
+        <button class="btn-gold btn-large hidden" id="chatPickContinue">ПРОДОЛЖИТЬ</button>
+      </div>
+    </section>
+
+    <!-- ═══════════ RESULT OVERLAY ═══════════ -->
+    <div id="resultOverlay" class="result-overlay hidden">
+      <div class="result-content" id="resultContent"></div>
+    </div>
+
+    <!-- ═══════════ ФИНАЛ ═══════════ -->
+    <section id="screen-finale" class="screen">
+      <div class="finale-container">
+        <div class="vault" id="vault">
+          <div class="vault-door">
+            <div class="vault-wheel"><span></span></div>
+          </div>
+        </div>
+
+        <div class="finale-text" id="finaleText">
+          <p>Маэстро стоит перед сейфом.</p>
+          <p>Он протягивает тебе листок с четырьмя цифрами.</p>
+          <p class="gold">«Введи код. И мы узнаем, кто ты».</p>
+          <div class="finale-code-hint" id="finaleCodeHint"></div>
+        </div>
+
+        <div class="code-input-wrap" id="codeInputWrap">
+          <input type="text" id="codeInput" maxlength="4" placeholder="0000" inputmode="numeric" autocomplete="off">
+          <button class="btn-gold" id="codeSubmit">ОТКРЫТЬ</button>
+        </div>
+
+        <div class="finale-ending hidden" id="finaleEnding"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/maestro.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
