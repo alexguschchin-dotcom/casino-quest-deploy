@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   КАЗИНО НОЛЬ — основные стили (итоговая версия)
+   КАЗИНО НОЛЬ — итоговый main.css
    ═══════════════════════════════════════════════════════════ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -488,7 +488,7 @@ body {
 
 .maestro-panel:hover { border-color: var(--border-strong); }
 
-/* ═══ Маэстро: контейнер в хабе ═══ */
+/* ═══ МАЭСТРО — контейнер в хабе (плотный фон) ═══ */
 .maestro-container {
   width: 100%;
   height: 300px;
@@ -497,6 +497,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle at 50% 35%, rgba(30, 15, 50, 0.98) 0%, rgba(5, 2, 10, 0.99) 100%);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
 }
 
 .maestro-container .maestro-svg {
@@ -513,6 +517,7 @@ body {
   letter-spacing: 4px;
   color: var(--gold);
   margin-bottom: 12px;
+  margin-top: 12px;
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -774,13 +779,17 @@ body {
   min-height: calc(100vh - 120px);
 }
 
-/* ═══ Маэстро: контейнер в диалоге ═══ */
+/* ═══ МАЭСТРО — контейнер в диалоге (плотный фон) ═══ */
 .dialogue-maestro {
   width: 100%;
   height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(30, 15, 50, 0.98) 0%, rgba(5, 2, 10, 0.99) 100%);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
 }
 
 .dialogue-maestro .maestro-svg {
@@ -1661,15 +1670,15 @@ body {
   .maestro-panel {
     position: static;
     display: grid;
-    grid-template-columns: 140px 1fr;
-    gap: 16px;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
     align-items: center;
     text-align: left;
     padding: 16px;
   }
 
   .maestro-container {
-    height: 200px;
+    height: 220px;
     margin: 0;
   }
 
@@ -1678,7 +1687,7 @@ body {
   .maestro-speech {
     border-top: none;
     border-left: 2px solid var(--gold);
-    padding: 0 0 0 16px;
+    padding: 0 0 0 20px;
     min-height: auto;
     text-align: left;
   }
@@ -1689,8 +1698,8 @@ body {
   }
 
   .dialogue-maestro {
-    height: 300px;
-    max-width: 240px;
+    height: 340px;
+    max-width: 280px;
     margin: 0 auto;
   }
 }
@@ -1763,13 +1772,19 @@ body {
 
   .rules-link { margin-left: 0; }
 
+  .maestro-panel {
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
   .maestro-container {
     height: 180px;
   }
 
   .dialogue-maestro {
-    height: 260px;
-    max-width: 200px;
+    height: 300px;
+    max-width: 240px;
   }
 }
 
