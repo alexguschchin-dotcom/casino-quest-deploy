@@ -13,7 +13,6 @@
 </head>
 <body>
 
-  <!-- Живой фон -->
   <div id="bgLayer" class="bg-layer">
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
@@ -24,7 +23,6 @@
   <div class="grain-overlay"></div>
   <div class="vignette-overlay"></div>
 
-  <!-- Верхние плашки -->
   <div id="balanceBar" class="balance-bar hidden">
     <div class="balance-icon">✦</div>
     <div class="balance-info">
@@ -43,7 +41,6 @@
     <div class="favor-track"><div class="favor-fill" id="favorFill"></div></div>
   </div>
 
-  <!-- Затемнение для переходов -->
   <div id="transitionCurtain" class="transition-curtain"></div>
 
   <div id="app">
@@ -74,13 +71,14 @@
           <aside class="maestro-panel">
             <div id="maestroContainer" class="maestro-container"></div>
             <div class="maestro-name">МАЭСТРО</div>
-            <div class="maestro-speech" id="maestroSpeech">Двадцать комнат. Девяносто минут. Пройдёшь — получишь всё. Не пройдёшь — останешься здесь.</div>
+            <div class="maestro-speech" id="maestroSpeech">Двадцать комнат. Девяносто минут. Баланс — один миллион. Пройдёшь — получишь всё. Не пройдёшь — останешься здесь.</div>
           </aside>
 
           <div class="rooms-area">
             <div class="act-header">
               <div class="act-title" id="actTitle">АКТ I</div>
               <div class="act-subtitle" id="actSubtitle">Приглашение</div>
+              <button class="rules-link" id="rulesOpenBtn">📜 ПРАВИЛА</button>
             </div>
             <div class="rooms-grid" id="roomsGrid"></div>
           </div>
@@ -89,6 +87,80 @@
         <footer class="hub-footer">
           <button id="resetBtn" class="btn-ghost btn-danger">⟲ СБРОСИТЬ ПРОГРЕСС</button>
         </footer>
+      </div>
+    </section>
+
+    <!-- ═══════════ ПРАВИЛА ═══════════ -->
+    <section id="screen-rules" class="screen">
+      <div class="rules-wrap">
+        <h1 class="rules-title">КАК ПРОЙТИ ЭТАЖ НОЛЬ</h1>
+        <div class="rules-subtitle">Двадцать комнат · Девяносто минут · Один миллион</div>
+
+        <div class="rules-content">
+          <div class="rule-block">
+            <div class="rule-num">01</div>
+            <div class="rule-body">
+              <h3>Твой баланс — 1 000 000 ₽</h3>
+              <p>Это твой капитал. Каждая комната требует <strong>покупки бонуса</strong> в казино — с баланса списывается стоимость бонуса. Выигрыш зачисляется обратно. В конце квеста баланс определяет твой приз.</p>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">02</div>
+            <div class="rule-body">
+              <h3>Каждая комната — это бонус с целью</h3>
+              <p>В комнате написано: <span class="gold">«Купи бонус за 50 000 ₽. Нужно окупить»</span>. Это значит: заходишь в казино, покупаешь бонус на указанную сумму и должен выиграть <strong>хотя бы стоимость бонуса</strong>. Если поймал больше — прибыль, если меньше — убыток.</p>
+              <p>Например: бонус за 100 000 ₽, цель x1.5 = выиграть ≥ 150 000 ₽. Поймал 150k → <span class="gold">+50 000 ₽ к балансу</span>. Поймал 80k → <span class="red">−20 000 ₽ от баланса</span>.</p>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">03</div>
+            <div class="rule-body">
+              <h3>Шкала Уважения</h3>
+              <p>Параллельно с балансом идёт <strong>Уважение Маэстро</strong> (0–100, стартует с 50). Оно меняется от твоих ответов в диалогах и от результатов игры. В финале Уважение определяет, какую из трёх концовок ты получишь.</p>
+              <ul>
+                <li><span class="gold">≥ 80</span> — лучшая концовка (Маэстро освобождён)</li>
+                <li><span class="gold">40–79</span> — нейтральная (уходишь с деньгами)</li>
+                <li><span class="red">&lt; 40</span> — плохая (забираешь всё, но что-то теряешь)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">04</div>
+            <div class="rule-body">
+              <h3>Кредит Маэстро</h3>
+              <p>Если баланс уходит в минус, Маэстро предлагает <strong>кредит +500 000 ₽</strong>. Но за это <span class="red">−15 уважения</span>. Кредит можно брать сколько угодно раз, но каждая концовка при большом числе кредитов — хуже.</p>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">05</div>
+            <div class="rule-body">
+              <h3>Комнаты с голосом зала</h3>
+              <p>В 4 комнатах выбор делают <strong>зрители</strong>. Ты либо вводишь ник зрителя вручную, либо жмёшь «Случайный». Зритель выбирает слот / ставку. Его имя попадёт в финал.</p>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">06</div>
+            <div class="rule-body">
+              <h3>Диалоги меняют задания</h3>
+              <p>В 6 комнатах перед заданием — диалог с Маэстро. Твой ответ меняет <strong>стоимость бонуса и цель</strong>. Осторожный ответ — легче, дерзкий — сложнее, но с бонусом к уважению.</p>
+            </div>
+          </div>
+
+          <div class="rule-block">
+            <div class="rule-num">07</div>
+            <div class="rule-body">
+              <h3>Финал</h3>
+              <p>После 19 комнат — сейф. Маэстро даёт код из 4 цифр. Вводишь — сейф открывается, показывается концовка. Твой итоговый баланс + уровень уважения определяют, что именно ты получишь.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-gold btn-large" id="rulesCloseBtn">ПОНЯТНО</button>
       </div>
     </section>
 
@@ -128,12 +200,12 @@
             </div>
 
             <div class="room-target-block">
-              <div class="room-target-label">ЦЕЛЬ</div>
+              <div class="room-target-label">ЦЕЛЬ КОМНАТЫ</div>
               <div class="room-target" id="roomTarget"></div>
             </div>
 
             <div class="room-input-block">
-              <label class="room-input-label">Сколько ты выиграл с этого задания?</label>
+              <label class="room-input-label">Сколько ты выиграл с этого бонуса?</label>
               <input type="number" id="winInput" placeholder="0" min="0">
               <div class="room-preview" id="roomPreview"></div>
             </div>
@@ -201,7 +273,6 @@
 
   </div>
 
-  <!-- Оверлей результата -->
   <div id="resultOverlay" class="result-overlay hidden">
     <div class="result-inner" id="resultInner"></div>
   </div>
