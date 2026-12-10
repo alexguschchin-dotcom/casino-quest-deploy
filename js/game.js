@@ -27,13 +27,14 @@
   let pendingRoomAfterDialogue = null;
   let currentRoom = null;
   let typingTimer = null;
+  let votingTimer = null;
   let votingActive = false;
   let saveTimer = null;
 
   const $ = (id) => document.getElementById(id);
 
   // ═══════════════════════════════════════════════════════════
-  // SOUND (Web Audio synth)
+  // SOUND
   // ═══════════════════════════════════════════════════════════
   const Sound = {
     ctx: null,
@@ -57,13 +58,13 @@
     },
     click()  { this.play(880, 0.05, 'square', 0.03); },
     hover()  { this.play(1200, 0.03, 'sine', 0.015); },
-    win()    { this.play(523, 0.12, 'sine', 0.08); setTimeout(() => this.play(659, 0.12, 'sine', 0.08), 100); setTimeout(() => this.play(784, 0.3, 'sine', 0.08), 200); },
+    win()    { this.play(523, 0.12); setTimeout(() => this.play(659, 0.12), 100); setTimeout(() => this.play(784, 0.3), 200); },
     lose()   { this.play(220, 0.18, 'sawtooth', 0.05); setTimeout(() => this.play(160, 0.35, 'sawtooth', 0.05), 150); },
     type()   { this.play(1500, 0.015, 'square', 0.012); },
     coin()   { this.play(1600, 0.08, 'triangle', 0.05); },
-    digit()  { this.play(1047, 0.1, 'sine', 0.07); setTimeout(() => this.play(1568, 0.2, 'sine', 0.07), 100); },
-    ach()    { this.play(659, 0.1, 'sine', 0.08); setTimeout(() => this.play(880, 0.1, 'sine', 0.08), 100); setTimeout(() => this.play(1319, 0.25, 'sine', 0.08), 200); },
-    vault()  { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5, 'sine', 0.05), 300); }
+    digit()  { this.play(1047, 0.1); setTimeout(() => this.play(1568, 0.2), 100); },
+    ach()    { this.play(659, 0.1); setTimeout(() => this.play(880, 0.1), 100); setTimeout(() => this.play(1319, 0.25), 200); },
+    vault()  { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5), 300); }
   };
 
   // ═══════════════════════════════════════════════════════════
@@ -107,11 +108,20 @@
   function openModal(id) { $(id).classList.remove('hidden'); }
   function closeModal(id) { $(id).classList.add('hidden'); }
 
-  function customConfirm(message, onYes) {
+  // ✅ ИСПРАВЛЕНО: добавлен onNo
+  function customConfirm(message, onYes, onNo) {
     $('confirmMessage').textContent = message;
     openModal('modalConfirm');
-    $('confirmYes').onclick = () => { closeModal('modalConfirm'); Sound.click(); onYes(); };
-    $('confirmNo').onclick = () => { closeModal('modalConfirm'); Sound.click(); };
+    $('confirmYes').onclick = () => {
+      closeModal('modalConfirm');
+      Sound.click();
+      if (onYes) onYes();
+    };
+    $('confirmNo').onclick = () => {
+      closeModal('modalConfirm');
+      Sound.click();
+      if (onNo) onNo();
+    };
   }
 
   function setActTheme(act) {
@@ -267,7 +277,7 @@
   function mountMaestro(selector) {
     const el = document.querySelector(selector);
     if (!el) return;
-    el.innerHTML = ''; // 🔑 КРИТИЧЕСКИЙ ФИКС: очистка контейнера
+    el.innerHTML = '';
     el.insertAdjacentHTML('beforeend', `
       <svg viewBox="0 0 400 400" class="maestro-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -286,50 +296,28 @@
         </defs>
 
         <circle class="aura" cx="200" cy="210" r="150" fill="url(#auraGrad)"/>
-
-        <!-- мантия -->
         <path d="M90 380 Q110 210 200 190 Q290 210 310 380 Z" fill="url(#bodyGrad)" stroke="#f5c542" stroke-width="0.6" stroke-opacity="0.3"/>
-
-        <!-- плечи -->
         <ellipse cx="200" cy="210" rx="110" ry="28" fill="#0a0510"/>
-
-        <!-- шея -->
         <rect x="182" y="160" width="36" height="60" fill="#0a0510"/>
-
-        <!-- голова -->
         <ellipse cx="200" cy="128" rx="58" ry="68" fill="url(#faceGlow)" stroke="#f5c542" stroke-width="0.6" stroke-opacity="0.25"/>
-
-        <!-- цилиндр -->
         <rect x="155" y="30" width="90" height="65" rx="3" fill="#0a0510" stroke="#f5c542" stroke-width="1.2"/>
         <rect x="140" y="88" width="120" height="12" rx="2" fill="#0a0510" stroke="#f5c542" stroke-width="1.2"/>
         <rect x="155" y="55" width="90" height="7" fill="#f5c542" opacity="0.5"/>
-
-        <!-- глаза -->
         <g class="eye-group">
           <ellipse cx="175" cy="135" rx="9" ry="5.5" fill="#f5c542"/>
           <ellipse cx="225" cy="135" rx="9" ry="5.5" fill="#f5c542"/>
         </g>
-
-        <!-- улыбка -->
         <path d="M178 165 Q200 180 222 165" stroke="#f5c542" stroke-width="1.8" fill="none" stroke-opacity="0.7" stroke-linecap="round"/>
-
-        <!-- карты -->
         <rect class="floating-card" x="72" y="175" width="32" height="46" rx="3" fill="#f5c542" opacity="0.9"/>
         <rect class="floating-card delay-1" x="290" y="195" width="32" height="46" rx="3" fill="#8a2be2" opacity="0.9"/>
         <rect class="floating-card delay-2" x="85" y="260" width="26" height="38" rx="3" fill="#ff3b3b" opacity="0.7"/>
-
-        <!-- трость -->
         <line class="cane" x1="118" y1="222" x2="88" y2="378" stroke="#f5c542" stroke-width="3.5" stroke-linecap="round"/>
         <circle cx="118" cy="220" r="7" fill="#f5c542"/>
-
-        <!-- искры -->
         <circle class="spark" cx="200" cy="10" r="2" fill="#f5c542"/>
         <circle class="spark" cx="165" cy="18" r="1.5" fill="#ffe08a"/>
         <circle class="spark" cx="240" cy="15" r="2" fill="#f5c542"/>
         <circle class="spark" cx="215" cy="25" r="1.5" fill="#ffe08a"/>
         <circle class="spark" cx="178" cy="5" r="2" fill="#f5c542"/>
-
-        <!-- дым -->
         <ellipse class="smoke" cx="140" cy="200" rx="45" ry="22" fill="#8a2be2" opacity="0.18"/>
         <ellipse class="smoke" cx="260" cy="210" rx="48" ry="24" fill="#8a2be2" opacity="0.18"/>
         <ellipse class="smoke" cx="200" cy="195" rx="55" ry="26" fill="#8a2be2" opacity="0.12"/>
@@ -346,11 +334,13 @@
 
   // ═══════════════════════════════════════════════════════════
   // INTRO
+  // ✅ ИСПРАВЛЕНО: используем animationDelay вместо inline opacity
   // ═══════════════════════════════════════════════════════════
   function runIntro() {
     showScreen('intro');
     document.querySelectorAll('.intro-line').forEach(line => {
-      setTimeout(() => { line.style.opacity = '1'; }, parseInt(line.dataset.delay));
+      const delay = parseInt(line.dataset.delay) || 0;
+      line.style.animationDelay = delay + 'ms';
     });
     setTimeout(() => {
       const btn = $('introContinue');
@@ -384,7 +374,6 @@
     $('actTitle').textContent = ACTS[act].num;
     $('actSubtitle').textContent = ACTS[act].title;
 
-    // Реплика Маэстро
     const idle = MAESTRO_IDLE[act] || MAESTRO_IDLE[1];
     setMaestroSpeech(idle[Math.floor(Math.random() * idle.length)]);
 
@@ -403,7 +392,7 @@
 
       const num = document.createElement('div');
       num.className = 'room-num';
-      num.textContent = room.icon || String(room.id).padStart(2, '0');
+      num.textContent = isDone ? '✓' : (room.icon || String(room.id).padStart(2, '0'));
 
       const name = document.createElement('div');
       name.className = 'room-name';
@@ -499,7 +488,7 @@
     setTimeout(() => {
       mountMaestro('#dialogueMaestro');
       typeText(d.text, () => renderChoices(d));
-    }, 700); // ⏱ после fade-in, чтобы Маэстро не мерцал
+    }, 700);
   }
 
   function typeText(text, onDone) {
@@ -523,17 +512,27 @@
     tick();
   }
 
+  // ✅ ИСПРАВЛЕНО: сбрасываем vote state между диалогами
   function renderChoices(dialogue) {
     const wrap = $('dialogueChoices');
     wrap.innerHTML = '';
     const cont = $('dialogueContinue');
     cont.classList.add('hidden');
 
-    // Голосование — только если есть выбор
+    // Сброс голосования
+    if (votingTimer) { clearInterval(votingTimer); votingTimer = null; }
+    votingActive = false;
+    const voteBtn = $('voteBtn');
+    voteBtn.disabled = false;
+    voteBtn.textContent = '🎮 Голосование чата (20с)';
+    $('voteTimer').classList.add('hidden');
+    $('voteTimerBar').style.width = '100%';
+    $('voteTimerText').textContent = '20';
+
     const voteWrap = $('dialogueVote');
     if (dialogue.choices && dialogue.choices.length > 1) {
       voteWrap.classList.remove('hidden');
-      $('voteBtn').onclick = () => startVoting();
+      voteBtn.onclick = () => startVoting();
     } else {
       voteWrap.classList.add('hidden');
     }
@@ -565,12 +564,13 @@
     let left = 20;
     txt.textContent = left;
     bar.style.width = '100%';
-    const iv = setInterval(() => {
+    votingTimer = setInterval(() => {
       left--;
       txt.textContent = left;
       bar.style.width = (left / 20 * 100) + '%';
       if (left <= 0) {
-        clearInterval(iv);
+        clearInterval(votingTimer);
+        votingTimer = null;
         timer.classList.add('hidden');
         votingActive = false;
         $('voteBtn').disabled = false;
@@ -581,6 +581,7 @@
 
   function selectChoice(dialogue, idx, choice) {
     Sound.click();
+    if (votingTimer) { clearInterval(votingTimer); votingTimer = null; votingActive = false; }
     STATE.dialogueChoices[currentDialogueId] = idx;
     if (choice.favor) changeFavor(choice.favor);
     if (choice.override && pendingRoomAfterDialogue) STATE.roomOverrides[pendingRoomAfterDialogue.id] = choice.override;
@@ -588,7 +589,6 @@
     debouncedSave();
     $('dialogueChoices').innerHTML = '';
     $('dialogueVote').classList.add('hidden');
-    $('voteBtn').textContent = '🎮 Голосование чата (20с)';
     typeText(choice.reply || '...', () => {
       const cont = $('dialogueContinue');
       cont.classList.remove('hidden');
@@ -616,7 +616,7 @@
       targetWin: o.targetWin !== undefined ? o.targetWin : room.targetWin,
       task: o.task || room.task
     });
-    return room;
+    return Object.assign({}, room); // ✅ всегда копия — не мутируем ROOMS
   }
 
   function renderRoom(room) {
@@ -695,6 +695,7 @@
     }, 300);
   }
 
+  // ✅ ИСПРАВЛЕНО: разделён на 2 функции, чтобы отказ от второго шанса обрабатывался
   function checkResult(room) {
     const win = parseFloat($('winInput').value) || 0;
     const success = win >= room.targetWin;
@@ -702,23 +703,32 @@
 
     closeModal('modalRoom');
 
-    // Второй шанс
     if (!success && STATE.favor >= 70 && !STATE.secondChanceUsed) {
-      customConfirm('✦ Маэстро вмешивается: «Я дам тебе второй шанс. Один раз. Сыграй ещё». Использовать?', () => {
-        STATE.secondChanceUsed = true;
-        debouncedSave();
-        setMaestroSpeech('Второй шанс использован. Не подведи.');
-        renderRoom(room);
-      });
+      customConfirm(
+        '✦ Маэстро вмешивается: «Я дам тебе второй шанс. Один раз. Сыграй ещё». Использовать?',
+        () => {
+          STATE.secondChanceUsed = true;
+          debouncedSave();
+          setMaestroSpeech('Второй шанс использован. Не подведи.');
+          renderRoom(room);
+        },
+        () => {
+          // Отказ — просто продолжаем с текущим результатом
+          processRoomResult(room, win, success, profit);
+        }
+      );
       return;
     }
 
+    processRoomResult(room, win, success, profit);
+  }
+
+  function processRoomResult(room, win, success, profit) {
     STATE.results[room.id] = { cost: room.cost, win, targetWin: room.targetWin, profit, success, title: room.title };
     if (!STATE.completedRooms.includes(room.id)) STATE.completedRooms.push(room.id);
 
     changeBalance(profit);
 
-    // Стрик
     if (success) {
       STATE.streak = (STATE.streak || 0) + 1;
       if (STATE.streak > (STATE.maxStreak || 0)) STATE.maxStreak = STATE.streak;
@@ -741,7 +751,6 @@
       if (profit < -300000) unlockAchievement('big_loss');
     }
 
-    // Награда зрителю
     let viewerReward = 0;
     if (room.chatType && STATE.chatViewers.length > 0) {
       const lastViewer = STATE.chatViewers[STATE.chatViewers.length - 1];
@@ -754,7 +763,6 @@
       }
     }
 
-    // Цифра кода
     if (room.digit) {
       const expectedOrder = ['4', '8', '2', '1'];
       const idx = expectedOrder.indexOf(room.digit);
@@ -766,10 +774,8 @@
       }
     }
 
-    // Реакция Маэстро
     maestroReact(success ? 'win' : 'lose');
 
-    // Визуальный фидбек
     if (success) {
       if (room.targetWin / room.cost >= 3) { spawnGoldParticles(50); flashScreen('gold'); }
       Sound.win();
@@ -779,11 +785,9 @@
       flashScreen('red');
     }
 
-    // Достижения по актам
     if (room.act >= 3) unlockAchievement('act_3');
     if (room.act >= 5) unlockAchievement('act_5');
 
-    // Переход
     STATE.currentRoomId = room.id + 1;
     if (STATE.currentRoomId > 20) STATE.currentRoomId = 20;
     debouncedSave();
@@ -817,10 +821,7 @@
   // ═══════════════════════════════════════════════════════════
   // CHAT PICK
   // ═══════════════════════════════════════════════════════════
-  let chatRoomRef = null;
-
   function startChatPick(room) {
-    chatRoomRef = room;
     openModal('modalChat');
     $('chatStep1').classList.remove('hidden');
     $('chatStep2').classList.add('hidden');
@@ -840,7 +841,6 @@
       $('chatStep2').classList.remove('hidden');
       $('chatPickResult').textContent = '🎯 ' + name;
 
-      // Доп. поля по типу
       const extra = $('chatPickExtra');
       extra.innerHTML = '';
       if (room.chatType === 'slot_and_bet') {
@@ -859,7 +859,7 @@
         `;
       } else if (room.chatType === 'mirror') {
         extra.innerHTML = `
-          <label>СЛОТ (зеркалит выбор)</label>
+          <label>СЛОТ</label>
           <input type="text" id="slotInput" placeholder="Название слота">
         `;
       }
@@ -868,13 +868,16 @@
     $('viewerSubmit').onclick = onViewerSubmit;
     $('viewerNameInput').onkeydown = (e) => { if (e.key === 'Enter') onViewerSubmit(); };
 
+    // ✅ ИСПРАВЛЕНО: читаем оба слота (для two_slots) + клонируем room
     $('chatPickContinue').onclick = () => {
       Sound.click();
       closeModal('modalChat');
       const eff = getEffectiveRoom(room);
-      // Обновить слот-инфо
-      const slotVal = ($('slotInput')?.value || '').trim();
-      if (slotVal) eff.slot = slotVal;
+      const slot1 = ($('slotInput')?.value || '').trim();
+      const slot2 = ($('slotInput2')?.value || '').trim();
+      if (slot1 && slot2) eff.slot = slot1 + ' / ' + slot2;
+      else if (slot1) eff.slot = slot1;
+      else if (slot2) eff.slot = slot2;
       renderRoom(eff);
     };
     $('chatClose').onclick = () => {
@@ -898,7 +901,6 @@
     $('finaleText').classList.remove('hidden');
     $('codeInput').value = '';
 
-    // Автозаполнение
     STATE.collectedDigits.forEach((d, i) => {
       if (d) setTimeout(() => {
         $('codeInput').value += d;
@@ -931,22 +933,19 @@
         title: 'СВОБОДА',
         color: 'linear-gradient(135deg, #1a2040, #05020a)',
         border: '2px solid #4a7aff',
-        text: `Ты выходишь. За спиной закрывается дверь. В руках — сумма, которую ты заработал. Но когда ты оборачиваешься, заведения уже нет. Только пустая улица. И где-то там, в темноте, Маэстро остаётся ждать следующего игрока. Ты свободен. Он — нет.`,
-        stats: true
+        text: `Ты выходишь. За спиной закрывается дверь. В руках — сумма, которую ты заработал. Но когда ты оборачиваешься, заведения уже нет. Только пустая улица. И где-то там, в темноте, Маэстро остаётся ждать следующего игрока. Ты свободен. Он — нет.`
       },
       maestro: {
         title: 'ОСВОБОЖДЕНИЕ',
         color: 'linear-gradient(135deg, #3a2a1a, #0a0508)',
-        border: '2px solid var(--gold)',
-        text: `Сейф открывается, и из него выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.`,
-        stats: true
+        border: '2px solid #f5c542',
+        text: `Сейф открывается, и из него выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.`
       },
       greed: {
         title: 'ТОРГ',
         color: 'linear-gradient(135deg, #2a0a0a, #05020a)',
-        border: '2px solid var(--red)',
-        text: `Сейф открывается. Внутри — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.`,
-        stats: true
+        border: '2px solid #ff3b3b',
+        text: `Сейф открывается. Внутри — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.`
       }
     };
     const e = endings[mod] || endings.self;
@@ -970,10 +969,18 @@
     `;
     spawnGoldParticles(80);
     flashScreen('gold');
+
+    // ✅ ИСПРАВЛЕНО: сохраняем достижения и playCount
     $('playAgain').onclick = () => {
       Sound.click();
-      customConfirm('Начать заново? Прогресс и достижения сохранятся.', () => {
+      customConfirm('Начать заново? Достижения и статистика сохранятся.', () => {
+        const keep = {
+          achievements: STATE.achievements || {},
+          playCount: STATE.playCount || 0,
+          soundEnabled: STATE.soundEnabled
+        };
         localStorage.removeItem(SAVE_KEY);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(keep));
         location.reload();
       });
     };
@@ -983,7 +990,6 @@
   // BOOT
   // ═══════════════════════════════════════════════════════════
   function boot() {
-    // Флоатеры фона
     const floaters = $('bgFloaters');
     if (floaters) {
       const symbols = ['♠','♥','♦','♣','🎲','🃏','💰','⭐','✦'];
@@ -998,14 +1004,11 @@
       }
     }
 
-    // OBS-режим
-    if (OBS_MODE) {
-      document.body.classList.add('obs-mode');
-    }
+    if (OBS_MODE) document.body.classList.add('obs-mode');
 
-    // Загружаем состояние
     const hasSave = loadState();
-    if (hasSave) {
+    if (hasSave && STATE.started) {
+      // если игра была завершена — не пускаем сразу в finale, а показываем hub
       updateTopBars();
       renderHub();
       showScreen('hub');
@@ -1013,14 +1016,9 @@
       runIntro();
     }
 
-    // Resume audio on first click
     document.addEventListener('click', () => Sound.init(), { once: true });
-
-    // Кнопка "Закрыть" на модалке комнаты — блокируется крестиком, но необязательна
-    $('rulesClose')?.addEventListener('click', () => closeModal('modalRules'));
   }
 
-  // Запуск после загрузки DOM
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
   } else {
