@@ -2,36 +2,40 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#05020a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>КАЗИНО НОЛЬ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
-<body>
+<body data-act="1">
 
-  <div id="bgLayer" class="bg-layer">
+  <!-- ФОН -->
+  <div class="bg-layer">
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
     <div class="bg-floaters" id="bgFloaters"></div>
+    <div class="bg-glitch"></div>
   </div>
   <div class="grain-overlay"></div>
   <div class="vignette-overlay"></div>
+  <div class="transition-curtain" id="transitionCurtain"></div>
 
-  <div id="balanceBar" class="balance-bar hidden">
-    <div class="balance-icon">✦</div>
+  <!-- ПЛАШКИ БАЛАНСА -->
+  <div class="balance-bar hidden" id="balanceBar">
+    <div class="balance-icon">◆</div>
     <div class="balance-info">
       <div class="balance-label">БАЛАНС</div>
-      <div class="balance-value" id="balanceValue">1 000 000 ₽</div>
+      <div class="balance-value" id="balanceValue">—</div>
     </div>
     <div class="balance-track"><div class="balance-fill" id="balanceFill"></div></div>
   </div>
 
-  <div id="favorBar" class="favor-bar hidden">
-    <div class="favor-icon">✧</div>
+  <div class="favor-bar hidden" id="favorBar">
+    <div class="favor-icon">✦</div>
     <div class="favor-info">
       <div class="favor-label">УВАЖЕНИЕ</div>
       <div class="favor-value" id="favorValue">50</div>
@@ -39,183 +43,183 @@
     <div class="favor-track"><div class="favor-fill" id="favorFill"></div></div>
   </div>
 
-  <div id="transitionCurtain" class="transition-curtain"></div>
-
-  <div id="app">
-
-    <section id="screen-intro" class="screen active">
-      <div class="intro-container">
-        <div class="intro-lines">
-          <p class="intro-line" data-delay="600">Ты получил сообщение.</p>
-          <p class="intro-line" data-delay="2600">«Лифт в твоём доме останавливается<br>не только на твоём этаже».</p>
-          <p class="intro-line" data-delay="5000">Ты нажимаешь кнопку с надписью <span class="gold">«0»</span>.</p>
-          <p class="intro-line" data-delay="7200">Двери открываются.</p>
-          <p class="intro-line gold intro-line-final" data-delay="9000">Добро пожаловать в КАЗИНО НОЛЬ.</p>
-        </div>
-        <button id="introContinue" class="btn-gold hidden">ВОЙТИ</button>
+  <!-- ЭКРАН: ИНТРО -->
+  <section class="screen" id="screen-intro">
+    <div class="intro-container">
+      <div class="intro-lines">
+        <p class="intro-line" data-delay="500">Ты получил приглашение. Без подписи.</p>
+        <p class="intro-line" data-delay="2500">Заведение, которого нет на картах.</p>
+        <p class="intro-line" data-delay="4500">Двадцать комнат. Один выход.</p>
+        <p class="intro-line" data-delay="6500">И тот, кто покажет дорогу.</p>
+        <p class="intro-line intro-line-final" data-delay="8500">Добро пожаловать в КАЗИНО НОЛЬ</p>
       </div>
-    </section>
-
-    <section id="screen-hub" class="screen">
-      <div class="hub-wrap">
-        <header class="hub-header">
-          <div class="hub-title-small">Казино, которого нет на картах</div>
-          <h1 class="hub-title">КАЗИНО <span class="gold">НОЛЬ</span></h1>
-        </header>
-
-        <div class="hub-body">
-          <aside class="maestro-panel">
-            <div id="maestroContainer" class="maestro-container"></div>
-            <div class="maestro-name">МАЭСТРО</div>
-            <div class="maestro-speech" id="maestroSpeech">Двадцать комнат. Девяносто минут. Каждая комната — задание в казино. Пройдёшь — узнаешь правду.</div>
-          </aside>
-
-          <div class="rooms-area">
-            <div class="act-header">
-              <div class="act-title" id="actTitle">АКТ I</div>
-              <div class="act-subtitle" id="actSubtitle">Приглашение</div>
-              <button class="rules-link" id="rulesOpenBtn">📜 ПРАВИЛА</button>
-            </div>
-            <div class="rooms-grid" id="roomsGrid"></div>
-            <div class="code-progress" id="codeProgress"></div>
-          </div>
-        </div>
-
-        <footer class="hub-footer">
-          <button id="resetBtn" class="btn-ghost btn-danger">⟲ СБРОС</button>
-        </footer>
-      </div>
-    </section>
-
-    <section id="screen-dialogue" class="screen">
-      <div class="dialogue-wrap">
-        <div class="dialogue-maestro" id="dialogueMaestro"></div>
-        <div class="dialogue-body">
-          <div class="dialogue-name">МАЭСТРО</div>
-          <div class="dialogue-text" id="dialogueText"></div>
-          <div class="dialogue-choices" id="dialogueChoices"></div>
-          <button id="dialogueContinue" class="btn-gold hidden">ПРОДОЛЖИТЬ</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="screen-finale" class="screen">
-      <div class="finale-wrap">
-        <div class="vault" id="vault">
-          <div class="vault-outer">
-            <div class="vault-door">
-              <div class="vault-wheel"><div class="vault-spoke"></div><div class="vault-spoke"></div><div class="vault-spoke"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="finale-text" id="finaleText">
-          <p>Маэстро стоит перед сейфом.</p>
-          <p>Он протягивает тебе листок с четырьмя цифрами.</p>
-          <p class="gold">«Введи код. И мы узнаем, кто ты».</p>
-          <div class="finale-code-hint" id="finaleCodeHint"></div>
-        </div>
-
-        <div class="code-wrap" id="codeWrap">
-          <input type="text" id="codeInput" maxlength="4" placeholder="0000" inputmode="numeric" autocomplete="off">
-          <button class="btn-gold" id="codeSubmit">ОТКРЫТЬ</button>
-        </div>
-
-        <div class="finale-ending hidden" id="finaleEnding"></div>
-      </div>
-    </section>
-
-  </div>
-
-  <div id="modalRules" class="modal-overlay hidden">
-    <div class="modal-box modal-rules-box">
-      <button class="modal-close" data-close="modalRules">✕</button>
-      <h2 class="modal-title">КАК ПРОЙТИ КАЗИНО НОЛЬ</h2>
-      <div class="rules-list">
-        <div class="rule"><span class="rule-num">01</span><div><strong>Баланс 1 000 000 ₽</strong> — твой капитал. В каждой комнате указана стоимость бонуса/сессии. Она списывается с баланса. Выигрыш зачисляется обратно. В конце квеста разница = твоя прибыль или убыток.</div></div>
-        <div class="rule"><span class="rule-num">02</span><div><strong>Цель комнаты</strong> — сумма, которую нужно выиграть. Если твой выигрыш ≥ цели → <span class="gold">победа</span>. Если меньше → <span class="red">провал</span>. Система считает автоматически, сам решать не можешь.</div></div>
-        <div class="rule"><span class="rule-num">03</span><div><strong>Уважение (0–100).</strong> Растёт от честных ответов и хорошей игры. При <span class="gold">≥ 70</span> — <strong>второй шанс</strong> (один раз за квест): при провале можно переиграть. При <span class="gold">≥ 50</span> — Маэстро даёт подсказку к заданию.</div></div>
-        <div class="rule"><span class="rule-num">04</span><div><strong>Награда зрителю.</strong> Если в комнате выбирал зритель, и задание выполнено — он получает <strong>5 000 ₽</strong> (уважение ≥50), <strong>3 000 ₽</strong> (≥30), <strong>2 000 ₽</strong> (ниже).</div></div>
-        <div class="rule"><span class="rule-num">05</span><div><strong>Диалоги меняют задания.</strong> В 12 комнатах перед заданием — разговор с Маэстро. Твой ответ меняет стоимость, цель и уважение.</div></div>
-        <div class="rule"><span class="rule-num">06</span><div><strong>Цифры кода.</strong> После комнат 5, 10, 15, 19 Маэстро шепчет по одной цифре. Собери все 4 — введёшь в финале.</div></div>
-        <div class="rule"><span class="rule-num">07</span><div><strong>Три концовки</strong> зависят от уважения и последнего выбора.</div></div>
-      </div>
-      <button class="btn-gold btn-large" data-close="modalRules">ПОНЯТНО</button>
+      <button class="btn-gold btn-large hidden" id="introContinue">Войти</button>
     </div>
-  </div>
+  </section>
 
-  <div id="modalRoom" class="modal-overlay hidden">
+  <!-- ЭКРАН: ХАБ -->
+  <section class="screen" id="screen-hub">
+    <div class="hub-wrap">
+      <header class="hub-header">
+        <div class="hub-title-small">— интерактивный квест —</div>
+        <h1 class="hub-title">КАЗИНО <span class="gold">НОЛЬ</span></h1>
+      </header>
+      <div class="hub-body">
+        <aside class="maestro-panel">
+          <div class="maestro-container" id="maestroContainer"></div>
+          <div class="maestro-name">МАЭСТРО</div>
+          <div class="maestro-speech" id="maestroSpeech">Двадцать комнат. Баланс — миллион. Не подведи.</div>
+        </aside>
+        <main class="rooms-area">
+          <div class="act-header">
+            <div class="act-title" id="actTitle">АКТ I</div>
+            <div class="act-subtitle" id="actSubtitle">Приглашение</div>
+          </div>
+          <div class="rooms-grid" id="roomsGrid"></div>
+          <div class="code-progress" id="codeProgress"></div>
+        </main>
+      </div>
+      <footer class="hub-footer">
+        <button class="rules-link" id="rulesOpenBtn">Правила</button>
+        <button class="btn-ghost btn-small" id="soundToggleBtn">🔊 Звук: ВКЛ</button>
+        <button class="btn-ghost btn-danger btn-small" id="resetBtn">Сбросить прогресс</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ЭКРАН: ДИАЛОГ -->
+  <section class="screen" id="screen-dialogue">
+    <div class="dialogue-wrap">
+      <div class="dialogue-maestro" id="dialogueMaestro"></div>
+      <div class="dialogue-body">
+        <div class="dialogue-name">МАЭСТРО</div>
+        <div class="dialogue-text" id="dialogueText"></div>
+        <div class="dialogue-choices" id="dialogueChoices"></div>
+        <div class="dialogue-vote" id="dialogueVote">
+          <button class="btn-vote" id="voteBtn">🎮 Голосование чата (20с)</button>
+          <div class="vote-timer hidden" id="voteTimer">
+            <div class="vote-timer-bar" id="voteTimerBar"></div>
+            <span class="vote-timer-text" id="voteTimerText">20</span>
+          </div>
+        </div>
+        <button class="btn-gold hidden" id="dialogueContinue">Продолжить →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ЭКРАН: ФИНАЛ -->
+  <section class="screen" id="screen-finale">
+    <div class="finale-wrap">
+      <div class="vault" id="vault">
+        <div class="vault-outer">
+          <div class="vault-door">
+            <div class="vault-wheel">
+              <div class="vault-spoke"></div>
+              <div class="vault-spoke"></div>
+              <div class="vault-spoke"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="finale-text" id="finaleText">
+        <p>Четыре цифры. Ты собрал их по крупицам.</p>
+        <p>Введи код — и сейф откроется.</p>
+        <div class="finale-code-hint" id="finaleCodeHint">· · · ·</div>
+      </div>
+      <div class="code-wrap" id="codeWrap">
+        <input type="text" id="codeInput" maxlength="4" inputmode="numeric" placeholder="0000">
+        <button class="btn-gold" id="codeSubmit">Открыть</button>
+      </div>
+      <div class="finale-ending hidden" id="finaleEnding"></div>
+    </div>
+  </section>
+
+  <!-- МОДАЛКА: КОМНАТА -->
+  <div class="modal-overlay hidden" id="modalRoom">
     <div class="modal-box modal-room-box">
+      <button class="modal-close" id="roomClose">✕</button>
       <div class="room-header">
         <div class="room-num-big" id="roomNumBig">01</div>
         <div class="room-title-block">
-          <h2 class="room-title" id="roomTitle"></h2>
+          <div class="room-title" id="roomTitle"></div>
           <div class="room-location" id="roomLocation"></div>
         </div>
         <div class="room-diff" id="roomDiff"></div>
       </div>
-
       <div class="room-info-grid">
-        <div class="info-cell">
-          <div class="lbl">СЛОТ</div>
-          <div class="val" id="roomSlot">—</div>
-        </div>
-        <div class="info-cell">
-          <div class="lbl">ДЕЙСТВИЕ</div>
-          <div class="val" id="roomAction">—</div>
-        </div>
-        <div class="info-cell">
-          <div class="lbl">СТОИМОСТЬ</div>
-          <div class="val gold" id="roomCost">—</div>
-        </div>
-        <div class="info-cell">
-          <div class="lbl">ЦЕЛЬ</div>
-          <div class="val gold" id="roomTarget">—</div>
-        </div>
+        <div class="info-cell"><div class="lbl">СЛОТ</div><div class="val" id="roomSlot">—</div></div>
+        <div class="info-cell"><div class="lbl">ДЕЙСТВИЕ</div><div class="val" id="roomAction">—</div></div>
+        <div class="info-cell"><div class="lbl">СТОИМОСТЬ</div><div class="val gold" id="roomCost">—</div></div>
+        <div class="info-cell"><div class="lbl">ЦЕЛЬ</div><div class="val" id="roomTarget">—</div></div>
       </div>
-
       <div class="room-task-block">
         <div class="lbl">ЗАДАНИЕ</div>
         <div class="room-task" id="roomTask"></div>
         <div class="room-hint" id="roomHint"></div>
       </div>
-
-      <label class="input-lbl">Введи выигрыш с этого задания (₽)</label>
-      <input type="number" id="winInput" placeholder="0" min="0" autocomplete="off">
+      <label class="input-lbl" for="winInput">Сколько выиграл?</label>
+      <input type="number" id="winInput" placeholder="0" min="0">
       <div class="room-preview" id="roomPreview"></div>
-
       <div class="room-btn-row">
-        <button class="btn-success" id="btnCheck" disabled>ПРОВЕРИТЬ РЕЗУЛЬТАТ</button>
+        <button class="btn-success" id="btnCheck" disabled>Подтвердить результат</button>
       </div>
-      <button class="btn-ghost btn-skip" id="btnSkip">Пропустить (засчитать провал)</button>
+      <button class="btn-ghost btn-danger btn-skip" id="btnSkip">Провалил задание</button>
     </div>
   </div>
 
-  <div id="modalChat" class="modal-overlay hidden">
+  <!-- МОДАЛКА: ЧАТ -->
+  <div class="modal-overlay hidden" id="modalChat">
     <div class="modal-box modal-chat-box">
-      <div class="chat-badge">ЗРИТЕЛЬ ИЗ ЗАЛА</div>
-      <h2 class="chat-title" id="chatTitle">Слот на выбор зала</h2>
-      <p class="chat-desc" id="chatDesc"></p>
-      <p class="chat-reward-hint">🎁 Окупится бонус — зритель получит до 5 000 ₽</p>
-
-      <label class="input-lbl">Ник зрителя из чата</label>
-      <input type="text" id="viewerNameInput" placeholder="Введи ник" maxlength="32">
-      <button class="btn-gold" id="viewerSubmit" disabled>ПОДТВЕРДИТЬ НИК</button>
-      <button class="btn-ghost btn-small" id="viewerRandom">🎲 Случайный зритель</button>
-
-      <div class="chat-pick-result hidden" id="chatPickResult"></div>
-      <div class="chat-pick-extra" id="chatPickExtra"></div>
-
-      <button class="btn-gold btn-large hidden" id="chatPickContinue">К ЗАДАНИЮ</button>
+      <button class="modal-close" id="chatClose">✕</button>
+      <div class="chat-badge">🎁 ПРИЗ ЗРИТЕЛЮ</div>
+      <div class="chat-title" id="chatTitle">Голос зала</div>
+      <div class="chat-desc" id="chatDesc"></div>
+      <div class="chat-reward-hint">Победитель получит награду, если задание пройдёт</div>
+      <div id="chatStep1">
+        <input type="text" id="viewerNameInput" placeholder="Ник зрителя" maxlength="32">
+        <button class="btn-gold" id="viewerSubmit">Подтвердить</button>
+      </div>
+      <div id="chatStep2" class="hidden">
+        <div class="chat-pick-result" id="chatPickResult"></div>
+        <div class="chat-pick-extra" id="chatPickExtra"></div>
+        <button class="btn-gold" id="chatPickContinue">Начать игру</button>
+      </div>
     </div>
   </div>
 
-  <div id="resultOverlay" class="result-overlay hidden">
-    <div class="result-inner" id="resultInner"></div>
+  <!-- МОДАЛКА: ПРАВИЛА -->
+  <div class="modal-overlay hidden" id="modalRules">
+    <div class="modal-box modal-rules-box">
+      <button class="modal-close" id="rulesClose">✕</button>
+      <div class="modal-title">ПРАВИЛА</div>
+      <div class="rules-list">
+        <div class="rule"><div class="rule-num">01</div><div>Стартовый баланс — <strong>1 000 000 ₽</strong>. Всё, что заработаешь сверх — твоё.</div></div>
+        <div class="rule"><div class="rule-num">02</div><div>Каждая комната — реальное задание. Купи бонус / сделай спины / введи сумму выигрыша.</div></div>
+        <div class="rule"><div class="rule-num">03</div><div>Комната засчитана, если выигрыш <strong>≥ цели</strong>. Иначе — провал.</div></div>
+        <div class="rule"><div class="rule-num">04</div><div><strong>Уважение</strong> влияет на подсказки, второй шанс и награды зрителям.</div></div>
+        <div class="rule"><div class="rule-num">05</div><div>В комнатах-с-чатом <strong>зритель</strong> выбирает слот и получает приз при победе.</div></div>
+        <div class="rule"><div class="rule-num">06</div><div>За некоторые комнаты — <strong>цифра кода</strong>. Собери 4 — и открой сейф.</div></div>
+        <div class="rule"><div class="rule-num">07</div><div>3 победы подряд = <strong>стрик</strong>. Награда: +10 favor и +2% баланса.</div></div>
+      </div>
+    </div>
   </div>
+
+  <!-- МОДАЛКА: КАСТОМНЫЙ CONFIRM -->
+  <div class="modal-overlay hidden" id="modalConfirm">
+    <div class="modal-box modal-confirm-box">
+      <div class="modal-title">ПОДТВЕРДИ</div>
+      <div class="confirm-message" id="confirmMessage"></div>
+      <div class="confirm-buttons">
+        <button class="btn-ghost" id="confirmNo">Отмена</button>
+        <button class="btn-gold" id="confirmYes">Да</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST ДОСТИЖЕНИЙ -->
+  <div class="achievements-toast" id="achievementsToast"></div>
 
   <script src="js/data.js"></script>
-  <script src="js/maestro.js"></script>
   <script src="js/game.js"></script>
 </body>
 </html>
