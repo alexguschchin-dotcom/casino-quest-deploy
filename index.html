@@ -12,7 +12,6 @@
 </head>
 <body data-act="1">
 
-  <!-- ФОН -->
   <div class="bg-layer">
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
@@ -24,7 +23,6 @@
   <div class="vignette-overlay"></div>
   <div class="transition-curtain" id="transitionCurtain"></div>
 
-  <!-- ПЛАШКИ БАЛАНСА -->
   <div class="balance-bar hidden" id="balanceBar">
     <div class="balance-icon">◆</div>
     <div class="balance-info">
@@ -43,7 +41,6 @@
     <div class="favor-track"><div class="favor-fill" id="favorFill"></div></div>
   </div>
 
-  <!-- ЭКРАН: ИНТРО -->
   <section class="screen" id="screen-intro">
     <div class="intro-container">
       <div class="intro-lines">
@@ -57,7 +54,6 @@
     </div>
   </section>
 
-  <!-- ЭКРАН: ХАБ -->
   <section class="screen" id="screen-hub">
     <div class="hub-wrap">
       <header class="hub-header">
@@ -87,7 +83,6 @@
     </div>
   </section>
 
-  <!-- ЭКРАН: ДИАЛОГ -->
   <section class="screen" id="screen-dialogue">
     <div class="dialogue-wrap">
       <div class="dialogue-maestro" id="dialogueMaestro"></div>
@@ -95,19 +90,11 @@
         <div class="dialogue-name">МАЭСТРО</div>
         <div class="dialogue-text" id="dialogueText"></div>
         <div class="dialogue-choices" id="dialogueChoices"></div>
-        <div class="dialogue-vote" id="dialogueVote">
-          <button class="btn-vote" id="voteBtn">🎮 Голосование чата (20с)</button>
-          <div class="vote-timer hidden" id="voteTimer">
-            <div class="vote-timer-bar" id="voteTimerBar"></div>
-            <span class="vote-timer-text" id="voteTimerText">20</span>
-          </div>
-        </div>
         <button class="btn-gold hidden" id="dialogueContinue">Продолжить →</button>
       </div>
     </div>
   </section>
 
-  <!-- ЭКРАН: ФИНАЛ -->
   <section class="screen" id="screen-finale">
     <div class="finale-wrap">
       <div class="vault" id="vault">
@@ -124,7 +111,6 @@
       <div class="finale-text" id="finaleText">
         <p>Четыре цифры. Ты собрал их по крупицам.</p>
         <p>Введи код — и сейф откроется.</p>
-        <div class="finale-code-hint" id="finaleCodeHint">· · · ·</div>
       </div>
       <div class="code-wrap" id="codeWrap">
         <input type="text" id="codeInput" maxlength="4" inputmode="numeric" placeholder="0000">
@@ -134,9 +120,8 @@
     </div>
   </section>
 
-  <!-- МОДАЛКА: КОМНАТА -->
   <div class="modal-overlay hidden" id="modalRoom">
-    <div class="modal-box modal-room-box">
+    <div class="modal-box modal-room-box" id="modalRoomBox">
       <button class="modal-close" id="roomClose">✕</button>
       <div class="room-header">
         <div class="room-num-big" id="roomNumBig">01</div>
@@ -157,17 +142,20 @@
         <div class="room-task" id="roomTask"></div>
         <div class="room-hint" id="roomHint"></div>
       </div>
-      <label class="input-lbl" for="winInput">Сколько выиграл?</label>
-      <input type="number" id="winInput" placeholder="0" min="0">
-      <div class="room-preview" id="roomPreview"></div>
-      <div class="room-btn-row">
+
+      <div class="balance-input-block">
+        <div class="balance-row">
+          <span class="balance-row-lbl">БАЛАНС ДО:</span>
+          <span class="balance-row-val" id="balanceBefore">0 ₽</span>
+        </div>
+        <label class="input-lbl" for="balanceAfterInput">БАЛАНС ПОСЛЕ СЕССИИ</label>
+        <input type="number" id="balanceAfterInput" placeholder="0" min="0">
+        <div class="room-preview" id="roomPreview"></div>
         <button class="btn-success" id="btnCheck" disabled>Подтвердить результат</button>
       </div>
-      <button class="btn-ghost btn-danger btn-skip" id="btnSkip">Провалил задание</button>
     </div>
   </div>
 
-  <!-- МОДАЛКА: ЧАТ -->
   <div class="modal-overlay hidden" id="modalChat">
     <div class="modal-box modal-chat-box">
       <button class="modal-close" id="chatClose">✕</button>
@@ -187,24 +175,23 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: ПРАВИЛА -->
   <div class="modal-overlay hidden" id="modalRules">
     <div class="modal-box modal-rules-box">
       <button class="modal-close" id="rulesClose">✕</button>
       <div class="modal-title">ПРАВИЛА</div>
       <div class="rules-list">
-        <div class="rule"><div class="rule-num">01</div><div>Стартовый баланс — <strong>1 000 000 ₽</strong>. Всё, что заработаешь сверх — твоё.</div></div>
-        <div class="rule"><div class="rule-num">02</div><div>Каждая комната — реальное задание. Купи бонус / сделай спины / введи сумму выигрыша.</div></div>
-        <div class="rule"><div class="rule-num">03</div><div>Комната засчитана, если выигрыш <strong>≥ цели</strong>. Иначе — провал.</div></div>
-        <div class="rule"><div class="rule-num">04</div><div><strong>Уважение</strong> влияет на подсказки, второй шанс и награды зрителям.</div></div>
-        <div class="rule"><div class="rule-num">05</div><div>В комнатах-с-чатом <strong>зритель</strong> выбирает слот и получает приз при победе.</div></div>
-        <div class="rule"><div class="rule-num">06</div><div>За некоторые комнаты — <strong>цифра кода</strong>. Собери 4 — и открой сейф.</div></div>
-        <div class="rule"><div class="rule-num">07</div><div>3 победы подряд = <strong>стрик</strong>. Награда: +10 favor и +2% баланса.</div></div>
+        <div class="rule"><div class="rule-num">01</div><div>Стартовый баланс — <strong>1 000 000 ₽</strong>. Всё, что заработаешь — твоё.</div></div>
+        <div class="rule"><div class="rule-num">02</div><div>В каждой комнате вводи <strong>свой реальный баланс</strong> после сессии. Система сама посчитает профит.</div></div>
+        <div class="rule"><div class="rule-num">03</div><div>Можно купить <strong>несколько бонусок</strong> — просто введи итоговый баланс, когда закончишь.</div></div>
+        <div class="rule"><div class="rule-num">04</div><div><strong>Простая покупка</strong> — любой результат засчитывается.</div></div>
+        <div class="rule"><div class="rule-num">05</div><div><strong>Окупить</strong> — баланс должен остаться хотя бы прежним.</div></div>
+        <div class="rule"><div class="rule-num">06</div><div><strong>Заработать</strong> — профит должен превысить указанную цель.</div></div>
+        <div class="rule"><div class="rule-num">07</div><div><strong>Уважение</strong> влияет на второй шанс и награды зрителям.</div></div>
+        <div class="rule"><div class="rule-num">08</div><div>3 победы подряд = <strong>стрик</strong>: +10 favor и +2% баланса.</div></div>
       </div>
     </div>
   </div>
 
-  <!-- МОДАЛКА: КАСТОМНЫЙ CONFIRM -->
   <div class="modal-overlay hidden" id="modalConfirm">
     <div class="modal-box modal-confirm-box">
       <div class="modal-title">ПОДТВЕРДИ</div>
@@ -216,7 +203,6 @@
     </div>
   </div>
 
-  <!-- TOAST ДОСТИЖЕНИЙ -->
   <div class="achievements-toast" id="achievementsToast"></div>
 
   <script src="js/data.js"></script>
