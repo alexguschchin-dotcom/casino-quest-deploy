@@ -1,26 +1,11 @@
 /* ═══════════════════════════════════════════════════════════
-   Анимации
+   АНИМАЦИИ
    ═══════════════════════════════════════════════════════════ */
 
-@keyframes screenFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes overlayFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+@keyframes screenFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes overlayFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
 
 @keyframes introLineIn {
   0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
@@ -33,10 +18,7 @@
   100% { opacity: 1; transform: perspective(1400px) rotateX(0) translateY(0) scale(1); }
 }
 
-@keyframes choiceIn {
-  from { opacity: 0; transform: translateX(-12px); }
-  to { opacity: 1; transform: translateX(0); }
-}
+@keyframes choiceIn { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
 
 @keyframes bounceIn {
   0% { opacity: 0; transform: scale(0.5); }
@@ -44,123 +26,122 @@
   100% { transform: scale(1); }
 }
 
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
-}
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
 @keyframes pulseGold {
   0%, 100% { opacity: 0.75; text-shadow: 0 0 8px var(--gold-shadow); }
   50% { opacity: 1; text-shadow: 0 0 22px var(--gold); }
 }
 
-@keyframes vaultWheelSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
+@keyframes vaultWheelSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 @keyframes currentTilePulse {
-  0%, 100% { box-shadow: 0 0 30px rgba(245, 197, 66, 0.25), inset 0 0 30px rgba(245, 197, 66, 0.05); }
-  50% { box-shadow: 0 0 50px rgba(245, 197, 66, 0.5), inset 0 0 40px rgba(245, 197, 66, 0.1); }
+  0%, 100% { box-shadow: 0 0 30px var(--accent-shadow, rgba(245,197,66,.25)), inset 0 0 30px rgba(245,197,66,.05); }
+  50% { box-shadow: 0 0 50px var(--accent, rgba(245,197,66,.5)), inset 0 0 40px rgba(245,197,66,.1); }
 }
 
-/* ═══════════ ФОНОВЫЕ ОРБЫ ═══════════ */
-
+/* ─── ОРБЫ ─── */
 @keyframes orbFloat1 {
   0%, 100% { transform: translate(0, 0); }
   33% { transform: translate(80px, 60px); }
   66% { transform: translate(-40px, 120px); }
 }
-
 @keyframes orbFloat2 {
   0%, 100% { transform: translate(0, 0); }
   50% { transform: translate(-100px, -80px); }
 }
-
 @keyframes orbFloat3 {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); }
-  50% { transform: translate(-50%, -50%) scale(1.3); }
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; }
 }
-
 @keyframes raysShift {
   0%, 100% { opacity: 0.5; transform: translateX(-50%) rotate(0deg); }
   50% { opacity: 0.8; transform: translateX(-50%) rotate(4deg); }
 }
-
-/* ═══════════ ПАРЯЩИЕ СИМВОЛЫ ФОНА ═══════════ */
-
-@keyframes floaterDrift {
-  0% {
-    opacity: 0;
-    transform: translate(0, 100vh) rotate(0deg);
-  }
-  10% { opacity: 0.6; }
-  90% { opacity: 0.5; }
-  100% {
-    opacity: 0;
-    transform: translate(60px, -100px) rotate(360deg);
-  }
+@keyframes glitchFlash {
+  0%, 92%, 100% { opacity: 0; }
+  94% { opacity: 0.12; }
+  96% { opacity: 0; }
+  97% { opacity: 0.08; }
+  98% { opacity: 0; }
 }
 
-/* ═══════════ МАЭСТРО ═══════════ */
+/* ─── ФЛОАТЕРЫ ─── */
+@keyframes floaterDrift {
+  0% { opacity: 0; transform: translate(0, 100vh) rotate(0deg); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(60px, -100px) rotate(360deg); }
+}
 
+/* ─── МАЭСТРО ─── */
 @keyframes maestroFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }
-
 @keyframes eyePulse {
   0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 6px #f5c542); }
   50% { opacity: 1; filter: drop-shadow(0 0 16px #f5c542); }
 }
-
 @keyframes eyeBlink {
   0%, 92%, 100% { transform: scaleY(1); }
   95%, 97% { transform: scaleY(0.1); }
 }
-
 @keyframes sparkRise {
   0% { opacity: 0; transform: translate(0, 0); }
   20% { opacity: 1; }
   100% { opacity: 0; transform: translate(20px, -100px); }
 }
-
 @keyframes smokeDrift {
   0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
   50% { transform: translate(6px, -4px) scale(1.05); opacity: 0.6; }
 }
-
 @keyframes cardOrbit {
   0% { transform: translate(0, 0) rotate(-15deg); }
   50% { transform: translate(8px, -12px) rotate(15deg); }
   100% { transform: translate(0, 0) rotate(-15deg); }
 }
-
 @keyframes caneTilt {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }
 }
-
 @keyframes auraPulse {
   0%, 100% { opacity: 0.6; transform: scale(1); }
   50% { opacity: 0.9; transform: scale(1.05); }
+}
+
+/* ─── РЕАКЦИИ МАЭСТРО ─── */
+@keyframes auraBurst {
+  0% { opacity: 0.6; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 0.6; transform: scale(1); }
+}
+@keyframes maestroNod {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-4deg); }
+  60% { transform: rotate(3deg); }
+}
+@keyframes maestroShakeHead {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
 }
 
 .maestro-svg {
   animation: maestroFloat 6s ease-in-out infinite;
   width: 100%;
   height: 100%;
+  display: block;
 }
-
 .maestro-svg .eye-group {
   animation: eyePulse 2.8s ease-in-out infinite;
   transform-origin: center;
 }
-
 .maestro-svg .eye-group.blink {
   animation: eyePulse 2.8s ease-in-out infinite, eyeBlink 4s ease-in-out infinite;
 }
-
 .maestro-svg .spark {
   animation: sparkRise 4s ease-out infinite;
   transform-origin: center;
@@ -170,47 +151,38 @@
 .maestro-svg .spark:nth-child(3) { animation-delay: 1.6s; }
 .maestro-svg .spark:nth-child(4) { animation-delay: 2.4s; }
 .maestro-svg .spark:nth-child(5) { animation-delay: 3.2s; }
-
-.maestro-svg .smoke {
-  animation: smokeDrift 7s ease-in-out infinite;
-}
+.maestro-svg .smoke { animation: smokeDrift 7s ease-in-out infinite; }
 .maestro-svg .smoke:nth-child(2) { animation-delay: 2s; }
 .maestro-svg .smoke:nth-child(3) { animation-delay: 4s; }
-
 .maestro-svg .floating-card {
   animation: cardOrbit 8s ease-in-out infinite;
   transform-origin: center;
+  transform-box: fill-box;
 }
 .maestro-svg .floating-card.delay-1 { animation-delay: 2s; }
 .maestro-svg .floating-card.delay-2 { animation-delay: 4s; }
-
 .maestro-svg .cane {
   animation: caneTilt 5s ease-in-out infinite;
   transform-origin: top center;
 }
-
 .maestro-svg .aura {
   animation: auraPulse 5s ease-in-out infinite;
   transform-origin: center;
 }
 
-/* ═══════════ ЧАСТИЦЫ ПОБЕДЫ ═══════════ */
+.maestro-svg.reacting-win .aura { animation: auraBurst 1.5s ease-out; }
+.maestro-svg.reacting-win .eye-group { filter: drop-shadow(0 0 25px #ffe08a); }
+.maestro-svg.reacting-lose { filter: grayscale(0.5) brightness(0.7); transition: filter 0.8s; }
+.maestro-svg.reacting-lose .aura { animation: auraPulse 5s ease-in-out infinite; }
 
+/* ─── ЧАСТИЦЫ ─── */
 @keyframes goldParticleFall {
-  0% {
-    opacity: 1;
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(120vh) rotate(720deg) scale(0.5);
-  }
+  0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(120vh) rotate(720deg) scale(0.5); }
 }
-
 .gold-particle {
   position: fixed;
-  width: 8px;
-  height: 8px;
+  width: 8px; height: 8px;
   background: var(--gold);
   border-radius: 50%;
   pointer-events: none;
@@ -218,21 +190,20 @@
   box-shadow: 0 0 12px var(--gold), 0 0 24px var(--gold-shadow);
   animation: goldParticleFall 3s ease-out forwards;
 }
+.gold-particle.diamond { border-radius: 1px; background: var(--gold-bright); transform: rotate(45deg); }
 
-.gold-particle.diamond {
-  border-radius: 1px;
-  background: var(--gold-bright);
-  transform: rotate(45deg);
-}
-
-/* ═══════════ ВСПЫШКИ / ТРЯСКА ═══════════ */
-
+/* ─── ВСПЫШКИ ─── */
 @keyframes flashRed {
   0%, 100% { background-color: transparent; }
   30% { background-color: rgba(255, 59, 59, 0.35); }
 }
-
 .flash-red { animation: flashRed 0.55s ease; }
+
+@keyframes flashGold {
+  0%, 100% { background-color: transparent; }
+  30% { background-color: rgba(245, 197, 66, 0.25); }
+}
+.flash-gold { animation: flashGold 0.7s ease; }
 
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
@@ -241,26 +212,14 @@
   60% { transform: translateX(-6px); }
   80% { transform: translateX(6px); }
 }
-
 .shake { animation: shake 0.45s ease; }
 
-/* ═══════════ ВСПЛЫВАЮЩИЕ ЧИСЛА ═══════════ */
-
+/* ─── ЧИСЛА ─── */
 @keyframes floatUpFade {
-  0% {
-    opacity: 0;
-    transform: translateY(0) scale(0.8);
-  }
-  20% {
-    opacity: 1;
-    transform: translateY(-20px) scale(1.1);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-80px) scale(1);
-  }
+  0% { opacity: 0; transform: translateY(0) scale(0.8); }
+  20% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-80px) scale(1); }
 }
-
 .floating-number {
   position: fixed;
   font-family: 'Cinzel', serif;
@@ -270,25 +229,83 @@
   z-index: 4000;
   animation: floatUpFade 2s ease-out forwards;
 }
+.floating-number.gain { color: var(--gold); text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold-shadow); }
+.floating-number.loss { color: var(--red); text-shadow: 0 0 20px var(--red), 0 0 40px var(--red-glow); }
+.floating-number.favor-gain { color: var(--gold-bright); text-shadow: 0 0 15px var(--gold); font-size: 1.3rem; }
+.floating-number.favor-loss { color: #ff7a7a; text-shadow: 0 0 15px var(--red-glow); font-size: 1.3rem; }
 
-.floating-number.gain {
+/* ─── BUMP (пульс баланса) ─── */
+@keyframes bump {
+  50% { transform: scale(1.12); color: var(--gold-bright); text-shadow: 0 0 25px var(--gold); }
+}
+.balance-value.bump { animation: bump 0.4s ease; }
+.favor-value.bump { animation: bump 0.4s ease; }
+
+/* ─── ЦИФРА ВЖИГАНИЕ ─── */
+@keyframes digitIgnite {
+  0% { transform: scale(1); }
+  20% { transform: scale(1.5); background: var(--gold); color: #05020a; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.digit.filled.just-filled { animation: digitIgnite 0.8s ease; }
+
+/* ─── ACHIEVEMENTS TOAST ─── */
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateX(120%); }
+  10% { opacity: 1; transform: translateX(0); }
+  90% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(120%); }
+}
+.achievement-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: linear-gradient(135deg, rgba(20,10,32,.98), rgba(40,20,60,.98));
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.8), 0 0 30px var(--gold-shadow);
+  animation: toastIn 4s ease forwards;
+  margin-bottom: 10px;
+  min-width: 280px;
+}
+.achievement-toast .icon { font-size: 1.8rem; }
+.achievement-toast .text { flex: 1; }
+.achievement-toast .title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 2px;
   color: var(--gold);
-  text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold-shadow);
+  text-transform: uppercase;
+}
+.achievement-toast .desc {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  font-style: italic;
 }
 
-.floating-number.loss {
-  color: var(--red);
-  text-shadow: 0 0 20px var(--red), 0 0 40px var(--red-glow);
+/* ─── VOTE TIMER ─── */
+@keyframes votePulse {
+  0%, 100% { box-shadow: 0 0 20px var(--purple-glow); }
+  50% { box-shadow: 0 0 40px var(--purple); }
 }
+.vote-timer { animation: votePulse 1s ease-in-out infinite; }
 
-.floating-number.favor-gain {
-  color: var(--gold-bright);
-  text-shadow: 0 0 15px var(--gold);
-  font-size: 1.3rem;
+/* ─── VAULT OPEN BURST ─── */
+@keyframes vaultBurst {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(2.5); }
 }
-
-.floating-number.favor-loss {
-  color: #ff7a7a;
-  text-shadow: 0 0 15px var(--red-glow);
-  font-size: 1.3rem;
+.vault-burst {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 100px; height: 100px;
+  margin: -50px 0 0 -50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-bright) 0%, transparent 70%);
+  animation: vaultBurst 1.5s ease-out forwards;
+  pointer-events: none;
 }
