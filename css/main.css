@@ -1,10 +1,12 @@
 /* ═══════════════════════════════════════════════════════════
-   КАЗИНО НОЛЬ — итоговый main.css
+   КАЗИНО НОЛЬ — main.css (v3 с act-темами, OBS-режимом,
+   реакциями Маэстро, достижениями, голосованием)
    ═══════════════════════════════════════════════════════════ */
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
+  /* базовые цвета */
   --bg-deep: #05020a;
   --bg-mid: #0d0518;
   --bg-card: rgba(20, 10, 32, 0.85);
@@ -27,7 +29,42 @@
   --border-strong: rgba(245, 197, 66, 0.35);
   --shadow-deep: 0 30px 100px rgba(0, 0, 0, 0.85);
   --shadow-card: 0 12px 48px rgba(0, 0, 0, 0.6);
+
+  /* act-переменные (по умолчанию — Акт I) */
+  --accent: var(--gold);
+  --accent-bright: var(--gold-bright);
+  --accent-shadow: var(--gold-shadow);
 }
+
+/* ═══════════════ АКТ-ТЕМЫ ═══════════════ */
+
+body[data-act="1"] {
+  --accent: #f5c542;
+  --accent-bright: #ffe08a;
+  --accent-shadow: rgba(245, 197, 66, 0.35);
+}
+body[data-act="2"] {
+  --accent: #b06cff;
+  --accent-bright: #d4a5ff;
+  --accent-shadow: rgba(176, 108, 255, 0.4);
+}
+body[data-act="3"] {
+  --accent: #ff8a4d;
+  --accent-bright: #ffb380;
+  --accent-shadow: rgba(255, 138, 77, 0.45);
+}
+body[data-act="4"] {
+  --accent: #ff3b5c;
+  --accent-bright: #ff7085;
+  --accent-shadow: rgba(255, 59, 92, 0.5);
+}
+body[data-act="5"] {
+  --accent: #ffe08a;
+  --accent-bright: #fff4c8;
+  --accent-shadow: rgba(255, 224, 138, 0.6);
+}
+
+/* ═══════════════ БАЗА ═══════════════ */
 
 html, body { height: 100%; }
 
@@ -54,6 +91,33 @@ body {
     radial-gradient(ellipse at 50% 100%, rgba(90, 20, 120, 0.08) 0%, transparent 60%),
     linear-gradient(180deg, #060211 0%, #0a0514 40%, #05020a 100%);
   overflow: hidden;
+  transition: background 1.5s ease;
+}
+
+/* Смена фона по актам */
+body[data-act="2"] .bg-layer {
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(176, 108, 255, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(120, 60, 200, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0318 0%, #080314 40%, #05020a 100%);
+}
+body[data-act="3"] .bg-layer {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 138, 77, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 90%, rgba(200, 60, 20, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #100510 0%, #0a0208 40%, #05020a 100%);
+}
+body[data-act="4"] .bg-layer {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 59, 92, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(150, 20, 40, 0.1) 0%, transparent 50%),
+    linear-gradient(180deg, #12020a 0%, #08020a 40%, #05020a 100%);
+}
+body[data-act="5"] .bg-layer {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255, 224, 138, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 30% 80%, rgba(245, 197, 66, 0.12) 0%, transparent 50%),
+    linear-gradient(180deg, #15090a 0%, #0a0508 40%, #05020a 100%);
 }
 
 .bg-orb {
@@ -62,24 +126,29 @@ body {
   filter: blur(80px);
   opacity: 0.4;
   pointer-events: none;
+  transition: background 1.5s ease;
 }
 
 .bg-orb-1 {
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(138, 43, 226, 0.5), transparent 70%);
-  top: -100px;
-  left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, var(--accent-shadow, rgba(138, 43, 226, 0.5)), transparent 70%);
+  top: -100px; left: -100px;
   animation: orbFloat1 28s ease-in-out infinite;
 }
 
 .bg-orb-2 {
-  width: 400px;
-  height: 400px;
+  width: 400px; height: 400px;
   background: radial-gradient(circle, rgba(245, 197, 66, 0.35), transparent 70%);
-  bottom: -100px;
-  right: -100px;
+  bottom: -100px; right: -100px;
   animation: orbFloat2 35s ease-in-out infinite;
+}
+
+.bg-orb-3 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(245, 197, 66, 0.22), transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: orbFloat3 40s ease-in-out infinite;
 }
 
 .bg-floaters {
@@ -93,14 +162,25 @@ body {
   position: absolute;
   font-size: 24px;
   opacity: 0;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.4));
   animation: floaterDrift 25s linear infinite;
+  transition: color 1.5s ease;
 }
 
 .floater.card { font-size: 28px; color: #e8ddf0; }
-.floater.die { font-size: 20px; color: var(--gold); }
+.floater.die  { font-size: 20px; color: var(--accent, var(--gold)); }
 .floater.chip { font-size: 18px; color: var(--purple); }
+
+/* Глитч-слой (редкая вспышка) */
+.bg-glitch {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, var(--purple), transparent 40%, transparent 60%, var(--gold));
+  animation: glitchFlash 20s infinite;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
 
 .grain-overlay {
   position: fixed;
@@ -142,7 +222,7 @@ body {
 }
 
 .balance-bar { left: 20px; }
-.favor-bar { right: 20px; }
+.favor-bar   { right: 20px; }
 
 .balance-bar.hidden,
 .favor-bar.hidden {
@@ -154,7 +234,7 @@ body {
 .balance-icon,
 .favor-icon {
   font-size: 1.4rem;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   animation: pulseGold 3s ease-in-out infinite;
 }
 
@@ -178,9 +258,11 @@ body {
   font-family: 'Cinzel', serif;
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   letter-spacing: 1px;
-  text-shadow: 0 0 20px var(--gold-shadow);
+  text-shadow: 0 0 20px var(--accent-shadow, var(--gold-shadow));
+  display: inline-block;
+  transform-origin: left center;
 }
 
 .balance-value.negative {
@@ -192,16 +274,16 @@ body {
   font-family: 'Cinzel', serif;
   font-weight: 700;
   font-size: 1rem;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   min-width: 30px;
+  display: inline-block;
+  transform-origin: left center;
 }
 
 .balance-track,
 .favor-track {
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
+  bottom: -1px; left: 0; right: 0;
   height: 2px;
   background: rgba(255, 255, 255, 0.04);
   border-radius: 0 0 4px 4px;
@@ -211,12 +293,12 @@ body {
 .balance-fill,
 .favor-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--gold-bright));
+  background: linear-gradient(90deg, var(--gold-dim), var(--accent, var(--gold)), var(--accent-bright, var(--gold-bright)));
   transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1), background 0.4s;
   box-shadow: 0 0 8px currentColor;
 }
 
-.balance-fill.warn { background: linear-gradient(90deg, #a3301f, #ff8a4d); }
+.balance-fill.warn   { background: linear-gradient(90deg, #a3301f, #ff8a4d); }
 .balance-fill.danger { background: linear-gradient(90deg, #7a0f0f, #ff3b3b); }
 
 /* ═══════════════ КНОПКИ ═══════════════ */
@@ -242,10 +324,8 @@ body {
 .btn-gold::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
   transition: left 0.6s;
 }
@@ -257,7 +337,7 @@ body {
   box-shadow: 0 10px 30px rgba(245, 197, 66, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
-.btn-gold:active { transform: translateY(0); }
+.btn-gold:active  { transform: translateY(0); }
 .btn-gold:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 .btn-gold.btn-large { padding: 16px 40px; font-size: 0.95rem; }
 
@@ -276,7 +356,7 @@ body {
 }
 
 .btn-ghost:hover {
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   border-color: var(--border);
 }
 
@@ -326,7 +406,7 @@ body {
   letter-spacing: 2px;
   padding: 8px 16px;
   background: transparent;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   border: 1px solid var(--border);
   border-radius: 3px;
   cursor: pointer;
@@ -337,7 +417,7 @@ body {
 
 .rules-link:hover {
   background: rgba(245, 197, 66, 0.08);
-  border-color: var(--gold);
+  border-color: var(--accent, var(--gold));
 }
 
 /* ═══════════════ ЭКРАНЫ ═══════════════ */
@@ -357,8 +437,8 @@ body {
 }
 
 .hidden { display: none !important; }
-.gold { color: var(--gold); }
-.red { color: var(--red); }
+.gold   { color: var(--gold); }
+.red    { color: var(--red); }
 
 .transition-curtain {
   position: fixed;
@@ -446,10 +526,11 @@ body {
 }
 
 .hub-title .gold {
-  background: linear-gradient(135deg, #ffe08a, var(--gold), #b8860b);
+  background: linear-gradient(135deg, var(--accent-bright, #ffe08a), var(--accent, #f5c542));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  transition: background 1.5s ease;
 }
 
 .hub-body {
@@ -478,17 +559,16 @@ body {
 .maestro-panel::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent, var(--gold)), transparent);
   opacity: 0.6;
+  transition: background 1.5s ease;
 }
 
 .maestro-panel:hover { border-color: var(--border-strong); }
 
-/* ═══ МАЭСТРО — контейнер в хабе (плотный фон) ═══ */
+/* ═══ МАЭСТРО — контейнер в хабе ═══ */
 .maestro-container {
   width: 100%;
   height: 300px;
@@ -501,6 +581,7 @@ body {
   border-radius: 6px;
   overflow: hidden;
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+  isolation: isolate;
 }
 
 .maestro-container .maestro-svg {
@@ -509,17 +590,19 @@ body {
   max-width: 100%;
   max-height: 100%;
   display: block;
+  opacity: 1 !important;
 }
 
 .maestro-name {
   font-family: 'Cinzel', serif;
   font-size: 0.75rem;
   letter-spacing: 4px;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   margin-bottom: 12px;
   margin-top: 12px;
   text-transform: uppercase;
   font-weight: 700;
+  transition: color 1.5s ease;
 }
 
 .maestro-speech {
@@ -552,8 +635,9 @@ body {
   font-size: 1.3rem;
   font-weight: 700;
   letter-spacing: 5px;
-  color: var(--gold);
-  text-shadow: 0 0 30px var(--gold-shadow);
+  color: var(--accent, var(--gold));
+  text-shadow: 0 0 30px var(--accent-shadow, var(--gold-shadow));
+  transition: color 1.5s ease;
 }
 
 .act-subtitle {
@@ -585,29 +669,30 @@ body {
   position: relative;
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  transform-style: preserve-3d;
 }
 
 .room-tile::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, transparent 30%, rgba(245, 197, 66, 0.08) 100%);
+  background: linear-gradient(135deg, transparent 30%, var(--accent-shadow, rgba(245, 197, 66, 0.08)) 100%);
   opacity: 0;
   transition: opacity 0.35s;
   pointer-events: none;
 }
 
 .room-tile:hover:not(.done):not(.locked) {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 197, 66, 0.2);
+  border-color: var(--accent, var(--gold));
+  transform: translateY(-6px) rotateX(4deg) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px var(--accent-shadow, rgba(245, 197, 66, 0.2));
 }
 
 .room-tile:hover:not(.done):not(.locked)::before { opacity: 1; }
 
 .room-tile .room-num {
   font-family: 'Cinzel', serif;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--gold-dim);
   line-height: 1;
@@ -617,8 +702,8 @@ body {
 }
 
 .room-tile:hover:not(.done):not(.locked) .room-num {
-  color: var(--gold-bright);
-  text-shadow: 0 0 20px var(--gold-shadow);
+  color: var(--accent-bright, var(--gold-bright));
+  text-shadow: 0 0 20px var(--accent-shadow, var(--gold-shadow));
 }
 
 .room-tile .room-name {
@@ -633,8 +718,7 @@ body {
 
 .room-tile .room-difficulty {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 8px; right: 8px;
   font-family: 'Cinzel', serif;
   font-size: 0.52rem;
   letter-spacing: 1px;
@@ -643,11 +727,28 @@ body {
   z-index: 2;
 }
 
-.room-difficulty.easy { color: var(--green); background: rgba(53, 208, 127, 0.15); }
-.room-difficulty.medium { color: var(--gold); background: rgba(245, 197, 66, 0.15); }
-.room-difficulty.hard { color: #ff8a4d; background: rgba(255, 138, 77, 0.15); }
-.room-difficulty.veryhard { color: var(--red); background: rgba(255, 59, 59, 0.15); }
-.room-difficulty.extreme { color: #b388ff; background: rgba(179, 136, 255, 0.18); }
+/* Множитель в углу плитки */
+.room-tile .room-mult {
+  position: absolute;
+  bottom: 6px; left: 8px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.6rem;
+  color: var(--accent, var(--gold));
+  opacity: 0.85;
+  z-index: 2;
+  letter-spacing: 1px;
+  transition: color 1.5s ease;
+}
+
+body[data-act="3"] .room-tile .room-mult { color: #ff8a4d; }
+body[data-act="4"] .room-tile .room-mult { color: #ff3b5c; }
+body[data-act="5"] .room-tile .room-mult { color: #ffe08a; }
+
+.room-difficulty.easy     { color: var(--green); background: rgba(53, 208, 127, 0.15); }
+.room-difficulty.medium   { color: var(--gold);  background: rgba(245, 197, 66, 0.15); }
+.room-difficulty.hard     { color: #ff8a4d;      background: rgba(255, 138, 77, 0.15); }
+.room-difficulty.veryhard { color: var(--red);   background: rgba(255, 59, 59, 0.15); }
+.room-difficulty.extreme  { color: #b388ff;      background: rgba(179, 136, 255, 0.18); }
 
 .room-tile.done {
   background: rgba(53, 208, 127, 0.04);
@@ -661,8 +762,7 @@ body {
 .room-tile.done::after {
   content: '✓';
   position: absolute;
-  top: 8px;
-  right: 10px;
+  top: 8px; right: 10px;
   font-size: 1.1rem;
   color: var(--green);
   font-weight: 700;
@@ -678,15 +778,15 @@ body {
 .room-tile.locked::after {
   content: '🔒';
   position: absolute;
-  top: 6px;
-  right: 8px;
+  top: 6px; right: 8px;
   font-size: 0.8rem;
   opacity: 0.6;
 }
 
 .room-tile.current {
-  border-color: var(--gold);
-  box-shadow: 0 0 25px rgba(245, 197, 66, 0.3), inset 0 0 25px rgba(245, 197, 66, 0.05);
+  border-color: var(--accent, var(--gold));
+  box-shadow: 0 0 25px var(--accent-shadow, rgba(245, 197, 66, 0.3)),
+              inset 0 0 25px rgba(245, 197, 66, 0.05);
   animation: currentTilePulse 3s ease-in-out infinite;
 }
 
@@ -698,16 +798,15 @@ body {
 .room-tile.chat-room .room-num { color: var(--purple); }
 
 .room-tile.final-room {
-  border-color: var(--gold);
+  border-color: var(--accent, var(--gold));
   background: linear-gradient(145deg, rgba(45, 25, 15, 0.95), rgba(20, 10, 25, 0.95));
 }
 
-.room-tile.final-room .room-num { color: var(--gold-bright); }
+.room-tile.final-room .room-num { color: var(--accent-bright, var(--gold-bright)); }
 
 .room-tile .room-reward-hint {
   position: absolute;
-  bottom: 6px;
-  right: 8px;
+  bottom: 6px; right: 8px;
   font-size: 0.6rem;
   color: var(--purple);
   opacity: 0.85;
@@ -754,9 +853,9 @@ body {
 }
 
 .code-progress .digit.filled {
-  color: var(--gold-bright);
-  text-shadow: 0 0 20px var(--gold-shadow);
-  border-color: var(--gold);
+  color: var(--accent-bright, var(--gold-bright));
+  text-shadow: 0 0 20px var(--accent-shadow, var(--gold-shadow));
+  border-color: var(--accent, var(--gold));
   background: rgba(245, 197, 66, 0.06);
 }
 
@@ -765,6 +864,11 @@ body {
   margin-top: 32px;
   padding-top: 20px;
   border-top: 1px solid var(--border-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ═══════════════ ДИАЛОГ ═══════════════ */
@@ -779,17 +883,19 @@ body {
   min-height: calc(100vh - 120px);
 }
 
-/* ═══ МАЭСТРО — контейнер в диалоге (плотный фон) ═══ */
+/* ═══ МАЭСТРО — контейнер в диалоге (фикс прозрачности) ═══ */
 .dialogue-maestro {
   width: 100%;
   height: 460px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 40%, rgba(30, 15, 50, 0.98) 0%, rgba(5, 2, 10, 0.99) 100%);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(60, 30, 90, 0.98) 0%, rgba(10, 5, 18, 0.99) 100%);
   border-radius: 6px;
   overflow: hidden;
   box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.7);
+  isolation: isolate;
 }
 
 .dialogue-maestro .maestro-svg {
@@ -798,6 +904,10 @@ body {
   max-width: 100%;
   max-height: 100%;
   display: block;
+  opacity: 1 !important;
+  filter:
+    drop-shadow(0 0 40px rgba(138, 43, 226, 0.35))
+    drop-shadow(0 0 80px rgba(245, 197, 66, 0.15));
 }
 
 .dialogue-body {
@@ -806,7 +916,7 @@ body {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
+  border-left: 3px solid var(--accent, var(--gold));
   border-radius: 4px;
   box-shadow: var(--shadow-card);
   position: relative;
@@ -816,22 +926,20 @@ body {
 .dialogue-body::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 1px;
-  background: linear-gradient(90deg, var(--gold), transparent);
+  background: linear-gradient(90deg, var(--accent, var(--gold)), transparent);
 }
 
 .dialogue-name {
   font-family: 'Cinzel', serif;
   font-size: 0.72rem;
   letter-spacing: 4px;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   text-transform: uppercase;
   margin-bottom: 16px;
   font-weight: 700;
-  text-shadow: 0 0 20px var(--gold-shadow);
+  text-shadow: 0 0 20px var(--accent-shadow, var(--gold-shadow));
 }
 
 .dialogue-text {
@@ -847,7 +955,7 @@ body {
 
 .dialogue-text::after {
   content: '▍';
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   animation: blink 1s infinite;
   margin-left: 2px;
 }
@@ -880,17 +988,16 @@ body {
 .dialogue-choice::before {
   content: '▸';
   position: absolute;
-  left: 16px;
-  top: 50%;
+  left: 16px; top: 50%;
   transform: translateY(-50%);
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   opacity: 0.4;
   transition: all 0.3s;
 }
 
 .dialogue-choice:hover {
-  border-color: var(--gold);
-  color: var(--gold-bright);
+  border-color: var(--accent, var(--gold));
+  color: var(--accent-bright, var(--gold-bright));
   transform: translateX(4px);
   background: rgba(245, 197, 66, 0.04);
 }
@@ -902,7 +1009,68 @@ body {
   animation: fadeIn 0.5s ease;
 }
 
-/* ═══════════════ МОДАЛКИ (общие) ═══════════════ */
+/* ═══ ГОЛОСОВАНИЕ ЧАТА ═══ */
+
+.dialogue-vote { margin-top: 16px; }
+
+.btn-vote {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--purple);
+  border: 1px solid var(--purple);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  width: 100%;
+}
+
+.btn-vote:hover:not(:disabled) {
+  background: rgba(138, 43, 226, 0.15);
+  box-shadow: 0 0 20px var(--purple-glow);
+}
+
+.btn-vote:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.vote-timer {
+  position: relative;
+  margin-top: 10px;
+  height: 30px;
+  background: rgba(138, 43, 226, 0.1);
+  border: 1px solid var(--purple);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.vote-timer-bar {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple), #d4a5ff);
+  transition: width 1s linear;
+  box-shadow: 0 0 20px var(--purple-glow);
+}
+
+.vote-timer-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ═══════════════ МОДАЛКИ ═══════════════ */
 
 .modal-overlay {
   position: fixed;
@@ -935,19 +1103,15 @@ body {
 .modal-box::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 0; left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent, var(--gold)), transparent);
 }
 
 .modal-close {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  width: 32px;
-  height: 32px;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -969,14 +1133,14 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   text-align: center;
   margin-bottom: 24px;
   letter-spacing: 3px;
-  text-shadow: 0 0 30px var(--gold-shadow);
+  text-shadow: 0 0 30px var(--accent-shadow, var(--gold-shadow));
 }
 
-/* ═══════════════ МОДАЛКА ПРАВИЛ ═══════════════ */
+/* ═══ МОДАЛКА ПРАВИЛ ═══ */
 
 .modal-rules-box { max-width: 680px; }
 
@@ -994,7 +1158,7 @@ body {
   align-items: start;
   padding: 12px 14px;
   background: rgba(138, 43, 226, 0.04);
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--accent, var(--gold));
   border-radius: 0 3px 3px 0;
 }
 
@@ -1013,9 +1177,9 @@ body {
   line-height: 1.55;
 }
 
-.rule strong { color: var(--gold-bright); font-weight: 600; }
+.rule strong { color: var(--accent-bright, var(--gold-bright)); font-weight: 600; }
 
-/* ═══════════════ МОДАЛКА КОМНАТЫ ═══════════════ */
+/* ═══ МОДАЛКА КОМНАТЫ ═══ */
 
 .modal-room-box { max-width: 620px; }
 
@@ -1045,10 +1209,10 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.3rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   margin-bottom: 4px;
   letter-spacing: 1px;
-  text-shadow: 0 0 20px var(--gold-shadow);
+  text-shadow: 0 0 20px var(--accent-shadow, var(--gold-shadow));
 }
 
 .room-location {
@@ -1070,13 +1234,13 @@ body {
   white-space: nowrap;
 }
 
-.room-diff.easy { color: var(--green); }
-.room-diff.medium { color: var(--gold); }
-.room-diff.hard { color: #ff8a4d; }
+.room-diff.easy     { color: var(--green); }
+.room-diff.medium   { color: var(--gold); }
+.room-diff.hard     { color: #ff8a4d; }
 .room-diff.veryhard { color: var(--red); }
-.room-diff.extreme { color: #b388ff; }
+.room-diff.extreme  { color: #b388ff; }
 
-/* — 4 инфо-ячейки (слот, действие, стоимость, цель) — */
+/* — 4 инфо-ячейки — */
 .room-info-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1104,13 +1268,13 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   letter-spacing: 0.5px;
 }
 
 .info-cell .val.gold {
-  color: var(--gold);
-  text-shadow: 0 0 15px var(--gold-shadow);
+  color: var(--accent, var(--gold));
+  text-shadow: 0 0 15px var(--accent-shadow, var(--gold-shadow));
 }
 
 .room-task-block {
@@ -1166,7 +1330,7 @@ body {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border-soft);
   border-radius: 3px;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   font-family: 'Cinzel', serif;
   font-size: 1.2rem;
   text-align: center;
@@ -1177,7 +1341,7 @@ body {
 }
 
 #winInput:focus {
-  border-color: var(--gold);
+  border-color: var(--accent, var(--gold));
   box-shadow: 0 0 20px rgba(245, 197, 66, 0.2);
   background: rgba(245, 197, 66, 0.04);
 }
@@ -1198,18 +1362,10 @@ body {
   transition: all 0.3s;
 }
 
-.room-preview.positive {
-  color: var(--green);
-  text-shadow: 0 0 20px var(--green-glow);
-}
-
-.room-preview.negative {
-  color: var(--red);
-  text-shadow: 0 0 20px var(--red-glow);
-}
-
-.room-preview.success { color: var(--green); }
-.room-preview.fail { color: var(--red); }
+.room-preview.positive { color: var(--green); text-shadow: 0 0 20px var(--green-glow); }
+.room-preview.negative { color: var(--red);   text-shadow: 0 0 20px var(--red-glow); }
+.room-preview.success  { color: var(--green); }
+.room-preview.fail     { color: var(--red); }
 
 .room-btn-row {
   display: flex;
@@ -1229,7 +1385,7 @@ body {
 
 .btn-skip:hover { opacity: 1; }
 
-/* ═══════════════ МОДАЛКА ЧАТ ═══════════════ */
+/* ═══ МОДАЛКА ЧАТ ═══ */
 
 .modal-chat-box {
   max-width: 520px;
@@ -1255,9 +1411,9 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--accent, var(--gold));
   margin-bottom: 12px;
-  text-shadow: 0 0 25px var(--gold-shadow);
+  text-shadow: 0 0 25px var(--accent-shadow, var(--gold-shadow));
 }
 
 .chat-desc {
@@ -1296,7 +1452,7 @@ body {
 }
 
 #viewerNameInput:focus {
-  border-color: var(--gold);
+  border-color: var(--accent, var(--gold));
   box-shadow: 0 0 20px rgba(245, 197, 66, 0.15);
 }
 
@@ -1309,16 +1465,16 @@ body {
   font-family: 'Cinzel', serif;
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   padding: 14px 24px;
-  border: 1px dashed var(--gold);
+  border: 1px dashed var(--accent, var(--gold));
   border-radius: 3px;
   letter-spacing: 2px;
   margin: 20px 0;
   animation: bounceIn 0.5s ease;
   background: rgba(245, 197, 66, 0.04);
   word-break: break-word;
-  text-shadow: 0 0 25px var(--gold-shadow);
+  text-shadow: 0 0 25px var(--accent-shadow, var(--gold-shadow));
 }
 
 .chat-pick-extra { margin-bottom: 20px; }
@@ -1340,7 +1496,7 @@ body {
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid var(--border-soft);
   border-radius: 3px;
-  color: var(--gold-bright);
+  color: var(--accent-bright, var(--gold-bright));
   font-family: 'Cinzel', serif;
   font-size: 1rem;
   text-align: center;
@@ -1349,11 +1505,37 @@ body {
 }
 
 .chat-pick-extra input:focus {
-  border-color: var(--gold);
+  border-color: var(--accent, var(--gold));
   box-shadow: 0 0 20px rgba(245, 197, 66, 0.15);
 }
 
 #chatPickContinue { margin-top: 12px; }
+
+/* ═══ МОДАЛКА CONFIRM ═══ */
+
+.modal-confirm-box { max-width: 420px; }
+
+.confirm-message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.confirm-buttons .btn-gold,
+.confirm-buttons .btn-ghost {
+  flex: 1;
+  max-width: 160px;
+}
 
 /* ═══════════════ РЕЗУЛЬТАТ ═══════════════ */
 
@@ -1487,6 +1669,20 @@ body {
 
 .result-inner .btn-gold { margin-top: 8px; }
 
+/* ═══════════════ ДОСТИЖЕНИЯ (TOAST) ═══════════════ */
+
+.achievements-toast {
+  position: fixed;
+  top: 100px;
+  right: 20px;
+  z-index: 5000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
 /* ═══════════════ ФИНАЛ ═══════════════ */
 
 .finale-wrap {
@@ -1506,6 +1702,7 @@ body {
   height: 220px;
   margin-bottom: 36px;
   perspective: 1400px;
+  position: relative;
 }
 
 .vault-outer {
@@ -1546,8 +1743,7 @@ body {
 
 .vault-spoke {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   width: 2px;
   height: 65px;
   background: var(--gold);
@@ -1659,6 +1855,34 @@ body {
   font-weight: 600;
 }
 
+/* ═══════════════ OBS-РЕЖИМ ═══════════════ */
+
+body.obs-mode .balance-bar,
+body.obs-mode .favor-bar,
+body.obs-mode .grain-overlay,
+body.obs-mode .vignette-overlay,
+body.obs-mode .transition-curtain,
+body.obs-mode .hub-footer,
+body.obs-mode .hub-title-small {
+  display: none !important;
+}
+
+body.obs-mode .screen {
+  padding-top: 20px;
+}
+
+body.obs-mode .maestro-container {
+  height: 380px;
+}
+
+body.obs-mode .hub-header {
+  margin-bottom: 16px;
+}
+
+body.obs-mode .hub-title {
+  font-size: clamp(3rem, 6vw, 5rem);
+}
+
 /* ═══════════════ АДАПТИВ ═══════════════ */
 
 @media (max-width: 1000px) {
@@ -1686,7 +1910,7 @@ body {
 
   .maestro-speech {
     border-top: none;
-    border-left: 2px solid var(--gold);
+    border-left: 2px solid var(--accent, var(--gold));
     padding: 0 0 0 20px;
     min-height: auto;
     text-align: left;
@@ -1716,7 +1940,7 @@ body {
   }
 
   .balance-bar { left: 10px; right: auto; }
-  .favor-bar { right: 10px; left: auto; }
+  .favor-bar   { right: 10px; left: auto; }
 
   .balance-value,
   .favor-value { font-size: 0.85rem; }
@@ -1737,8 +1961,9 @@ body {
     gap: 8px;
   }
 
-  .room-tile .room-num { font-size: 1.2rem; }
+  .room-tile .room-num { font-size: 1.4rem; }
   .room-tile .room-name { font-size: 0.65rem; }
+  .room-tile .room-mult { font-size: 0.55rem; }
 
   .modal-box { padding: 24px 18px; }
 
@@ -1785,6 +2010,13 @@ body {
   .dialogue-maestro {
     height: 300px;
     max-width: 240px;
+  }
+
+  .achievements-toast {
+    top: auto;
+    bottom: 20px;
+    right: 10px;
+    left: 10px;
   }
 }
 
