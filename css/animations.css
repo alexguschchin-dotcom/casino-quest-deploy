@@ -70,58 +70,137 @@
   100% { opacity: 0; transform: translate(60px, -100px) rotate(360deg); }
 }
 
-/* ─── МАЭСТРО ─── */
-@keyframes maestroFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes eyePulse {
-  0%, 100% { opacity: 0.9; filter: drop-shadow(0 0 8px #f5c542); }
-  50% { opacity: 1; filter: drop-shadow(0 0 18px #ffe08a); }
-}
-@keyframes eyeBlink {
-  0%, 92%, 100% { transform: scaleY(1); }
-  95%, 97% { transform: scaleY(0.1); }
-}
-@keyframes sparkRise {
-  0% { opacity: 0; transform: translate(0, 0); }
-  20% { opacity: 1; }
-  100% { opacity: 0; transform: translate(20px, -100px); }
-}
-@keyframes smokeDrift {
-  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
-  50% { transform: translate(6px, -4px) scale(1.05); opacity: 0.6; }
-}
-@keyframes cardOrbit {
-  0% { transform: translate(0, 0) rotate(-8deg); }
-  50% { transform: translate(6px, -14px) rotate(8deg); }
-  100% { transform: translate(0, 0) rotate(-8deg); }
-}
-@keyframes caneTilt {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg); }
-}
-@keyframes auraPulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.05); }
-}
-@keyframes auraBurst {
-  0% { opacity: 0.6; transform: scale(1); }
-  30% { opacity: 1; transform: scale(1.35); }
-  100% { opacity: 0.6; transform: scale(1); }
+/* ═══════════════════════════════════════════════════════════
+   МАЭСТРО — новая версия анимаций
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes maestroIdle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-10px) scale(1.01); }
 }
 
+@keyframes eyeGlowPulse {
+  0%, 100% {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 8px #f5c542) drop-shadow(0 0 14px #ffe08a);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 18px #f5c542) drop-shadow(0 0 34px #ffe08a);
+  }
+}
+
+@keyframes eyeBlink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96%, 97% { transform: scaleY(0.08); }
+}
+
+@keyframes auraGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 0.85; transform: scale(1.1); }
+}
+
+@keyframes maestroShadowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50%      { transform: scale(0.92); opacity: 0.4; }
+}
+
+@keyframes cardOrbitA {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50%      { transform: translate(-12px, -22px) rotate(6deg); }
+}
+
+@keyframes cardOrbitB {
+  0%, 100% { transform: translate(0, 0) rotate(6deg); }
+  33%      { transform: translate(14px, -18px) rotate(-3deg); }
+  66%      { transform: translate(-8px, -24px) rotate(9deg); }
+}
+
+@keyframes cardOrbitC {
+  0%, 100% { transform: translate(0, 0) rotate(-2deg); }
+  50%      { transform: translate(-18px, -18px) rotate(8deg); }
+}
+
+@keyframes sparkRise {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  15%  { opacity: 1; transform: translate(0, -14px) scale(1); }
+  70%  { opacity: 0.7; }
+  100% { opacity: 0; transform: translate(12px, -90px) scale(0.7); }
+}
+
+@keyframes hatTilt {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50%      { transform: rotate(1.5deg); }
+}
+
+@keyframes caneTilt {
+  0%, 100% { transform: rotate(-1deg); }
+  50%      { transform: rotate(1deg); }
+}
+
+/* САМ MAESTRO SVG */
 .maestro-svg {
-  animation: maestroFloat 6s ease-in-out infinite;
+  animation: maestroIdle 7s ease-in-out infinite;
   width: 100%;
   height: 100%;
   display: block;
+  transform-origin: center;
+  filter: drop-shadow(0 0 24px rgba(138, 43, 226, 0.35));
 }
+
+/* Тело "дышит" */
+.maestro-svg .maestro-body {
+  animation: maestroIdle 4.5s ease-in-out infinite;
+  transform-origin: center 350px;
+  transform-box: fill-box;
+}
+
+/* ГЛАЗА — главный фокус */
 .maestro-svg .eye-group {
-  animation: eyePulse 2.8s ease-in-out infinite;
+  animation: eyeGlowPulse 2.8s ease-in-out infinite,
+             eyeBlink 6s ease-in-out infinite;
   transform-origin: center;
   transform-box: fill-box;
 }
+
+/* Аура за спиной */
+.maestro-svg .aura {
+  animation: auraGlow 7s ease-in-out infinite;
+  transform-origin: center 290px;
+  transform-box: fill-box;
+}
+
+/* Тень на полу */
+.maestro-svg .maestro-shadow {
+  animation: maestroShadowPulse 7s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Шляпа */
+.maestro-svg .maestro-hat {
+  animation: hatTilt 9s ease-in-out infinite;
+  transform-origin: center bottom;
+  transform-box: fill-box;
+}
+
+/* Трость */
+.maestro-svg .cane {
+  animation: caneTilt 6s ease-in-out infinite;
+  transform-origin: top center;
+  transform-box: fill-box;
+}
+
+/* КАРТЫ */
+.maestro-svg .floating-card {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.maestro-svg .card-a { animation: cardOrbitA 8s ease-in-out infinite; }
+.maestro-svg .card-b { animation: cardOrbitB 9s ease-in-out infinite; }
+.maestro-svg .card-c { animation: cardOrbitC 10s ease-in-out infinite; }
+
+/* ИСКРЫ */
 .maestro-svg .spark {
   animation: sparkRise 4s ease-out infinite;
   transform-origin: center;
@@ -132,31 +211,24 @@
 .maestro-svg .spark:nth-child(3) { animation-delay: 1.6s; }
 .maestro-svg .spark:nth-child(4) { animation-delay: 2.4s; }
 .maestro-svg .spark:nth-child(5) { animation-delay: 3.2s; }
-.maestro-svg .smoke { animation: smokeDrift 7s ease-in-out infinite; }
-.maestro-svg .smoke:nth-child(2) { animation-delay: 2s; }
-.maestro-svg .smoke:nth-child(3) { animation-delay: 4s; }
-.maestro-svg .floating-card {
-  animation: cardOrbit 8s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-.maestro-svg .floating-card.delay-1 { animation-delay: 2s; }
-.maestro-svg .floating-card.delay-2 { animation-delay: 4s; }
-.maestro-svg .cane {
-  animation: caneTilt 5s ease-in-out infinite;
-  transform-origin: top center;
-  transform-box: fill-box;
-}
-.maestro-svg .aura {
-  animation: auraPulse 5s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
+
+/* РЕАКЦИИ */
+@keyframes auraBurst {
+  0%   { opacity: 0.5; transform: scale(1); }
+  30%  { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 0.5; transform: scale(1); }
 }
 
-.maestro-svg.reacting-win .aura { animation: auraBurst 1.5s ease-out; }
-.maestro-svg.reacting-win .eye-group { filter: drop-shadow(0 0 25px #ffe08a); }
-.maestro-svg.reacting-lose { filter: grayscale(0.5) brightness(0.7); transition: filter 0.8s; }
-.maestro-svg.reacting-lose .aura { animation: auraPulse 5s ease-in-out infinite; }
+.maestro-svg.reacting-win .aura {
+  animation: auraBurst 1.5s ease-out;
+}
+.maestro-svg.reacting-win .eye-group {
+  animation: eyeGlowPulse 0.6s ease-in-out 3;
+}
+.maestro-svg.reacting-lose {
+  filter: drop-shadow(0 0 24px rgba(138, 43, 226, 0.2)) grayscale(0.5) brightness(0.75);
+  transition: filter 0.8s ease;
+}
 
 /* ─── ЧАСТИЦЫ ─── */
 @keyframes goldParticleFall {
