@@ -13,7 +13,8 @@
     streak: 0, maxStreak: 0,
     achievements: {},
     playCount: 0,
-    soundEnabled: true
+    soundEnabled: true,
+    askedFollowUps: {}
   };
 
   const OBS_MODE = new URLSearchParams(location.search).get('obs') === '1';
@@ -264,9 +265,9 @@
   }
 
   // ──────────────────────────────────────────────
-  // MAESTRO SVG — новая версия
+  // MAESTRO SVG
   // ──────────────────────────────────────────────
-   function mountMaestro(selector) {
+  function mountMaestro(selector) {
     const el = document.querySelector(selector);
     if (!el) return;
     el.innerHTML = '';
@@ -314,29 +315,22 @@
           </radialGradient>
         </defs>
 
-        <!-- АУРА за спиной -->
         <ellipse cx="200" cy="400" rx="160" ry="220" fill="url(#auraGrad)" class="aura"/>
 
-        <!-- ТЕНЬ на полу -->
         <ellipse cx="200" cy="582" rx="95" ry="9" fill="#000" opacity="0.75" class="maestro-shadow"/>
 
         <g class="maestro-body">
 
-          <!-- БОТИНКИ -->
           <path d="M 142 570 Q 140 582 160 584 L 190 584 Q 196 582 195 575 L 192 568 Z" fill="#0a0510"/>
           <path d="M 258 570 Q 260 582 240 584 L 210 584 Q 204 582 205 575 L 208 568 Z" fill="#0a0510"/>
-          <!-- блики на ботинках -->
           <path d="M 150 575 Q 165 578 185 578" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
           <path d="M 215 578 Q 235 578 250 575" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
 
-          <!-- БРЮКИ (видимые голени) -->
           <path d="M 158 475 L 192 475 L 192 570 L 158 570 Z" fill="#1a0a2e"/>
           <path d="M 208 475 L 242 475 L 242 570 L 208 570 Z" fill="#1a0a2e"/>
-          <!-- складка на брюках -->
           <path d="M 175 480 L 175 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
           <path d="M 225 480 L 225 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
 
-          <!-- ПИДЖАК (основная форма) -->
           <path d="M 132 195
                    Q 138 188 150 185
                    Q 200 178 250 185
@@ -354,25 +348,19 @@
                 stroke-width="1.5"
                 stroke-linejoin="round"/>
 
-          <!-- РУБАШКА (видна между лацканами сверху) -->
           <path d="M 172 195 Q 200 210 228 195 L 232 260 L 200 380 L 168 260 Z" fill="#f0e5d0"/>
 
-          <!-- ЛАЦКАНЫ пиджака (треугольники) -->
           <path d="M 140 195 L 175 198 L 180 280 L 145 285 Z"
                 fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
           <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z"
                 fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
 
-          <!-- ГАЛСТУК -->
           <path d="M 194 200 L 206 200 L 208 230 L 200 380 L 192 230 Z" fill="#8a1f1f" stroke="#4a0a0a" stroke-width="0.8"/>
           <circle cx="200" cy="220" r="4.5" fill="url(#goldGrad)"/>
 
-          <!-- ПУГОВИЦЫ на пиджаке -->
           <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
           <circle cx="200" cy="440" r="3" fill="url(#goldGrad)"/>
 
-          <!-- РУКАВЫ -->
-          <!-- левый рукав -->
           <path d="M 132 195
                    Q 118 220 116 270
                    L 118 340
@@ -382,7 +370,6 @@
                    L 145 270
                    Q 145 225 152 200 Z"
                 fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
-          <!-- правый рукав -->
           <path d="M 268 195
                    Q 282 220 284 270
                    L 282 340
@@ -393,93 +380,70 @@
                    Q 255 225 248 200 Z"
                 fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
 
-          <!-- МАНЖЕТЫ -->
           <rect x="118" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
           <rect x="252" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
 
-          <!-- КИСТИ -->
           <ellipse cx="133" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
           <ellipse cx="267" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
 
-          <!-- ШЕЯ -->
           <rect x="185" y="150" width="30" height="45" fill="url(#skinGrad)"/>
           <path d="M 185 165 Q 200 175 215 165" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.5"/>
 
-          <!-- ВОРОТНИК РУБАШКИ -->
           <path d="M 180 192 L 200 210 L 220 192 L 218 185 L 200 200 L 182 185 Z" fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
 
-          <!-- ГОЛОВА -->
           <ellipse cx="200" cy="112" rx="36" ry="46" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1.2"/>
 
-          <!-- линия подбородка для объёма -->
           <path d="M 172 130 Q 200 165 228 130"
                 stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
 
-          <!-- ТЕНЬ ОТ ШЛЯПЫ НА ЛИЦЕ -->
           <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z"
                 fill="#7a5038" opacity="0.4"/>
 
-          <!-- УШИ -->
           <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
           <ellipse cx="235" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
 
-          <!-- ГЛАЗА -->
           <g class="eye-group">
-            <!-- белок -->
             <ellipse cx="184" cy="115" rx="7" ry="5" fill="#ffffff"/>
             <ellipse cx="216" cy="115" rx="7" ry="5" fill="#ffffff"/>
-            <!-- радужка золотая -->
             <circle cx="185" cy="115" r="3.5" fill="url(#eyeGlowGrad)"/>
             <circle cx="215" cy="115" r="3.5" fill="url(#eyeGlowGrad)"/>
-            <!-- зрачок -->
             <circle cx="185" cy="115" r="2" fill="#0a0510"/>
             <circle cx="215" cy="115" r="2" fill="#0a0510"/>
-            <!-- блик -->
             <circle cx="186" cy="114" r="0.9" fill="#ffffff"/>
             <circle cx="216" cy="114" r="0.9" fill="#ffffff"/>
           </g>
 
-          <!-- БРОВИ -->
           <path d="M 172 104 Q 184 99 196 104"
                 stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
           <path d="M 204 104 Q 216 99 228 104"
                 stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 
-          <!-- НОС -->
           <path d="M 196 122 Q 200 120 204 122 L 202 138 Q 200 140 198 138 Z"
                 fill="#a87c5e" stroke="#8a6a50" stroke-width="0.6"/>
           <circle cx="196" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
           <circle cx="204" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
 
-          <!-- УСЫ -->
           <path d="M 172 145 Q 186 138 200 142 Q 214 138 228 145 Q 216 152 200 149 Q 184 152 172 145 Z"
                 fill="#2a1a10"/>
 
-          <!-- РОТ -->
           <path d="M 188 158 Q 200 164 212 158"
                 stroke="#5a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
-          <!-- ЦИЛИНДР -->
           <g class="maestro-hat">
-            <!-- Поля -->
             <ellipse cx="200" cy="86" rx="56" ry="10" fill="#0a0510"/>
             <ellipse cx="200" cy="84" rx="56" ry="10" fill="url(#hatGrad)"
                      stroke="url(#goldGrad)" stroke-width="1.5"/>
-            <!-- Тулово -->
             <path d="M 165 84 L 170 26 Q 200 18 230 26 L 235 84 Z"
                   fill="url(#hatGrad)"
                   stroke="url(#goldGrad)"
                   stroke-width="1.5"
                   stroke-linejoin="round"/>
-            <!-- Лента -->
             <rect x="167" y="66" width="66" height="13" fill="url(#goldGrad)"/>
-            <!-- Блик -->
             <path d="M 178 50 Q 190 44 205 44"
                   stroke="#6a5a7a" stroke-width="2.5"
                   fill="none" stroke-linecap="round" opacity="0.55"/>
           </g>
 
-          <!-- ТРОСТЬ (в левой руке) -->
           <g class="cane">
             <line x1="133" y1="362" x2="88" y2="578"
                   stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
@@ -489,7 +453,6 @@
 
         </g>
 
-        <!-- КАРТЫ (у правой руки) -->
         <g class="floating-card card-a">
           <rect x="272" y="345" width="36" height="52" rx="3"
                 fill="#f5c542" stroke="#a3801f" stroke-width="1.2"/>
@@ -507,7 +470,6 @@
                 fill="#ffe08a" text-anchor="middle" font-weight="bold">K</text>
         </g>
 
-        <!-- ИСКРЫ -->
         <circle class="spark" cx="200" cy="8" r="2.5" fill="#ffe08a"/>
         <circle class="spark" cx="155" cy="20" r="2" fill="#f5c542"/>
         <circle class="spark" cx="248" cy="18" r="2.2" fill="#ffe08a"/>
@@ -705,6 +667,7 @@
       let delay = 18;
       if ('.!?…'.includes(ch)) delay = 55;
       else if (',;:—'.includes(ch)) delay = 32;
+      else if (ch === '\n') delay = 100;
       i++;
       typingTimer = setTimeout(tick, delay);
     }
@@ -722,6 +685,8 @@
       cont.onclick = finishDialogue;
       return;
     }
+
+    // Рендер choices
     dialogue.choices.forEach((choice, idx) => {
       const btn = document.createElement('button');
       btn.className = 'dialogue-choice';
@@ -729,6 +694,39 @@
       btn.style.animationDelay = (idx * 0.1) + 's';
       btn.onclick = () => selectChoice(dialogue, idx, choice);
       wrap.appendChild(btn);
+    });
+
+    // Рендер follow-up кнопки
+    if (dialogue.followUps && dialogue.followUps.length) {
+      const asked = STATE.askedFollowUps[currentDialogueId] || [];
+      const remaining = dialogue.followUps.length - asked.length;
+      if (remaining > 0) {
+        const btn = document.createElement('button');
+        btn.className = 'dialogue-choice dialogue-followup';
+        btn.textContent = 'Спросить ещё (' + remaining + ')';
+        btn.style.animationDelay = (dialogue.choices.length * 0.1) + 's';
+        btn.onclick = () => askFollowUp(dialogue);
+        wrap.appendChild(btn);
+      }
+    }
+  }
+
+  function askFollowUp(dialogue) {
+    const asked = STATE.askedFollowUps[currentDialogueId] || [];
+    const nextIdx = dialogue.followUps.findIndex((_, i) => !asked.includes(i));
+    if (nextIdx === -1) return;
+
+    asked.push(nextIdx);
+    STATE.askedFollowUps[currentDialogueId] = asked;
+    debouncedSave();
+    Sound.click();
+
+    const fu = dialogue.followUps[nextIdx];
+    $('dialogueChoices').innerHTML = '';
+    $('dialogueContinue').classList.add('hidden');
+    const combined = '— ' + fu.text + '\n\n' + fu.reply;
+    typeText(combined, () => {
+      renderChoices(dialogue);
     });
   }
 
