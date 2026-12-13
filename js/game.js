@@ -1072,3 +1072,174 @@
         `;
       } else if (room.chatType === 'two_slots') {
         extra.innerHTML = `
+          <label>СЛОТ №1</label>
+          <input type="text" id="slotInput" placeholder="Первый слот">
+          <label>СЛОТ №2 (альтернатива)</label>
+          <input type="text" id="slotInput2" placeholder="Второй слот">
+        `;
+      } else if (room.chatType === 'mirror') {
+        extra.innerHTML = `
+          <label>СЛОТ</label>
+          <input type="text" id="slotInput" placeholder="Название слота">
+        `;
+      }
+    };
+
+    $('viewerSubmit').onclick = onViewerSubmit;
+    $('viewerNameInput').onkeydown = (e) => { if (e.key === 'Enter') onViewerSubmit(); };
+
+    $('chatPickContinue').onclick = () => {
+      Sound.click();
+      closeModal('modalChat');
+      const eff = getEffectiveRoom(room);
+      const slot1 = ($('slotInput')?.value || '').trim();
+      const slot2 = ($('slotInput2')?.value || '').trim();
+      if (slot1 && slot2) eff.slot = slot1 + ' / ' + slot2;
+      else if (slot1) eff.slot = slot1;
+      else if (slot2) eff.slot = slot2;
+      renderRoom(eff);
+    };
+    $('chatClose').onclick = () => {
+      Sound.click();
+      customConfirm('Закрыть? Прогресс комнаты не сохранится.', () => {
+        closeModal('modalChat');
+        showScreen('hub');
+        setTimeout(renderHub, 400);
+      });
+    };
+  }
+
+  // ──────────────────────────────────────────────
+  // FINALE
+  // ──────────────────────────────────────────────
+  function startFinale() {
+    const vault = $('vault');
+    vault.classList.remove('open');
+    $('codeWrap').classList.remove('hidden');
+    $('finaleEnding').classList.add('hidden');
+    $('finaleText').classList.remove('hidden');
+    $('codeInput').value = '';
+
+    STATE.collectedDigits.forEach((d, i) => {
+      if (d) setTimeout(() => {
+        $('codeInput').value += d;
+        Sound.digit();
+      }, i * 350);
+    });
+
+    $('codeSubmit').onclick = () => {
+      const val = $('codeInput').value.trim();
+      if (val === FINAL_CODE) {
+        Sound.vault();
+        vault.classList.add('open');
+        unlockAchievement('vault_opened');
+        setTimeout(() => showEnding(), 1500);
+      } else {
+        Sound.lose();
+        shakeScreen();
+        flashScreen('red');
+        $('codeInput').value = '';
+        $('codeInput').placeholder = 'неверно';
+        setTimeout(() => $('codeInput').placeholder = '0000', 1500);
+      }
+    };
+  }
+
+  function showEnding() {
+    const mod = STATE.endingMod || 'self';
+    const endings = {
+      self: {
+        title: 'СВОБОДА',
+        color: 'linear-gradient(135deg, #1a2040, #05020a)',
+        border: '2px solid #4a7aff',
+        text: 'Ты выходишь. За спиной закрывается дверь. В руках — сумма, которую ты заработал. Но когда ты оборачиваешься, заведения уже нет. Только пустая улица. И где-то там, в темноте, Маэстро остаётся ждать следующего игрока. Ты свободен. Он — нет.'
+      },
+      maestro: {
+        title: 'ОСВОБОЖДЕНИЕ',
+        color: 'linear-gradient(135deg, #3a2a1a, #0a0508)',
+        border: '2px solid #f5c542',
+        text: 'Сейф открывается, и из него выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.'
+      },
+      greed: {
+        title: 'ТОРГ',
+        color: 'linear-gradient(135deg, #2a0a0a, #05020a)',
+        border: '2px solid #ff3b3b',
+        text: 'Сейф открывается. Внутри — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.'
+      }
+    };
+    const e = endings[mod] || endings.self;
+    const endingEl = $('finaleEnding');
+    endingEl.classList.remove('hidden');
+    $('finaleText').classList.add('hidden');
+    $('codeWrap').classList.add('hidden');
+    endingEl.style.background = e.color;
+    endingEl.style.border = e.border;
+    endingEl.innerHTML = `
+      <h2>${e.title}</h2>
+      <p>${e.text}</p>
+      <div class="ending-stats">
+        <strong>Баланс:</strong> ${formatMoney(STATE.balance)}<br>
+        <strong>Уважение Маэстро:</strong> ${Math.round(STATE.favor)} / 100<br>
+        <strong>Максимальный стрик:</strong> ${STATE.maxStreak || 0}<br>
+        <strong>Комнат пройдено:</strong> ${STATE.completedRooms.length} / 19<br>
+        <strong>Достижений:</strong> ${Object.keys(STATE.achievements).length} / ${Object.keys(ACHIEVEMENTS).length}
+      </div>
+      <button class="btn-gold btn-large" id="playAgain" style="margin-top:20px;">Сыграть заново</button>
+    `;
+    spawnGoldParticles(80);
+    flashScreen('gold');
+
+    $('playAgain').onclick = () => {
+      Sound.click();
+      customConfirm('Начать заново? Достижения и статистика сохранятся.', () => {
+        const keep = {
+          achievements: STATE.achievements || {},
+          playCount: STATE.playCount || 0,
+          soundEnabled: STATE.soundEnabled
+        };
+        localStorage.removeItem(SAVE_KEY);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(keep));
+        location.reload();
+      });
+    };
+  }
+
+  // ──────────────────────────────────────────────
+  // BOOT
+  // ──────────────────────────────────────────────
+  function boot() {
+    const floaters = $('bgFloaters');
+    if (floaters) {
+      const symbols = ['♠','♥','♦','♣','🎲','🃏','💰','⭐','✦'];
+      for (let i = 0; i < 12; i++) {
+        const f = document.createElement('div');
+        f.className = 'floater ' + (['card','die','chip'][i % 3]);
+        f.textContent = symbols[i % symbols.length];
+        f.style.left = (Math.random() * 100) + '%';
+        f.style.animationDelay = (Math.random() * 25) + 's';
+        f.style.animationDuration = (20 + Math.random() * 15) + 's';
+        floaters.appendChild(f);
+      }
+    }
+
+    if (OBS_MODE) document.body.classList.add('obs-mode');
+
+    const hasSave = loadState();
+    if (hasSave && STATE.started) {
+      updateTopBars();
+      renderHub();
+      showScreen('hub');
+    } else {
+      runIntro();
+    }
+
+    document.addEventListener('click', () => Sound.init(), { once: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
