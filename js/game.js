@@ -9,7 +9,6 @@
     dialogueChoices: {}, chatViewers: [],
     endingMod: null, roomOverrides: {},
     collectedDigits: [], viewerRewards: {},
-    secondChanceUsed: false,
     streak: 0, maxStreak: 0,
     achievements: {},
     playCount: 0,
@@ -265,29 +264,18 @@
     setTimeout(() => toast.remove(), 4200);
   }
 
-  // ══════════════════════════════════════════════
-  // MAESTRO SVG — ИСПРАВЛЕНА ПРОЗРАЧНОСТЬ
-  // ══════════════════════════════════════════════
-  // ПРИЧИНА БАГА: два SVG на странице использовали одинаковые
-  // id="skinGrad" и т.д. Браузер резолвил url(#skinGrad) в диалоге
-  // к ПЕРВОМУ совпадению (скрытый SVG в хабе) — градиент не рендерился,
-  // fill становился прозрачным. Видны были только глаза (solid #fff).
-  //
-  // ФИКС: 
-  // 1) Все id внутри SVG получают уникальный префикс при каждом монтировании.
-  // 2) Второй контейнер очищается перед монтированием (не держим 2 SVG).
+  // ──────────────────────────────────────────────
+  // MAESTRO SVG (уникальные id для каждого монтирования)
   // ──────────────────────────────────────────────
   function mountMaestro(selector) {
     const el = document.querySelector(selector);
     if (!el) return;
 
-    // 1) Очищаем ВСЕ остальные maestro-контейнеры (чтобы не было двух SVG)
     document.querySelectorAll('.maestro-container, .dialogue-maestro').forEach(c => {
       if (c !== el) c.innerHTML = '';
     });
     el.innerHTML = '';
 
-    // 2) Уникальный префикс для всех id внутри SVG
     maestroIdCounter++;
     const u = 'mtr' + maestroIdCounter + '_';
 
@@ -489,7 +477,6 @@
       <circle class="spark" cx="175" cy="12" r="2" fill="#ffe08a"/>
     </svg>`;
 
-    // 3) Префиксуем ВСЕ id и url(#...) уникальным префиксом
     const svgFixed = svgRaw
       .replace(/id="([^"]+)"/g, (_, id) => `id="${u}${id}"`)
       .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${u}${id})`);
@@ -888,28 +875,11 @@
     }, 300);
   }
 
+  // ✅ Второй шанс убран полностью — стример не может откатить баланс
   function checkResult(room, balanceAfter) {
     const profit = balanceAfter - room._balanceBefore;
     const success = evaluateSuccess(room, profit);
-
     closeModal('modalRoom');
-
-    if (!success && STATE.favor >= 70 && !STATE.secondChanceUsed) {
-      customConfirm(
-        '✦ Маэстро вмешивается: «Я дам тебе второй шанс. Сыграй ещё. Баланс отсчитывается с исходного».',
-        () => {
-          STATE.secondChanceUsed = true;
-          debouncedSave();
-          setMaestroSpeech('Второй шанс. Не подведи.');
-          renderRoom(room);
-        },
-        () => {
-          processRoomResult(room, balanceAfter, profit, success);
-        }
-      );
-      return;
-    }
-
     processRoomResult(room, balanceAfter, profit, success);
   }
 
