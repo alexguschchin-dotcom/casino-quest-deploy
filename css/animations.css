@@ -71,7 +71,10 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   МАЭСТРО — человек в полный рост
+   МАЭСТРО — ИСПРАВЛЕНО
+   Убраны filter: drop-shadow на корне SVG и на глазах,
+   они вызывали баг рендеринга лица. Используется только
+   opacity, свечение обеспечивается градиентами внутри SVG.
    ═══════════════════════════════════════════════════════════ */
 
 @keyframes maestroIdle {
@@ -80,8 +83,8 @@
 }
 
 @keyframes eyeGlowPulse {
-  0%, 100% { filter: drop-shadow(0 0 3px rgba(245, 197, 66, 0.4)); }
-  50%      { filter: drop-shadow(0 0 8px rgba(245, 197, 66, 0.75)); }
+  0%, 100% { opacity: 0.85; }
+  50%      { opacity: 1; }
 }
 
 @keyframes auraGlow {
@@ -120,50 +123,45 @@
   100% { opacity: 0; transform: translate(10px, -80px) scale(0.8); }
 }
 
-/* САМ MAESTRO SVG — ЧЁТКИЙ, без размытия */
+/* САМ MAESTRO SVG — БЕЗ filter на корне */
 .maestro-svg {
   animation: maestroIdle 7s ease-in-out infinite;
   width: 100%;
   height: 100%;
   display: block;
   transform-origin: center bottom;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+  shape-rendering: geometricPrecision;
 }
 
-/* ГЛАЗА — лёгкое свечение */
+/* ГЛАЗА — только opacity, без filter */
 .maestro-svg .eye-group {
   animation: eyeGlowPulse 3s ease-in-out infinite;
 }
 
-/* Аура за спиной */
 .maestro-svg .aura {
   animation: auraGlow 7s ease-in-out infinite;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-/* Тень на полу */
 .maestro-svg .maestro-shadow {
   animation: maestroShadowPulse 7s ease-in-out infinite;
   transform-origin: center;
   transform-box: fill-box;
 }
 
-/* Шляпа */
 .maestro-svg .maestro-hat {
   animation: hatTilt 9s ease-in-out infinite;
   transform-origin: center bottom;
   transform-box: fill-box;
 }
 
-/* Трость */
 .maestro-svg .cane {
   animation: caneTilt 6s ease-in-out infinite;
   transform-origin: top center;
   transform-box: fill-box;
 }
 
-/* КАРТЫ */
 .maestro-svg .floating-card {
   transform-origin: center;
   transform-box: fill-box;
@@ -171,7 +169,6 @@
 .maestro-svg .card-a { animation: cardOrbitA 8s ease-in-out infinite; }
 .maestro-svg .card-b { animation: cardOrbitB 9s ease-in-out infinite; }
 
-/* ИСКРЫ */
 .maestro-svg .spark {
   animation: sparkRise 4s ease-out infinite;
   transform-origin: center;
@@ -183,7 +180,7 @@
 .maestro-svg .spark:nth-child(4) { animation-delay: 2.4s; }
 .maestro-svg .spark:nth-child(5) { animation-delay: 3.2s; }
 
-/* РЕАКЦИИ */
+/* РЕАКЦИИ — на основе opacity */
 @keyframes auraBurst {
   0%   { opacity: 0.6; transform: scale(1); }
   30%  { opacity: 1; transform: scale(1.3); }
@@ -197,8 +194,8 @@
   animation: eyeGlowPulse 0.5s ease-in-out 3;
 }
 .maestro-svg.reacting-lose {
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7)) grayscale(0.5) brightness(0.7);
-  transition: filter 0.8s ease;
+  opacity: 0.6;
+  transition: opacity 0.8s ease;
 }
 
 /* ─── ЧАСТИЦЫ ─── */
@@ -308,4 +305,23 @@
   0% { opacity: 0; transform: scale(0.5); }
   50% { opacity: 1; transform: scale(1.5); }
   100% { opacity: 0; transform: scale(2.5); }
+}
+
+/* ─── FOLLOW-UP КНОПКА ─── */
+.dialogue-choice.dialogue-followup {
+  background: rgba(138, 43, 226, 0.08);
+  border-color: rgba(138, 43, 226, 0.4);
+  color: #c9a5ff;
+  font-style: italic;
+}
+.dialogue-choice.dialogue-followup::before {
+  content: '?';
+  color: var(--purple);
+  opacity: 0.8;
+  font-weight: 700;
+}
+.dialogue-choice.dialogue-followup:hover {
+  color: #e0c8ff;
+  border-color: var(--purple);
+  background: rgba(138, 43, 226, 0.18);
 }
