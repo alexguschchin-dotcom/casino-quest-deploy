@@ -142,7 +142,6 @@
         <div class="room-task" id="roomTask"></div>
         <div class="room-hint" id="roomHint"></div>
       </div>
-
       <div class="balance-input-block">
         <div class="balance-row">
           <span class="balance-row-lbl">БАЛАНС ДО:</span>
@@ -175,19 +174,74 @@
     </div>
   </div>
 
+  <!-- ═══════ ПРАВИЛА — ПЕРЕПИСАНЫ ═══════ -->
   <div class="modal-overlay hidden" id="modalRules">
     <div class="modal-box modal-rules-box">
       <button class="modal-close" id="rulesClose">✕</button>
-      <div class="modal-title">ПРАВИЛА</div>
-      <div class="rules-list">
-        <div class="rule"><div class="rule-num">01</div><div>Стартовый баланс — <strong>1 000 000 ₽</strong>. Всё, что заработаешь — твоё.</div></div>
-        <div class="rule"><div class="rule-num">02</div><div>В каждой комнате вводи <strong>свой реальный баланс</strong> после сессии. Система сама посчитает профит.</div></div>
-        <div class="rule"><div class="rule-num">03</div><div>Можно купить <strong>несколько бонусок</strong> — просто введи итоговый баланс, когда закончишь.</div></div>
-        <div class="rule"><div class="rule-num">04</div><div><strong>Простая покупка</strong> — любой результат засчитывается.</div></div>
-        <div class="rule"><div class="rule-num">05</div><div><strong>Окупить</strong> — баланс должен остаться хотя бы прежним.</div></div>
-        <div class="rule"><div class="rule-num">06</div><div><strong>Заработать</strong> — профит должен превысить указанную цель.</div></div>
-        <div class="rule"><div class="rule-num">07</div><div><strong>Уважение</strong> влияет на второй шанс и награды зрителям.</div></div>
-        <div class="rule"><div class="rule-num">08</div><div>3 победы подряд = <strong>стрик</strong>: +10 favor и +2% баланса.</div></div>
+      <div class="modal-title">КАЗИНО НОЛЬ</div>
+      <div class="rules-intro">
+        Интерактивный квест для стримера онлайн-казино.<br>
+        Ты — игрок. Маэстро — проводник. Ты проходишь двадцать комнат, собираешь код от сейфа и решаешь, что делать в финале.
+      </div>
+
+      <div class="rules-sections">
+
+        <div class="rules-section">
+          <h3>ЦЕЛЬ</h3>
+          <p>Пройти <strong>20 комнат</strong>, собрать <strong>4 цифры кода</strong> и открыть сейф. Что внутри — узнаешь в конце. Дойти до финала — уже победа.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>КАК ИГРАТЬ</h3>
+          <p>В каждой комнате — реальное задание в казино: купить бонус, сделать спины, сыграть у стола. Ты выполняешь задание <strong>вживую на стриме</strong>. Когда закончил — вводишь в модалку свой <strong>реальный баланс</strong>. Система сама считает профит и засчитывает результат.</p>
+          <p class="rules-note">Можно покупать несколько бонусок подряд — просто введи итоговый баланс, когда решишь закончить.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>ТИПЫ КОМНАТ</h3>
+          <ul>
+            <li><span class="rules-tag tag-simple">просто</span> Сыграй. Любой результат засчитывается.</li>
+            <li><span class="rules-tag tag-recover">окупить</span> Профит должен быть ≥ 0 (вернуть потраченное).</li>
+            <li><span class="rules-tag tag-profit">заработать</span> Профит должен быть ≥ указанной суммы сверх.</li>
+          </ul>
+        </div>
+
+        <div class="rules-section">
+          <h3>УВАЖЕНИЕ МАЭСТРО</h3>
+          <p>Шкала 0–100. Растёт за победы и правильные ответы в диалогах. Что даёт:</p>
+          <ul>
+            <li><strong>50+</strong> — подсказки в комнатах.</li>
+            <li><strong>70+</strong> — второй шанс при провале (один раз за игру).</li>
+            <li><strong>50+</strong> — повышенные призы зрителям в чат-комнатах.</li>
+            <li>При <strong>80+</strong> и <strong>20−</strong> открываются особые достижения.</li>
+          </ul>
+        </div>
+
+        <div class="rules-section">
+          <h3>ЦИФРЫ КОДА</h3>
+          <p>4 особые комнаты (№5, №10, №15, №19) дают по одной цифре кода. Собери все четыре — иначе сейф в финале не откроется.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>ПОСЛЕДОВАТЕЛЬНОСТЬ</h3>
+          <p>Комнаты открываются по одной. Пропустить нельзя. Провал не блокирует — просто идёшь дальше с потерянным балансом.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>ФИНАЛ</h3>
+          <p>Перед последней партией ты сделаешь выбор: играть за себя, за Маэстро, или торговаться. От этого зависит <strong>одна из трёх концовок</strong>. Все три — разные. Увидишь, когда дойдёшь.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>ДИАЛОГИ И ИСТОРИЯ</h3>
+          <p>Маэстро говорит с тобой между комнатами. Отвечай вдумчиво — иногда под диалогом есть кнопка <strong>«Спросить ещё»</strong>, чтобы узнать больше о нём и об этом месте. Это влияет на уважение и на то, каким ты увидишь финал.</p>
+        </div>
+
+        <div class="rules-section">
+          <h3>ДОСТИЖЕНИЯ</h3>
+          <p>За стрики, крупные выигрыши, провалы и открытия кода — тосты с бейджами. Всего их 13. Собери все — если хватит духу.</p>
+        </div>
+
       </div>
     </div>
   </div>
