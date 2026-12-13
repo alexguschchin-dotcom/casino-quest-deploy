@@ -816,6 +816,25 @@ body[data-act="5"] .room-tile .room-mult { color: #ffe08a; }
 }
 .dialogue-choice:hover::before { opacity: 1; }
 
+/* follow-up кнопка — фиолетовая */
+.dialogue-choice.dialogue-followup {
+  background: rgba(138, 43, 226, 0.08);
+  border-color: rgba(138, 43, 226, 0.4);
+  color: #c9a5ff;
+  font-style: italic;
+}
+.dialogue-choice.dialogue-followup::before {
+  content: '?';
+  color: var(--purple);
+  opacity: 0.8;
+  font-weight: 700;
+}
+.dialogue-choice.dialogue-followup:hover {
+  color: #e0c8ff;
+  border-color: var(--purple);
+  background: rgba(138, 43, 226, 0.18);
+}
+
 #dialogueContinue { margin-top: 20px; animation: fadeIn 0.5s ease; }
 
 /* ═══════════════ МОДАЛКИ ═══════════════ */
@@ -880,33 +899,111 @@ body[data-act="5"] .room-tile .room-mult { color: #ffe08a; }
   text-shadow: 0 0 30px var(--accent-shadow);
 }
 
-/* ═══ МОДАЛКА ПРАВИЛ ═══ */
-.modal-rules-box { max-width: 680px; }
-.rules-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
-.rule {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 12px;
-  align-items: start;
-  padding: 12px 14px;
+/* ═══ МОДАЛКА ПРАВИЛ — НОВАЯ СТРУКТУРА ═══ */
+
+.modal-rules-box { max-width: 720px; }
+
+.rules-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text);
+  text-align: center;
+  line-height: 1.65;
+  padding: 0 10px 24px;
+  margin-bottom: 20px;
+  border-bottom: 1px dashed var(--border-soft);
+}
+
+.rules-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 8px;
+}
+.rules-sections::-webkit-scrollbar { width: 6px; }
+.rules-sections::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.rules-sections::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+.rules-sections::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.rules-section {
   background: rgba(138, 43, 226, 0.04);
   border-left: 2px solid var(--accent);
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 4px 4px 0;
+  padding: 14px 18px;
 }
-.rule-num {
+
+.rules-section h3 {
   font-family: 'Cinzel', serif;
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: var(--gold-dim);
-  opacity: 0.7;
-  line-height: 1.2;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-shadow: 0 0 15px var(--accent-shadow);
 }
-.rule div {
+
+.rules-section p {
   font-family: 'Cormorant Garamond', serif;
   font-size: 0.98rem;
-  line-height: 1.55;
+  line-height: 1.6;
+  color: var(--text);
+  margin-bottom: 8px;
 }
-.rule strong { color: var(--accent-bright); font-weight: 600; }
+.rules-section p:last-child { margin-bottom: 0; }
+.rules-section p strong { color: var(--accent-bright); font-weight: 600; }
+
+.rules-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rules-section ul li {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text);
+  padding-left: 8px;
+  position: relative;
+}
+.rules-section ul li strong { color: var(--accent-bright); font-weight: 600; }
+
+.rules-note {
+  font-size: 0.85rem !important;
+  color: var(--text-dim) !important;
+  font-style: italic;
+  padding-top: 6px;
+  border-top: 1px dashed rgba(138, 43, 226, 0.25);
+}
+
+.rules-tag {
+  display: inline-block;
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.tag-simple  { background: rgba(53, 208, 127, 0.15); color: var(--green); }
+.tag-recover { background: rgba(245, 197, 66, 0.15); color: var(--gold); }
+.tag-profit  { background: rgba(255, 138, 77, 0.15); color: #ff8a4d; }
 
 /* ═══ МОДАЛКА КОМНАТЫ ═══ */
 .modal-room-box { max-width: 620px; transition: border-color 0.4s, box-shadow 0.4s; }
@@ -1490,13 +1587,20 @@ body.obs-mode .hub-title { font-size: clamp(3rem, 6vw, 5rem); }
   .room-tile .room-name { font-size: 0.65rem; }
   .room-tile .room-mult { font-size: 0.55rem; }
   .modal-box { padding: 24px 18px; }
+
+  /* Правила — компактнее на мобиле */
+  .rules-sections { max-height: 60vh; }
+  .rules-section { padding: 12px 14px; }
+  .rules-section h3 { font-size: 0.72rem; letter-spacing: 2px; }
+  .rules-section p,
+  .rules-section ul li { font-size: 0.92rem; }
+  .rules-intro { font-size: 0.95rem; padding-bottom: 18px; margin-bottom: 16px; }
+
   .room-header { grid-template-columns: 1fr; gap: 6px; text-align: center; }
   .room-num-big { font-size: 1.8rem; }
   .room-info-grid { grid-template-columns: 1fr 1fr; }
   .dialogue-body { padding: 22px 18px; }
   .dialogue-text { min-height: 90px; }
-  .rules-list { gap: 10px; }
-  .rule { grid-template-columns: 1fr; gap: 4px; padding: 10px; }
   .code-wrap { flex-direction: column; }
   #codeInput { width: 180px; font-size: 1.3rem; letter-spacing: 10px; }
   .rules-link { margin-left: 0; }
