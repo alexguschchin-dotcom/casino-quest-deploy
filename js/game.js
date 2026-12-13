@@ -266,224 +266,253 @@
   // ──────────────────────────────────────────────
   // MAESTRO SVG — новая версия
   // ──────────────────────────────────────────────
-  function mountMaestro(selector) {
+   function mountMaestro(selector) {
     const el = document.querySelector(selector);
     if (!el) return;
     el.innerHTML = '';
     el.insertAdjacentHTML('beforeend', `
-      <svg viewBox="0 0 400 520" class="maestro-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 400 600" class="maestro-svg" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="auraGrad" cx="50%" cy="45%">
-            <stop offset="0%" stop-color="#b06cff" stop-opacity="0.55"/>
-            <stop offset="40%" stop-color="#6a2a9a" stop-opacity="0.25"/>
+          <radialGradient id="auraGrad" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#8a3bff" stop-opacity="0.45"/>
+            <stop offset="55%" stop-color="#4a1a8a" stop-opacity="0.18"/>
             <stop offset="100%" stop-color="#05020a" stop-opacity="0"/>
           </radialGradient>
 
           <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4a2a70"/>
-            <stop offset="55%" stop-color="#2a1548"/>
-            <stop offset="100%" stop-color="#140a24"/>
+            <stop offset="0%" stop-color="#4a2a7a"/>
+            <stop offset="50%" stop-color="#2a1550"/>
+            <stop offset="100%" stop-color="#150828"/>
           </linearGradient>
 
-          <radialGradient id="faceGrad" cx="50%" cy="40%">
-            <stop offset="0%" stop-color="#a08070"/>
-            <stop offset="60%" stop-color="#7a5a48"/>
-            <stop offset="100%" stop-color="#4a3528"/>
-          </radialGradient>
+          <linearGradient id="coatTieGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#5a3080"/>
+            <stop offset="100%" stop-color="#1a0a30"/>
+          </linearGradient>
 
           <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1e1428"/>
+            <stop offset="0%" stop-color="#2a1a3a"/>
             <stop offset="100%" stop-color="#0a0510"/>
           </linearGradient>
 
           <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#ffe08a"/>
-            <stop offset="45%" stop-color="#f5c542"/>
+            <stop offset="50%" stop-color="#f5c542"/>
             <stop offset="100%" stop-color="#a3801f"/>
           </linearGradient>
 
-          <radialGradient id="eyeGlowGrad">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
-            <stop offset="35%" stop-color="#ffe08a" stop-opacity="1"/>
-            <stop offset="100%" stop-color="#f5c542" stop-opacity="0"/>
+          <radialGradient id="skinGrad" cx="50%" cy="35%">
+            <stop offset="0%" stop-color="#d8a888"/>
+            <stop offset="65%" stop-color="#c09070"/>
+            <stop offset="100%" stop-color="#9a6e52"/>
           </radialGradient>
 
-          <filter id="eyeFilter" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="3" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-
-          <filter id="sparkFilter" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="1.5" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
+          <radialGradient id="eyeGlowGrad">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="60%" stop-color="#ffe08a"/>
+            <stop offset="100%" stop-color="#f5c542"/>
+          </radialGradient>
         </defs>
 
-        <ellipse cx="200" cy="290" rx="185" ry="230" fill="url(#auraGrad)" class="aura"/>
+        <!-- АУРА за спиной -->
+        <ellipse cx="200" cy="400" rx="160" ry="220" fill="url(#auraGrad)" class="aura"/>
 
-        <ellipse cx="200" cy="495" rx="135" ry="14" fill="#000" opacity="0.7" class="maestro-shadow"/>
+        <!-- ТЕНЬ на полу -->
+        <ellipse cx="200" cy="582" rx="95" ry="9" fill="#000" opacity="0.75" class="maestro-shadow"/>
 
         <g class="maestro-body">
 
-          <path d="M 65 500 
-                   Q 70 350 128 275 
-                   L 200 255 
-                   L 272 275 
-                   Q 330 350 335 500 Z"
-                fill="url(#coatGrad)" 
-                stroke="url(#goldGrad)" 
-                stroke-width="2.5" 
+          <!-- БОТИНКИ -->
+          <path d="M 142 570 Q 140 582 160 584 L 190 584 Q 196 582 195 575 L 192 568 Z" fill="#0a0510"/>
+          <path d="M 258 570 Q 260 582 240 584 L 210 584 Q 204 582 205 575 L 208 568 Z" fill="#0a0510"/>
+          <!-- блики на ботинках -->
+          <path d="M 150 575 Q 165 578 185 578" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
+          <path d="M 215 578 Q 235 578 250 575" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
+
+          <!-- БРЮКИ (видимые голени) -->
+          <path d="M 158 475 L 192 475 L 192 570 L 158 570 Z" fill="#1a0a2e"/>
+          <path d="M 208 475 L 242 475 L 242 570 L 208 570 Z" fill="#1a0a2e"/>
+          <!-- складка на брюках -->
+          <path d="M 175 480 L 175 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
+          <path d="M 225 480 L 225 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
+
+          <!-- ПИДЖАК (основная форма) -->
+          <path d="M 132 195
+                   Q 138 188 150 185
+                   Q 200 178 250 185
+                   Q 262 188 268 195
+                   L 272 340
+                   Q 274 400 272 478
+                   L 248 478
+                   L 245 350
+                   L 155 350
+                   L 152 478
+                   L 128 478
+                   Q 126 400 128 340 Z"
+                fill="url(#coatGrad)"
+                stroke="#0a0510"
+                stroke-width="1.5"
                 stroke-linejoin="round"/>
 
-          <path d="M 128 275 Q 165 295 200 300 Q 235 295 272 275"
-                fill="none" 
-                stroke="url(#goldGrad)" 
-                stroke-width="2" 
-                stroke-opacity="0.85"/>
+          <!-- РУБАШКА (видна между лацканами сверху) -->
+          <path d="M 172 195 Q 200 210 228 195 L 232 260 L 200 380 L 168 260 Z" fill="#f0e5d0"/>
 
-          <path d="M 178 285 L 200 395 L 222 285 Z" 
-                fill="#ddd0b8"/>
+          <!-- ЛАЦКАНЫ пиджака (треугольники) -->
+          <path d="M 140 195 L 175 198 L 180 280 L 145 285 Z"
+                fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
+          <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z"
+                fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
 
-          <g class="bowtie">
-            <path d="M 172 295 
-                     L 196 310 
-                     L 196 300 
-                     L 204 300 
-                     L 204 310 
-                     L 228 295 
-                     L 204 310 
-                     L 200 313 
-                     L 196 310 Z" 
-                  fill="url(#goldGrad)"/>
-            <circle cx="200" cy="305" r="4" fill="#a3801f"/>
-            <circle cx="200" cy="305" r="1.5" fill="#ffe08a"/>
-          </g>
+          <!-- ГАЛСТУК -->
+          <path d="M 194 200 L 206 200 L 208 230 L 200 380 L 192 230 Z" fill="#8a1f1f" stroke="#4a0a0a" stroke-width="0.8"/>
+          <circle cx="200" cy="220" r="4.5" fill="url(#goldGrad)"/>
 
-          <rect x="187" y="240" width="26" height="40" fill="#5a4035"/>
-          <ellipse cx="200" cy="240" rx="26" ry="8" fill="#4a3528"/>
+          <!-- ПУГОВИЦЫ на пиджаке -->
+          <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
+          <circle cx="200" cy="440" r="3" fill="url(#goldGrad)"/>
 
-          <ellipse cx="200" cy="180" rx="64" ry="80" fill="url(#faceGrad)"/>
+          <!-- РУКАВЫ -->
+          <!-- левый рукав -->
+          <path d="M 132 195
+                   Q 118 220 116 270
+                   L 118 340
+                   Q 118 355 128 358
+                   L 140 358
+                   Q 148 350 148 340
+                   L 145 270
+                   Q 145 225 152 200 Z"
+                fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
+          <!-- правый рукав -->
+          <path d="M 268 195
+                   Q 282 220 284 270
+                   L 282 340
+                   Q 282 355 272 358
+                   L 260 358
+                   Q 252 350 252 340
+                   L 255 270
+                   Q 255 225 248 200 Z"
+                fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
 
-          <ellipse cx="200" cy="128" rx="62" ry="24" fill="#0a0510" opacity="0.55"/>
+          <!-- МАНЖЕТЫ -->
+          <rect x="118" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
+          <rect x="252" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
 
-          <ellipse cx="162" cy="205" rx="14" ry="9" fill="#8a5a48" opacity="0.4"/>
-          <ellipse cx="238" cy="205" rx="14" ry="9" fill="#8a5a48" opacity="0.4"/>
+          <!-- КИСТИ -->
+          <ellipse cx="133" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
+          <ellipse cx="267" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
 
+          <!-- ШЕЯ -->
+          <rect x="185" y="150" width="30" height="45" fill="url(#skinGrad)"/>
+          <path d="M 185 165 Q 200 175 215 165" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.5"/>
+
+          <!-- ВОРОТНИК РУБАШКИ -->
+          <path d="M 180 192 L 200 210 L 220 192 L 218 185 L 200 200 L 182 185 Z" fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
+
+          <!-- ГОЛОВА -->
+          <ellipse cx="200" cy="112" rx="36" ry="46" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1.2"/>
+
+          <!-- линия подбородка для объёма -->
+          <path d="M 172 130 Q 200 165 228 130"
+                stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
+
+          <!-- ТЕНЬ ОТ ШЛЯПЫ НА ЛИЦЕ -->
+          <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z"
+                fill="#7a5038" opacity="0.4"/>
+
+          <!-- УШИ -->
+          <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
+          <ellipse cx="235" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
+
+          <!-- ГЛАЗА -->
           <g class="eye-group">
-            <ellipse cx="175" cy="180" rx="14" ry="8" fill="#0a0510"/>
-            <ellipse cx="225" cy="180" rx="14" ry="8" fill="#0a0510"/>
-
-            <ellipse cx="175" cy="180" rx="9" ry="6" fill="url(#eyeGlowGrad)" class="eye-glow" filter="url(#eyeFilter)"/>
-            <ellipse cx="225" cy="180" rx="9" ry="6" fill="url(#eyeGlowGrad)" class="eye-glow" filter="url(#eyeFilter)"/>
-
-            <ellipse cx="175" cy="180" rx="2.5" ry="4.5" fill="#05020a"/>
-            <ellipse cx="225" cy="180" rx="2.5" ry="4.5" fill="#05020a"/>
-
-            <circle cx="177" cy="178" r="1.5" fill="#ffffff"/>
-            <circle cx="227" cy="178" r="1.5" fill="#ffffff"/>
+            <!-- белок -->
+            <ellipse cx="184" cy="115" rx="7" ry="5" fill="#ffffff"/>
+            <ellipse cx="216" cy="115" rx="7" ry="5" fill="#ffffff"/>
+            <!-- радужка золотая -->
+            <circle cx="185" cy="115" r="3.5" fill="url(#eyeGlowGrad)"/>
+            <circle cx="215" cy="115" r="3.5" fill="url(#eyeGlowGrad)"/>
+            <!-- зрачок -->
+            <circle cx="185" cy="115" r="2" fill="#0a0510"/>
+            <circle cx="215" cy="115" r="2" fill="#0a0510"/>
+            <!-- блик -->
+            <circle cx="186" cy="114" r="0.9" fill="#ffffff"/>
+            <circle cx="216" cy="114" r="0.9" fill="#ffffff"/>
           </g>
 
-          <path d="M 152 165 Q 175 152 198 162"
-                stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <path d="M 202 162 Q 225 152 248 165"
-                stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- БРОВИ -->
+          <path d="M 172 104 Q 184 99 196 104"
+                stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 204 104 Q 216 99 228 104"
+                stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 
-          <path d="M 168 210 
-                   Q 185 202 200 206 
-                   Q 215 202 232 210 
-                   Q 215 216 200 213 
-                   Q 185 216 168 210 Z"
+          <!-- НОС -->
+          <path d="M 196 122 Q 200 120 204 122 L 202 138 Q 200 140 198 138 Z"
+                fill="#a87c5e" stroke="#8a6a50" stroke-width="0.6"/>
+          <circle cx="196" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
+          <circle cx="204" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
+
+          <!-- УСЫ -->
+          <path d="M 172 145 Q 186 138 200 142 Q 214 138 228 145 Q 216 152 200 149 Q 184 152 172 145 Z"
                 fill="#2a1a10"/>
 
-          <path d="M 184 234 Q 200 246 216 234"
-                stroke="#2a1a10" stroke-width="2" 
-                fill="none" stroke-linecap="round"/>
+          <!-- РОТ -->
+          <path d="M 188 158 Q 200 164 212 158"
+                stroke="#5a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
+          <!-- ЦИЛИНДР -->
           <g class="maestro-hat">
-            <ellipse cx="200" cy="122" rx="94" ry="15" fill="#0a0510"/>
-            <ellipse cx="200" cy="120" rx="94" ry="15" 
-                     fill="url(#hatGrad)" 
-                     stroke="url(#goldGrad)" 
-                     stroke-width="2"/>
-
-            <path d="M 143 120 L 150 28 Q 200 20 250 28 L 257 120 Z"
-                  fill="url(#hatGrad)" 
-                  stroke="url(#goldGrad)" 
-                  stroke-width="2" 
+            <!-- Поля -->
+            <ellipse cx="200" cy="86" rx="56" ry="10" fill="#0a0510"/>
+            <ellipse cx="200" cy="84" rx="56" ry="10" fill="url(#hatGrad)"
+                     stroke="url(#goldGrad)" stroke-width="1.5"/>
+            <!-- Тулово -->
+            <path d="M 165 84 L 170 26 Q 200 18 230 26 L 235 84 Z"
+                  fill="url(#hatGrad)"
+                  stroke="url(#goldGrad)"
+                  stroke-width="1.5"
                   stroke-linejoin="round"/>
-
-            <rect x="145" y="100" width="110" height="18" fill="url(#goldGrad)"/>
-
-            <path d="M 158 50 Q 175 42 192 40"
-                  stroke="#6a5a7a" stroke-width="3" 
-                  fill="none" stroke-linecap="round" opacity="0.6"/>
+            <!-- Лента -->
+            <rect x="167" y="66" width="66" height="13" fill="url(#goldGrad)"/>
+            <!-- Блик -->
+            <path d="M 178 50 Q 190 44 205 44"
+                  stroke="#6a5a7a" stroke-width="2.5"
+                  fill="none" stroke-linecap="round" opacity="0.55"/>
           </g>
 
-          <g class="left-arm">
-            <path d="M 80 425 Q 72 365 105 335"
-                  stroke="url(#coatGrad)" stroke-width="30" 
-                  fill="none" stroke-linecap="round"/>
-            <circle cx="108" cy="328" r="15" fill="#7a5a48"/>
-            <circle cx="108" cy="328" r="15" fill="none" 
-                    stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
-
-            <g class="cane">
-              <line x1="112" y1="332" x2="60" y2="498" 
-                    stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="112" cy="328" r="11" fill="url(#goldGrad)"/>
-              <circle cx="112" cy="328" r="5" fill="#0a0510"/>
-            </g>
+          <!-- ТРОСТЬ (в левой руке) -->
+          <g class="cane">
+            <line x1="133" y1="362" x2="88" y2="578"
+                  stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="133" cy="360" r="8" fill="url(#goldGrad)"/>
+            <circle cx="133" cy="360" r="3.5" fill="#0a0510"/>
           </g>
 
-          <g class="right-arm">
-            <path d="M 320 425 Q 328 365 295 335"
-                  stroke="url(#coatGrad)" stroke-width="30" 
-                  fill="none" stroke-linecap="round"/>
-            <circle cx="292" cy="328" r="15" fill="#7a5a48"/>
-            <circle cx="292" cy="328" r="15" fill="none" 
-                    stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
-          </g>
         </g>
 
-        <g class="floating-card card-a" filter="url(#sparkFilter)">
-          <rect x="278" y="325" width="40" height="56" rx="3" 
-                fill="#f5c542" stroke="#a3801f" stroke-width="1.5"/>
-          <text x="298" y="345" font-family="serif" font-size="16" 
+        <!-- КАРТЫ (у правой руки) -->
+        <g class="floating-card card-a">
+          <rect x="272" y="345" width="36" height="52" rx="3"
+                fill="#f5c542" stroke="#a3801f" stroke-width="1.2"/>
+          <text x="290" y="362" font-family="serif" font-size="14"
                 fill="#0a0510" text-anchor="middle">♠</text>
-          <text x="298" y="378" font-family="serif" font-size="28" 
+          <text x="290" y="391" font-family="serif" font-size="24"
                 fill="#0a0510" text-anchor="middle" font-weight="bold">A</text>
         </g>
-        <g class="floating-card card-b" filter="url(#sparkFilter)">
-          <rect x="240" y="340" width="38" height="52" rx="3" 
-                fill="#ff3b3b" stroke="#7a0f0f" stroke-width="1.5"/>
-          <text x="259" y="358" font-family="serif" font-size="15" 
+        <g class="floating-card card-b">
+          <rect x="246" y="360" width="34" height="48" rx="3"
+                fill="#ff3b3b" stroke="#7a0f0f" stroke-width="1.2"/>
+          <text x="263" y="376" font-family="serif" font-size="13"
                 fill="#ffe08a" text-anchor="middle">♥</text>
-          <text x="259" y="388" font-family="serif" font-size="26" 
+          <text x="263" y="402" font-family="serif" font-size="22"
                 fill="#ffe08a" text-anchor="middle" font-weight="bold">K</text>
         </g>
-        <g class="floating-card card-c" filter="url(#sparkFilter)">
-          <rect x="208" y="358" width="34" height="46" rx="3" 
-                fill="#8a2be2" stroke="#5a1a9a" stroke-width="1.5"/>
-          <text x="225" y="375" font-family="serif" font-size="13" 
-                fill="#ffe08a" text-anchor="middle">♦</text>
-          <text x="225" y="400" font-family="serif" font-size="22" 
-                fill="#ffe08a" text-anchor="middle" font-weight="bold">Q</text>
-        </g>
 
-        <g filter="url(#sparkFilter)">
-          <circle class="spark" cx="200" cy="8" r="3" fill="#ffe08a"/>
-          <circle class="spark" cx="150" cy="25" r="2.2" fill="#f5c542"/>
-          <circle class="spark" cx="252" cy="20" r="2.8" fill="#ffe08a"/>
-          <circle class="spark" cx="218" cy="38" r="2" fill="#f5c542"/>
-          <circle class="spark" cx="172" cy="12" r="2.5" fill="#ffe08a"/>
-        </g>
+        <!-- ИСКРЫ -->
+        <circle class="spark" cx="200" cy="8" r="2.5" fill="#ffe08a"/>
+        <circle class="spark" cx="155" cy="20" r="2" fill="#f5c542"/>
+        <circle class="spark" cx="248" cy="18" r="2.2" fill="#ffe08a"/>
+        <circle class="spark" cx="218" cy="32" r="1.8" fill="#f5c542"/>
+        <circle class="spark" cx="175" cy="12" r="2" fill="#ffe08a"/>
       </svg>
     `);
   }
