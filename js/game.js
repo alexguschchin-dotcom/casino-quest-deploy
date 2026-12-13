@@ -271,137 +271,219 @@
     if (!el) return;
     el.innerHTML = '';
     el.insertAdjacentHTML('beforeend', `
-      <svg viewBox="0 0 400 500" class="maestro-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 400 520" class="maestro-svg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="auraGrad" cx="50%" cy="50%">
-            <stop offset="0%" stop-color="#8a2be2" stop-opacity="0.55"/>
-            <stop offset="55%" stop-color="#5a1a9a" stop-opacity="0.18"/>
+          <radialGradient id="auraGrad" cx="50%" cy="45%">
+            <stop offset="0%" stop-color="#b06cff" stop-opacity="0.55"/>
+            <stop offset="40%" stop-color="#6a2a9a" stop-opacity="0.25"/>
             <stop offset="100%" stop-color="#05020a" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="capeGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2a1a4a"/>
-            <stop offset="100%" stop-color="#0a0514"/>
+
+          <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a2a70"/>
+            <stop offset="55%" stop-color="#2a1548"/>
+            <stop offset="100%" stop-color="#140a24"/>
           </linearGradient>
-          <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1a0f2e"/>
-            <stop offset="100%" stop-color="#05020a"/>
-          </linearGradient>
-          <radialGradient id="faceGrad" cx="0.5" cy="0.3">
-            <stop offset="0%" stop-color="#3a2050"/>
-            <stop offset="100%" stop-color="#0a0510"/>
+
+          <radialGradient id="faceGrad" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#a08070"/>
+            <stop offset="60%" stop-color="#7a5a48"/>
+            <stop offset="100%" stop-color="#4a3528"/>
           </radialGradient>
+
+          <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e1428"/>
+            <stop offset="100%" stop-color="#0a0510"/>
+          </linearGradient>
+
           <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#ffe08a"/>
-            <stop offset="50%" stop-color="#f5c542"/>
+            <stop offset="45%" stop-color="#f5c542"/>
             <stop offset="100%" stop-color="#a3801f"/>
           </linearGradient>
-          <filter id="glow">
-            <feGaussianBlur stdDeviation="2" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+
+          <radialGradient id="eyeGlowGrad">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="35%" stop-color="#ffe08a" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#f5c542" stop-opacity="0"/>
+          </radialGradient>
+
+          <filter id="eyeFilter" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <filter id="sparkFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
           </filter>
         </defs>
 
-        <!-- Аура -->
-        <ellipse cx="200" cy="280" rx="180" ry="220" fill="url(#auraGrad)" class="aura"/>
+        <ellipse cx="200" cy="290" rx="185" ry="230" fill="url(#auraGrad)" class="aura"/>
 
-        <!-- Декоративные ромбы -->
-        <g opacity="0.35">
-          <polygon points="20,20 30,30 20,40 10,30" fill="#f5c542"/>
-          <polygon points="380,20 390,30 380,40 370,30" fill="#f5c542"/>
-          <polygon points="20,460 30,470 20,480 10,470" fill="#f5c542"/>
-          <polygon points="380,460 390,470 380,480 370,470" fill="#f5c542"/>
+        <ellipse cx="200" cy="495" rx="135" ry="14" fill="#000" opacity="0.7" class="maestro-shadow"/>
+
+        <g class="maestro-body">
+
+          <path d="M 65 500 
+                   Q 70 350 128 275 
+                   L 200 255 
+                   L 272 275 
+                   Q 330 350 335 500 Z"
+                fill="url(#coatGrad)" 
+                stroke="url(#goldGrad)" 
+                stroke-width="2.5" 
+                stroke-linejoin="round"/>
+
+          <path d="M 128 275 Q 165 295 200 300 Q 235 295 272 275"
+                fill="none" 
+                stroke="url(#goldGrad)" 
+                stroke-width="2" 
+                stroke-opacity="0.85"/>
+
+          <path d="M 178 285 L 200 395 L 222 285 Z" 
+                fill="#ddd0b8"/>
+
+          <g class="bowtie">
+            <path d="M 172 295 
+                     L 196 310 
+                     L 196 300 
+                     L 204 300 
+                     L 204 310 
+                     L 228 295 
+                     L 204 310 
+                     L 200 313 
+                     L 196 310 Z" 
+                  fill="url(#goldGrad)"/>
+            <circle cx="200" cy="305" r="4" fill="#a3801f"/>
+            <circle cx="200" cy="305" r="1.5" fill="#ffe08a"/>
+          </g>
+
+          <rect x="187" y="240" width="26" height="40" fill="#5a4035"/>
+          <ellipse cx="200" cy="240" rx="26" ry="8" fill="#4a3528"/>
+
+          <ellipse cx="200" cy="180" rx="64" ry="80" fill="url(#faceGrad)"/>
+
+          <ellipse cx="200" cy="128" rx="62" ry="24" fill="#0a0510" opacity="0.55"/>
+
+          <ellipse cx="162" cy="205" rx="14" ry="9" fill="#8a5a48" opacity="0.4"/>
+          <ellipse cx="238" cy="205" rx="14" ry="9" fill="#8a5a48" opacity="0.4"/>
+
+          <g class="eye-group">
+            <ellipse cx="175" cy="180" rx="14" ry="8" fill="#0a0510"/>
+            <ellipse cx="225" cy="180" rx="14" ry="8" fill="#0a0510"/>
+
+            <ellipse cx="175" cy="180" rx="9" ry="6" fill="url(#eyeGlowGrad)" class="eye-glow" filter="url(#eyeFilter)"/>
+            <ellipse cx="225" cy="180" rx="9" ry="6" fill="url(#eyeGlowGrad)" class="eye-glow" filter="url(#eyeFilter)"/>
+
+            <ellipse cx="175" cy="180" rx="2.5" ry="4.5" fill="#05020a"/>
+            <ellipse cx="225" cy="180" rx="2.5" ry="4.5" fill="#05020a"/>
+
+            <circle cx="177" cy="178" r="1.5" fill="#ffffff"/>
+            <circle cx="227" cy="178" r="1.5" fill="#ffffff"/>
+          </g>
+
+          <path d="M 152 165 Q 175 152 198 162"
+                stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M 202 162 Q 225 152 248 165"
+                stroke="#2a1a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+          <path d="M 168 210 
+                   Q 185 202 200 206 
+                   Q 215 202 232 210 
+                   Q 215 216 200 213 
+                   Q 185 216 168 210 Z"
+                fill="#2a1a10"/>
+
+          <path d="M 184 234 Q 200 246 216 234"
+                stroke="#2a1a10" stroke-width="2" 
+                fill="none" stroke-linecap="round"/>
+
+          <g class="maestro-hat">
+            <ellipse cx="200" cy="122" rx="94" ry="15" fill="#0a0510"/>
+            <ellipse cx="200" cy="120" rx="94" ry="15" 
+                     fill="url(#hatGrad)" 
+                     stroke="url(#goldGrad)" 
+                     stroke-width="2"/>
+
+            <path d="M 143 120 L 150 28 Q 200 20 250 28 L 257 120 Z"
+                  fill="url(#hatGrad)" 
+                  stroke="url(#goldGrad)" 
+                  stroke-width="2" 
+                  stroke-linejoin="round"/>
+
+            <rect x="145" y="100" width="110" height="18" fill="url(#goldGrad)"/>
+
+            <path d="M 158 50 Q 175 42 192 40"
+                  stroke="#6a5a7a" stroke-width="3" 
+                  fill="none" stroke-linecap="round" opacity="0.6"/>
+          </g>
+
+          <g class="left-arm">
+            <path d="M 80 425 Q 72 365 105 335"
+                  stroke="url(#coatGrad)" stroke-width="30" 
+                  fill="none" stroke-linecap="round"/>
+            <circle cx="108" cy="328" r="15" fill="#7a5a48"/>
+            <circle cx="108" cy="328" r="15" fill="none" 
+                    stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
+
+            <g class="cane">
+              <line x1="112" y1="332" x2="60" y2="498" 
+                    stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="112" cy="328" r="11" fill="url(#goldGrad)"/>
+              <circle cx="112" cy="328" r="5" fill="#0a0510"/>
+            </g>
+          </g>
+
+          <g class="right-arm">
+            <path d="M 320 425 Q 328 365 295 335"
+                  stroke="url(#coatGrad)" stroke-width="30" 
+                  fill="none" stroke-linecap="round"/>
+            <circle cx="292" cy="328" r="15" fill="#7a5a48"/>
+            <circle cx="292" cy="328" r="15" fill="none" 
+                    stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
+          </g>
         </g>
 
-        <!-- Плащ -->
-        <path d="M 60 480 Q 80 350 140 280 L 200 260 L 260 280 Q 320 350 340 480 Z"
-              fill="url(#capeGrad)" stroke="#f5c542" stroke-width="0.8" stroke-opacity="0.4"/>
-
-        <!-- Воротник -->
-        <path d="M 155 280 Q 200 320 245 280 L 240 340 Q 200 355 160 340 Z"
-              fill="#1a0f2e" stroke="#f5c542" stroke-width="0.7" stroke-opacity="0.5"/>
-
-        <!-- Бабочка -->
-        <path d="M 195 295 L 205 295 L 210 305 L 190 305 Z" fill="url(#goldGrad)"/>
-        <circle cx="200" cy="300" r="2" fill="#0a0510"/>
-
-        <!-- Шея -->
-        <rect x="185" y="235" width="30" height="35" fill="#0a0510"/>
-
-        <!-- Голова -->
-        <ellipse cx="200" cy="180" rx="60" ry="72" fill="url(#faceGrad)"/>
-
-        <!-- Тень от шляпы -->
-        <ellipse cx="200" cy="150" rx="60" ry="20" fill="#05020a" opacity="0.75"/>
-
-        <!-- Цилиндр -->
-        <rect x="155" y="60" width="90" height="85" rx="3" fill="url(#hatGrad)" stroke="#f5c542" stroke-width="1"/>
-        <ellipse cx="200" cy="145" rx="75" ry="10" fill="url(#hatGrad)" stroke="#f5c542" stroke-width="1"/>
-        <rect x="155" y="120" width="90" height="12" fill="url(#goldGrad)" opacity="0.85"/>
-        <rect x="165" y="70" width="14" height="45" fill="white" opacity="0.07" rx="7"/>
-
-        <!-- Глаза -->
-        <g class="eye-group">
-          <ellipse cx="175" cy="175" rx="12" ry="6" fill="url(#goldGrad)" filter="url(#glow)"/>
-          <ellipse cx="175" cy="175" rx="4" ry="5" fill="#05020a"/>
-          <circle cx="173" cy="173" r="1.5" fill="white"/>
-          <ellipse cx="225" cy="175" rx="12" ry="6" fill="url(#goldGrad)" filter="url(#glow)"/>
-          <ellipse cx="225" cy="175" rx="4" ry="5" fill="#05020a"/>
-          <circle cx="223" cy="173" r="1.5" fill="white"/>
+        <g class="floating-card card-a" filter="url(#sparkFilter)">
+          <rect x="278" y="325" width="40" height="56" rx="3" 
+                fill="#f5c542" stroke="#a3801f" stroke-width="1.5"/>
+          <text x="298" y="345" font-family="serif" font-size="16" 
+                fill="#0a0510" text-anchor="middle">♠</text>
+          <text x="298" y="378" font-family="serif" font-size="28" 
+                fill="#0a0510" text-anchor="middle" font-weight="bold">A</text>
+        </g>
+        <g class="floating-card card-b" filter="url(#sparkFilter)">
+          <rect x="240" y="340" width="38" height="52" rx="3" 
+                fill="#ff3b3b" stroke="#7a0f0f" stroke-width="1.5"/>
+          <text x="259" y="358" font-family="serif" font-size="15" 
+                fill="#ffe08a" text-anchor="middle">♥</text>
+          <text x="259" y="388" font-family="serif" font-size="26" 
+                fill="#ffe08a" text-anchor="middle" font-weight="bold">K</text>
+        </g>
+        <g class="floating-card card-c" filter="url(#sparkFilter)">
+          <rect x="208" y="358" width="34" height="46" rx="3" 
+                fill="#8a2be2" stroke="#5a1a9a" stroke-width="1.5"/>
+          <text x="225" y="375" font-family="serif" font-size="13" 
+                fill="#ffe08a" text-anchor="middle">♦</text>
+          <text x="225" y="400" font-family="serif" font-size="22" 
+                fill="#ffe08a" text-anchor="middle" font-weight="bold">Q</text>
         </g>
 
-        <!-- Брови -->
-        <path d="M 162 165 Q 175 160 188 163" stroke="#f5c542" stroke-width="1.2" fill="none" opacity="0.6" stroke-linecap="round"/>
-        <path d="M 212 163 Q 225 160 238 165" stroke="#f5c542" stroke-width="1.2" fill="none" opacity="0.6" stroke-linecap="round"/>
-
-        <!-- Усы -->
-        <path d="M 175 205 Q 185 200 200 203 Q 215 200 225 205"
-              stroke="#f5c542" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.85"/>
-
-        <!-- Улыбка -->
-        <path d="M 182 220 Q 200 232 218 220"
-              stroke="#f5c542" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.7"/>
-
-        <!-- Левая рука -->
-        <path d="M 80 400 Q 75 350 100 320 L 115 325 Q 95 355 110 400"
-              fill="url(#capeGrad)" stroke="#f5c542" stroke-width="0.5" stroke-opacity="0.3"/>
-
-        <!-- Трость -->
-        <line class="cane" x1="108" y1="315" x2="60" y2="480" stroke="url(#goldGrad)" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="108" cy="312" r="9" fill="url(#goldGrad)"/>
-        <circle cx="108" cy="312" r="5" fill="#0a0510"/>
-
-        <!-- Правая рука -->
-        <path d="M 320 400 Q 325 350 300 320 L 285 325 Q 305 355 290 400"
-              fill="url(#capeGrad)" stroke="#f5c542" stroke-width="0.5" stroke-opacity="0.3"/>
-
-        <!-- Карты -->
-        <g class="floating-card">
-          <rect x="285" y="280" width="30" height="45" rx="2" fill="#f5c542" stroke="#a3801f" stroke-width="0.6"/>
-          <text x="300" y="290" font-family="Cinzel,serif" font-size="9" text-anchor="middle" fill="#0a0510">♠</text>
-          <text x="300" y="307" font-family="Cinzel,serif" font-size="18" text-anchor="middle" fill="#0a0510" font-weight="bold">A</text>
+        <g filter="url(#sparkFilter)">
+          <circle class="spark" cx="200" cy="8" r="3" fill="#ffe08a"/>
+          <circle class="spark" cx="150" cy="25" r="2.2" fill="#f5c542"/>
+          <circle class="spark" cx="252" cy="20" r="2.8" fill="#ffe08a"/>
+          <circle class="spark" cx="218" cy="38" r="2" fill="#f5c542"/>
+          <circle class="spark" cx="172" cy="12" r="2.5" fill="#ffe08a"/>
         </g>
-        <g class="floating-card delay-1">
-          <rect x="260" y="290" width="30" height="45" rx="2" fill="#8a2be2" stroke="#5a1a9a" stroke-width="0.6"/>
-          <text x="275" y="300" font-family="Cinzel,serif" font-size="9" text-anchor="middle" fill="#ffe08a">♥</text>
-          <text x="275" y="317" font-family="Cinzel,serif" font-size="18" text-anchor="middle" fill="#ffe08a" font-weight="bold">K</text>
-        </g>
-        <g class="floating-card delay-2">
-          <rect x="240" y="305" width="25" height="38" rx="2" fill="#ff3b3b" stroke="#7a0f0f" stroke-width="0.5" opacity="0.75"/>
-        </g>
-
-        <!-- Искры -->
-        <g filter="url(#glow)">
-          <circle class="spark" cx="200" cy="20" r="2.5" fill="#ffe08a"/>
-          <circle class="spark" cx="160" cy="30" r="1.8" fill="#f5c542"/>
-          <circle class="spark" cx="240" cy="25" r="2" fill="#f5c542"/>
-          <circle class="spark" cx="220" cy="35" r="1.5" fill="#ffe08a"/>
-          <circle class="spark" cx="175" cy="15" r="2" fill="#f5c542"/>
-        </g>
-
-        <!-- Дым -->
-        <ellipse class="smoke" cx="200" cy="460" rx="140" ry="30" fill="#8a2be2" opacity="0.15"/>
-        <ellipse class="smoke" cx="160" cy="470" rx="80" ry="20" fill="#8a2be2" opacity="0.12"/>
-        <ellipse class="smoke" cx="240" cy="465" rx="90" ry="22" fill="#8a2be2" opacity="0.12"/>
       </svg>
     `);
   }
@@ -793,7 +875,6 @@
     STATE.results[room.id] = { balanceBefore: room._balanceBefore, balanceAfter, profit, success, title: room.title };
     if (!STATE.completedRooms.includes(room.id)) STATE.completedRooms.push(room.id);
 
-    // Показать floating + bump
     if (profit !== 0) {
       const el = document.createElement('div');
       el.className = 'floating-number ' + (profit > 0 ? 'gain' : 'loss');
@@ -810,7 +891,6 @@
     setTimeout(() => bv.classList.remove('bump'), 500);
     updateTopBars(true);
 
-    // Стрик / favor
     if (success && room.checkType !== 'simple') {
       STATE.streak = (STATE.streak || 0) + 1;
       if (STATE.streak > (STATE.maxStreak || 0)) STATE.maxStreak = STATE.streak;
@@ -837,7 +917,6 @@
       if (profit < -300000) unlockAchievement('big_loss');
     }
 
-    // Зритель
     let viewerReward = 0;
     if (room.chatType && STATE.chatViewers.length > 0) {
       const lastViewer = STATE.chatViewers[STATE.chatViewers.length - 1];
@@ -850,7 +929,6 @@
       }
     }
 
-    // Цифра
     if (room.digit) {
       const expectedOrder = ['4', '8', '2', '1'];
       const idx = expectedOrder.indexOf(room.digit);
@@ -862,7 +940,6 @@
       }
     }
 
-    // Реакция
     maestroReact(success ? 'win' : 'lose');
 
     if (success) {
