@@ -13,6 +13,13 @@
 <body data-act="1">
 
   <div class="bg-layer">
+    <div class="casino-neon">ZERO</div>
+    <div class="casino-arch arch-left"></div>
+    <div class="casino-arch arch-right"></div>
+    <div class="casino-chandelier chandelier-1"><i></i><i></i><i></i></div>
+    <div class="casino-chandelier chandelier-2"><i></i><i></i><i></i></div>
+    <div class="casino-carpet"></div>
+
     <div class="bg-orb bg-orb-1"></div>
     <div class="bg-orb bg-orb-2"></div>
     <div class="bg-orb bg-orb-3"></div>
@@ -95,26 +102,32 @@
     </div>
   </section>
 
+  <!-- ═══════ ФИНАЛ — ЗАПЕЧАТАННАЯ ДВЕРЬ ═══════ -->
   <section class="screen" id="screen-finale">
     <div class="finale-wrap">
-      <div class="vault" id="vault">
-        <div class="vault-outer">
-          <div class="vault-door">
-            <div class="vault-wheel">
-              <div class="vault-spoke"></div>
-              <div class="vault-spoke"></div>
-              <div class="vault-spoke"></div>
+      <div class="final-door" id="finalDoor">
+        <div class="door-frame">
+          <div class="door-panel">
+            <div class="door-hinges"><i></i><i></i><i></i></div>
+            <div class="door-lock">
+              <div class="lock-spoke"></div>
+              <div class="lock-spoke"></div>
+              <div class="lock-spoke"></div>
             </div>
+            <div class="door-handle"></div>
           </div>
+          <div class="door-light"></div>
         </div>
+        <div class="door-floor-shadow"></div>
       </div>
       <div class="finale-text" id="finaleText">
-        <p>Четыре цифры. Ты собрал их по крупицам.</p>
-        <p>Введи код — и сейф откроется.</p>
+        <p>Маэстро останавливается перед массивной запечатанной дверью.</p>
+        <p>Он протягивает тебе листок с четырьмя цифрами.</p>
+        <p class="gold">«Введи код. Если он верный — дверь откроется».</p>
       </div>
       <div class="code-wrap" id="codeWrap">
-        <input type="text" id="codeInput" maxlength="4" inputmode="numeric" placeholder="0000">
-        <button class="btn-gold" id="codeSubmit">Открыть</button>
+        <input type="text" id="codeInput" maxlength="4" inputmode="numeric" placeholder="0000" autocomplete="off">
+        <button class="btn-gold" id="codeSubmit">ОТКРЫТЬ ДВЕРЬ</button>
       </div>
       <div class="finale-ending hidden" id="finaleEnding"></div>
     </div>
@@ -180,14 +193,14 @@
       <div class="modal-title">КАЗИНО НОЛЬ</div>
       <div class="rules-intro">
         Интерактивный квест для стримера онлайн-казино.<br>
-        Ты — игрок. Маэстро — проводник. Ты проходишь двадцать комнат, собираешь код от сейфа и решаешь, что делать в финале.
+        Ты — игрок. Маэстро — проводник. Ты проходишь двадцать комнат, собираешь код от двери и решаешь, что делать в финале.
       </div>
 
       <div class="rules-sections">
 
         <div class="rules-section">
           <h3>ЦЕЛЬ</h3>
-          <p>Пройти <strong>20 комнат</strong>, собрать <strong>4 цифры кода</strong> и открыть сейф. Что внутри — узнаешь в конце. Дойти до финала — уже победа.</p>
+          <p>Пройти <strong>20 комнат</strong>, собрать <strong>4 цифры кода</strong> и открыть запечатанную дверь на выход. Что за дверью — узнаешь в конце. Дойти до финала — уже победа.</p>
         </div>
 
         <div class="rules-section">
@@ -217,7 +230,7 @@
 
         <div class="rules-section">
           <h3>ЦИФРЫ КОДА</h3>
-          <p>4 особые комнаты (№5, №10, №15, №19) дают по одной цифре кода. Собери все четыре — иначе сейф в финале не откроется.</p>
+          <p>4 особые комнаты (№5, №10, №15, №19) дают по одной цифре кода. Собери все четыре — иначе дверь в финале не откроется.</p>
         </div>
 
         <div class="rules-section">
@@ -256,6 +269,24 @@
   </div>
 
   <div class="achievements-toast" id="achievementsToast"></div>
+
+  <div class="balance-panel hidden" id="balancePanel">
+    <div class="balance-panel-body">
+      <div class="bp-title">РУЧНАЯ КОРРЕКТИРОВКА</div>
+      <div class="bp-hint">Для стримера: поправить баланс вручную</div>
+      <div class="bp-row">
+        <button data-bd="-100000">−100К</button>
+        <button data-bd="-10000">−10К</button>
+        <button data-bd="10000">+10К</button>
+        <button data-bd="100000">+100К</button>
+      </div>
+      <div class="bp-row">
+        <input type="number" id="bpInput" placeholder="Точный баланс" min="0" step="1000">
+        <button id="bpSet">ОК</button>
+      </div>
+    </div>
+    <button id="bpToggle" class="bp-toggle" title="Изменить баланс вручную">₽</button>
+  </div>
 
   <script src="js/data.js"></script>
   <script src="js/game.js"></script>
