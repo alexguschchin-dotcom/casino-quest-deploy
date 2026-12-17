@@ -6,7 +6,7 @@
     balance: STARTING_BALANCE, favor: 50,
     currentRoomId: 1,
     completedRooms: [], results: {},
-    dialogueChoices: {}, chatViewers: [],
+    dialogueChoices: {}, dialogueDone: {}, chatViewers: [],
     endingMod: null, roomOverrides: {},
     collectedDigits: [], viewerRewards: {},
     streak: 0, maxStreak: 0,
@@ -17,7 +17,7 @@
   };
 
   const OBS_MODE = new URLSearchParams(location.search).get('obs') === '1';
-  const SAVE_KEY = 'kazino_nol_v4';
+  const SAVE_KEY = 'kazino_nol_v5';
   const SCREENS = ['intro', 'hub', 'dialogue', 'finale'];
 
   let currentDialogueId = null;
@@ -26,8 +26,18 @@
   let typingTimer = null;
   let saveTimer = null;
   let maestroIdCounter = 0;
+  let lastAct = null;
 
   const $ = (id) => document.getElementById(id);
+
+  // ──────────────────────────────────────────────
+  // TYPING CLEANUP
+  // ──────────────────────────────────────────────
+  function clearTyping() {
+    if (!typingTimer) return;
+    clearTimeout(typingTimer);
+    typingTimer = null;
+  }
 
   // ──────────────────────────────────────────────
   // SOUND
@@ -60,7 +70,7 @@
     coin()   { this.play(1600, 0.08, 'triangle', 0.05); },
     digit()  { this.play(1047, 0.1); setTimeout(() => this.play(1568, 0.2), 100); },
     ach()    { this.play(659, 0.1); setTimeout(() => this.play(880, 0.1), 100); setTimeout(() => this.play(1319, 0.25), 200); },
-    vault()  { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5), 300); }
+    door()   { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5), 300); }
   };
 
   // ──────────────────────────────────────────────
@@ -84,11 +94,14 @@
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return false;
       Object.assign(STATE, JSON.parse(raw));
+      if (!STATE.dialogueDone || typeof STATE.dialogueDone !== 'object') STATE.dialogueDone = {};
+      if (!STATE.askedFollowUps || typeof STATE.askedFollowUps !== 'object') STATE.askedFollowUps = {};
       return STATE.started;
     } catch (e) { return false; }
   }
 
   function showScreen(name) {
+    clearTyping();
     const curtain = $('transitionCurtain');
     curtain.classList.add('active');
     setTimeout(() => {
@@ -119,7 +132,17 @@
     };
   }
 
-  function setActTheme(act) { document.body.dataset.act = String(act); }
+  // Устанавливаем акт + отслеживаем смену для «шага» Маэстро
+  function setActTheme(act) {
+    document.body.dataset.act = String(act);
+    if (lastAct !== null && lastAct !== act) {
+      document.body.classList.remove('maestro-stepping');
+      void document.body.offsetWidth;
+      document.body.classList.add('maestro-stepping');
+      setTimeout(() => document.body.classList.remove('maestro-stepping'), 1200);
+    }
+    lastAct = act;
+  }
 
   // ──────────────────────────────────────────────
   // BALANCE / FAVOR
@@ -137,12 +160,16 @@
   }
 
   function updateTopBars(animate = false) {
-    const bb = $('balanceBar'), fb = $('favorBar');
+    const bb = $('balanceBar'), fb = $('favorBar'), bp = $('balancePanel');
     if (!bb || !fb) return;
     if (STATE.started && !OBS_MODE) {
-      bb.classList.remove('hidden'); fb.classList.remove('hidden');
+      bb.classList.remove('hidden');
+      fb.classList.remove('hidden');
+      if (bp) bp.classList.remove('hidden');
     } else {
-      bb.classList.add('hidden'); fb.classList.add('hidden');
+      bb.classList.add('hidden');
+      fb.classList.add('hidden');
+      if (bp) bp.classList.add('hidden');
     }
 
     const bv = $('balanceValue');
@@ -265,7 +292,7 @@
   }
 
   // ──────────────────────────────────────────────
-  // MAESTRO SVG (уникальные id для каждого монтирования)
+  // MAESTRO SVG (с wrapper для путешествия)
   // ──────────────────────────────────────────────
   function mountMaestro(selector) {
     const el = document.querySelector(selector);
@@ -282,21 +309,21 @@
     const svgRaw = `<svg viewBox="0 0 400 600" class="maestro-svg" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="auraGrad" cx="50%" cy="50%">
-          <stop offset="0%" stop-color="#8a3bff" stop-opacity="0.45"/>
-          <stop offset="55%" stop-color="#4a1a8a" stop-opacity="0.18"/>
-          <stop offset="100%" stop-color="#05020a" stop-opacity="0"/>
+          <stop offset="0%" stop-color="#b06cff" stop-opacity="0.5"/>
+          <stop offset="55%" stop-color="#6a2a9a" stop-opacity="0.2"/>
+          <stop offset="100%" stop-color="#1e1028" stop-opacity="0"/>
         </radialGradient>
         <linearGradient id="coatGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4a2a7a"/>
-          <stop offset="50%" stop-color="#2a1550"/>
-          <stop offset="100%" stop-color="#150828"/>
+          <stop offset="0%" stop-color="#5a3088"/>
+          <stop offset="50%" stop-color="#3a1d60"/>
+          <stop offset="100%" stop-color="#1a0a35"/>
         </linearGradient>
         <linearGradient id="coatTieGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#5a3080"/>
-          <stop offset="100%" stop-color="#1a0a30"/>
+          <stop offset="0%" stop-color="#6a3590"/>
+          <stop offset="100%" stop-color="#2a1240"/>
         </linearGradient>
         <linearGradient id="hatGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#2a1a3a"/>
+          <stop offset="0%" stop-color="#3a2050"/>
           <stop offset="100%" stop-color="#0a0510"/>
         </linearGradient>
         <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
@@ -305,7 +332,7 @@
           <stop offset="100%" stop-color="#a3801f"/>
         </linearGradient>
         <radialGradient id="skinGrad" cx="50%" cy="35%">
-          <stop offset="0%" stop-color="#d8a888"/>
+          <stop offset="0%" stop-color="#e0b090"/>
           <stop offset="65%" stop-color="#c09070"/>
           <stop offset="100%" stop-color="#9a6e52"/>
         </radialGradient>
@@ -317,7 +344,7 @@
       </defs>
 
       <ellipse cx="200" cy="400" rx="160" ry="220" fill="url(#auraGrad)" class="aura"/>
-      <ellipse cx="200" cy="582" rx="95" ry="9" fill="#000" opacity="0.75" class="maestro-shadow"/>
+      <ellipse cx="200" cy="582" rx="95" ry="9" fill="#000" opacity="0.65" class="maestro-shadow"/>
 
       <g class="maestro-body">
 
@@ -328,8 +355,8 @@
 
         <path d="M 158 475 L 192 475 L 192 570 L 158 570 Z" fill="#1a0a2e"/>
         <path d="M 208 475 L 242 475 L 242 570 L 208 570 Z" fill="#1a0a2e"/>
-        <path d="M 175 480 L 175 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
-        <path d="M 225 480 L 225 565" stroke="#2a1550" stroke-width="1" opacity="0.6"/>
+        <path d="M 175 480 L 175 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
+        <path d="M 225 480 L 225 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
 
         <path d="M 132 195
                  Q 138 188 150 185
@@ -355,7 +382,7 @@
         <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z"
               fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
 
-        <path d="M 194 200 L 206 200 L 208 230 L 200 380 L 192 230 Z" fill="#8a1f1f" stroke="#4a0a0a" stroke-width="0.8"/>
+        <path d="M 194 200 L 206 200 L 208 230 L 200 380 L 192 230 Z" fill="#a82424" stroke="#5a0a0a" stroke-width="0.8"/>
         <circle cx="200" cy="220" r="4.5" fill="url(#goldGrad)"/>
 
         <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
@@ -397,7 +424,7 @@
               stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
 
         <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z"
-              fill="#7a5038" opacity="0.4"/>
+              fill="#7a5038" opacity="0.35"/>
 
         <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
         <ellipse cx="235" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
@@ -477,11 +504,13 @@
       <circle class="spark" cx="175" cy="12" r="2" fill="#ffe08a"/>
     </svg>`;
 
+    // Уникальные id (фикс прозрачности)
     const svgFixed = svgRaw
       .replace(/id="([^"]+)"/g, (_, id) => `id="${u}${id}"`)
       .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${u}${id})`);
 
-    el.insertAdjacentHTML('beforeend', svgFixed);
+    // Оборачиваем в wrapper для путешествия (не конфликтует с maestroIdle на SVG)
+    el.insertAdjacentHTML('beforeend', `<div class="maestro-wrapper">${svgFixed}</div>`);
   }
 
   function maestroReact(type) {
@@ -522,13 +551,14 @@
   // HUB
   // ──────────────────────────────────────────────
   function renderHub() {
-    mountMaestro('#maestroContainer');
     const grid = $('roomsGrid');
     grid.innerHTML = '';
 
     const current = ROOMS.find(r => r.id === STATE.currentRoomId);
     const act = current ? current.act : 5;
     setActTheme(act);
+    mountMaestro('#maestroContainer');
+
     $('actTitle').textContent = ACTS[act].num;
     $('actSubtitle').textContent = ACTS[act].title;
 
@@ -636,7 +666,11 @@
 
   function enterRoom(room) {
     if (room.isFinal) { showScreen('finale'); setTimeout(startFinale, 400); return; }
-    if (room.dialogueBefore && DIALOGUES[room.dialogueBefore]) { startDialogue(room.dialogueBefore, room); return; }
+    const dialogueDone = room.dialogueBefore && STATE.dialogueDone && STATE.dialogueDone[room.dialogueBefore];
+    if (room.dialogueBefore && DIALOGUES[room.dialogueBefore] && !dialogueDone) {
+      startDialogue(room.dialogueBefore, room);
+      return;
+    }
     if (room.chatType) { startChatPick(room); return; }
     renderRoom(room);
   }
@@ -658,14 +692,19 @@
   }
 
   function typeText(text, onDone) {
-    if (typingTimer) clearTimeout(typingTimer);
+    clearTyping();
     const el = $('dialogueText');
     if (!el) return;
     el.textContent = '';
     el.classList.remove('typed-done');
     let i = 0;
     function tick() {
-      if (i >= text.length) { el.classList.add('typed-done'); if (onDone) onDone(); return; }
+      if (i >= text.length) {
+        el.classList.add('typed-done');
+        typingTimer = null;
+        if (onDone) onDone();
+        return;
+      }
       const ch = text[i];
       el.textContent += ch;
       if (i % 3 === 0) Sound.type();
@@ -750,9 +789,14 @@
 
   function finishDialogue() {
     Sound.click();
+    if (currentDialogueId) {
+      STATE.dialogueDone = STATE.dialogueDone || {};
+      STATE.dialogueDone[currentDialogueId] = true;
+    }
     const room = pendingRoomAfterDialogue;
     pendingRoomAfterDialogue = null;
     currentDialogueId = null;
+    debouncedSave();
     if (!room) { showScreen('hub'); setTimeout(renderHub, 400); return; }
     if (room.chatType) { startChatPick(room); return; }
     renderRoom(room);
@@ -839,8 +883,11 @@
           $('btnCheck').disabled = true;
           return;
         }
-        const after = parseFloat(val);
-        if (isNaN(after)) {
+        const after = Number(val);
+        // ✅ Defensive: отклоняем NaN, Infinity, отрицательные
+        if (!Number.isFinite(after) || after < 0) {
+          $('roomPreview').textContent = '✕ Введи корректный баланс (≥ 0)';
+          $('roomPreview').className = 'room-preview negative';
           $('btnCheck').disabled = true;
           return;
         }
@@ -865,8 +912,8 @@
       };
 
       $('btnCheck').onclick = () => {
-        const after = parseFloat(input.value);
-        if (isNaN(after)) return;
+        const after = Number(input.value);
+        if (!Number.isFinite(after) || after < 0) return;
         checkResult(eff, after);
       };
       $('roomClose').onclick = () => { Sound.click(); closeModal('modalRoom'); };
@@ -875,7 +922,6 @@
     }, 300);
   }
 
-  // ✅ Второй шанс убран полностью — стример не может откатить баланс
   function checkResult(room, balanceAfter) {
     const profit = balanceAfter - room._balanceBefore;
     const success = evaluateSuccess(room, profit);
@@ -1033,13 +1079,21 @@
 
       const extra = $('chatPickExtra');
       extra.innerHTML = '';
-      if (room.chatType === 'slot_and_bet') {
+
+      if (room.chatType === 'slot') {
+        extra.innerHTML = `
+          <label>СЛОТ (зритель называет)</label>
+          <input type="text" id="slotInput" placeholder="Например: Sweet Bonanza">
+        `;
+        $('chatDesc').textContent = 'Зритель называет слот. Ты играешь бонус за 50 000 ₽. Окупи — верни потраченное.';
+      } else if (room.chatType === 'slot_and_bet') {
         extra.innerHTML = `
           <label>СЛОТ</label>
           <input type="text" id="slotInput" placeholder="Название слота">
-          <label>СТАВКА (₽)</label>
-          <input type="number" id="betInput" placeholder="0">
+          <label>СТАВКА (₽) — расход</label>
+          <input type="number" id="betInput" placeholder="По умолчанию 120 000" min="0">
         `;
+        $('chatDesc').textContent = 'Зритель называет слот и ставку. Цель — заработать сверх ставки (50%).';
       } else if (room.chatType === 'two_slots') {
         extra.innerHTML = `
           <label>СЛОТ №1</label>
@@ -1047,11 +1101,13 @@
           <label>СЛОТ №2 (альтернатива)</label>
           <input type="text" id="slotInput2" placeholder="Второй слот">
         `;
+        $('chatDesc').textContent = 'Зритель называет два слота. Ты играешь бонус за 250 000 ₽. Удвой.';
       } else if (room.chatType === 'mirror') {
         extra.innerHTML = `
           <label>СЛОТ</label>
           <input type="text" id="slotInput" placeholder="Название слота">
         `;
+        $('chatDesc').textContent = 'Зритель называет слот. Ты играешь бонус за 400 000 ₽. Удвой.';
       }
     };
 
@@ -1060,15 +1116,44 @@
 
     $('chatPickContinue').onclick = () => {
       Sound.click();
-      closeModal('modalChat');
       const eff = getEffectiveRoom(room);
+
       const slot1 = ($('slotInput')?.value || '').trim();
       const slot2 = ($('slotInput2')?.value || '').trim();
+      const betRaw = $('betInput')?.value;
+      const bet = betRaw ? parseInt(betRaw, 10) : 0;
+
       if (slot1 && slot2) eff.slot = slot1 + ' / ' + slot2;
       else if (slot1) eff.slot = slot1;
       else if (slot2) eff.slot = slot2;
+
+      if (room.chatType === 'slot' && slot1) {
+        eff.task = 'Бонус в ' + slot1 + ' за ' + formatMoney(eff.cost) + '. Окупи — верни потраченное.';
+      }
+
+      if (room.chatType === 'slot_and_bet') {
+        const finalBet = (bet > 0) ? bet : eff.cost;
+        eff.cost = finalBet;
+        eff.targetProfit = Math.round(finalBet * 0.5);
+        eff.task = 'Бонус в ' + (eff.slot || 'выбранном слоте') + ' за ' + formatMoney(finalBet) +
+                   '. Заработай ≥ ' + formatMoney(eff.targetProfit) + ' сверх (x1.5).';
+      }
+
+      if (room.chatType === 'two_slots') {
+        const slotsText = [slot1, slot2].filter(Boolean).join(' / ');
+        if (slotsText) {
+          eff.task = 'Слоты: ' + slotsText + '. Бонус за ' + formatMoney(eff.cost) + '. Удвой.';
+        }
+      }
+
+      if (room.chatType === 'mirror' && slot1) {
+        eff.task = 'Бонус в ' + slot1 + ' за ' + formatMoney(eff.cost) + '. Удвой.';
+      }
+
+      closeModal('modalChat');
       renderRoom(eff);
     };
+
     $('chatClose').onclick = () => {
       Sound.click();
       customConfirm('Закрыть? Прогресс комнаты не сохранится.', () => {
@@ -1080,11 +1165,11 @@
   }
 
   // ──────────────────────────────────────────────
-  // FINALE
+  // FINALE — ЗАПЕЧАТАННАЯ ДВЕРЬ
   // ──────────────────────────────────────────────
   function startFinale() {
-    const vault = $('vault');
-    vault.classList.remove('open');
+    const door = $('finalDoor');
+    door.classList.remove('open');
     $('codeWrap').classList.remove('hidden');
     $('finaleEnding').classList.add('hidden');
     $('finaleText').classList.remove('hidden');
@@ -1100,10 +1185,10 @@
     $('codeSubmit').onclick = () => {
       const val = $('codeInput').value.trim();
       if (val === FINAL_CODE) {
-        Sound.vault();
-        vault.classList.add('open');
+        Sound.door();
+        door.classList.add('open');
         unlockAchievement('vault_opened');
-        setTimeout(() => showEnding(), 1500);
+        setTimeout(() => showEnding(), 1800);
       } else {
         Sound.lose();
         shakeScreen();
@@ -1120,21 +1205,21 @@
     const endings = {
       self: {
         title: 'СВОБОДА',
-        color: 'linear-gradient(135deg, #1a2040, #05020a)',
+        color: 'linear-gradient(135deg, #1a2040, #1e1028)',
         border: '2px solid #4a7aff',
         text: 'Ты выходишь. За спиной закрывается дверь. В руках — сумма, которую ты заработал. Но когда ты оборачиваешься, заведения уже нет. Только пустая улица. И где-то там, в темноте, Маэстро остаётся ждать следующего игрока. Ты свободен. Он — нет.'
       },
       maestro: {
         title: 'ОСВОБОЖДЕНИЕ',
-        color: 'linear-gradient(135deg, #3a2a1a, #0a0508)',
+        color: 'linear-gradient(135deg, #4a3520, #1e1028)',
         border: '2px solid #f5c542',
-        text: 'Сейф открывается, и из него выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.'
+        text: 'Дверь открывается, и из неё выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.'
       },
       greed: {
         title: 'ТОРГ',
-        color: 'linear-gradient(135deg, #2a0a0a, #05020a)',
+        color: 'linear-gradient(135deg, #2a0a0a, #1e1028)',
         border: '2px solid #ff3b3b',
-        text: 'Сейф открывается. Внутри — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.'
+        text: 'Дверь открывается. За ней — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.'
       }
     };
     const e = endings[mod] || endings.self;
@@ -1175,8 +1260,49 @@
   }
 
   // ──────────────────────────────────────────────
-  // BOOT
+  // BOOT + ПАНЕЛЬ БАЛАНСА
   // ──────────────────────────────────────────────
+  function initBalancePanel() {
+    const panel = $('balancePanel');
+    const toggle = $('bpToggle');
+    if (!panel || !toggle) return;
+
+    toggle.onclick = () => {
+      Sound.click();
+      panel.classList.toggle('open');
+    };
+
+    document.querySelectorAll('[data-bd]').forEach(btn => {
+      btn.onclick = () => {
+        const delta = Number(btn.dataset.bd);
+        if (!Number.isFinite(delta) || delta === 0) return;
+        Sound.coin();
+        changeBalance(delta, true);
+      };
+    });
+
+    const input = $('bpInput');
+    const setBtn = $('bpSet');
+
+    setBtn.onclick = () => {
+      const target = Math.round(Number(input.value));
+      if (!Number.isFinite(target) || target < 0) {
+        input.classList.add('error');
+        setTimeout(() => input.classList.remove('error'), 500);
+        return;
+      }
+      Sound.coin();
+      changeBalance(target - STATE.balance, true);
+      input.value = '';
+    };
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setBtn.click();
+      }
+    };
+  }
+
   function boot() {
     const floaters = $('bgFloaters');
     if (floaters) {
@@ -1193,6 +1319,8 @@
     }
 
     if (OBS_MODE) document.body.classList.add('obs-mode');
+
+    initBalancePanel();
 
     const hasSave = loadState();
     if (hasSave && STATE.started) {
