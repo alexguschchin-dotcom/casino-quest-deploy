@@ -28,6 +28,9 @@
   let maestroIdCounter = 0;
   let lastAct = null;
 
+  // FLIP данные для анимации после завершения комнаты
+  let pendingFlipData = null;
+
   const $ = (id) => document.getElementById(id);
 
   // ──────────────────────────────────────────────
@@ -70,7 +73,13 @@
     coin()   { this.play(1600, 0.08, 'triangle', 0.05); },
     digit()  { this.play(1047, 0.1); setTimeout(() => this.play(1568, 0.2), 100); },
     ach()    { this.play(659, 0.1); setTimeout(() => this.play(880, 0.1), 100); setTimeout(() => this.play(1319, 0.25), 200); },
-    door()   { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5), 300); }
+    door()   { this.play(131, 1.2, 'sawtooth', 0.05); setTimeout(() => this.play(196, 1.5), 300); },
+    swoosh() {
+      // Короткий "вжух" для полёта плитки
+      this.play(500, 0.15, 'sine', 0.04);
+      setTimeout(() => this.play(700, 0.12, 'sine', 0.035), 80);
+      setTimeout(() => this.play(900, 0.1, 'sine', 0.03), 160);
+    }
   };
 
   // ──────────────────────────────────────────────
@@ -132,7 +141,6 @@
     };
   }
 
-  // Устанавливаем акт + отслеживаем смену для «шага» Маэстро
   function setActTheme(act) {
     document.body.dataset.act = String(act);
     if (lastAct !== null && lastAct !== act) {
@@ -292,7 +300,7 @@
   }
 
   // ──────────────────────────────────────────────
-  // MAESTRO SVG (с wrapper для путешествия)
+  // MAESTRO SVG
   // ──────────────────────────────────────────────
   function mountMaestro(selector) {
     const el = document.querySelector(selector);
@@ -504,12 +512,10 @@
       <circle class="spark" cx="175" cy="12" r="2" fill="#ffe08a"/>
     </svg>`;
 
-    // Уникальные id (фикс прозрачности)
     const svgFixed = svgRaw
       .replace(/id="([^"]+)"/g, (_, id) => `id="${u}${id}"`)
       .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${u}${id})`);
 
-    // Оборачиваем в wrapper для путешествия (не конфликтует с maestroIdle на SVG)
     el.insertAdjacentHTML('beforeend', `<div class="maestro-wrapper">${svgFixed}</div>`);
   }
 
@@ -518,6 +524,116 @@
     if (!svg) return;
     svg.classList.add('reacting-' + type);
     setTimeout(() => svg.classList.remove('reacting-' + type), 1500);
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // FLIP + ЗАХВАТ ПЛИТКИ
+  // ═══════════════════════════════════════════════════════════
+  function captureRoomPositions(completedId) {
+    const grid = $('roomsGrid');
+    if (!grid) return null;
+
+    const rects = new Map();
+    let completedRect = null;
+
+    grid.querySelectorAll('.room-tile').forEach(tile => {
+      const id = Number(tile.dataset.roomId);
+      if (!id) return;
+      const rect = tile.getBoundingClientRect();
+      rects.set(id, rect);
+      if (id === completedId) completedRect = rect;
+    });
+
+    return { completedId, rects, completedRect };
+  }
+
+  function runFlipAnimation(data) {
+    if (!data) return;
+    const grid = $('roomsGrid');
+    if (!grid) return;
+
+    const tiles = grid.querySelectorAll('.room-tile');
+
+    // FLIP для каждой оставшейся плитки
+    tiles.forEach(tile => {
+      const id = Number(tile.dataset.roomId);
+      const oldRect = data.rects.get(id);
+      if (!oldRect) return;
+
+      const newRect = tile.getBoundingClientRect();
+      const dx = oldRect.left - newRect.left;
+      const dy = oldRect.top - newRect.top;
+
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+
+      // Сначала мгновенно ставим на старое место
+      tile.style.transition = 'none';
+      tile.style.transform = `translate(${dx}px, ${dy}px)`;
+
+      // Форсируем reflow
+      void tile.offsetWidth;
+
+      // Затем плавно — на новое место
+      tile.style.transition = 'transform 0.85s cubic-bezier(0.2, 0.8, 0.2, 1)';
+      tile.style.transform = '';
+
+      setTimeout(() => {
+        tile.style.transition = '';
+        tile.style.transform = '';
+      }, 900);
+    });
+
+    // Призрак плитки — летит к Маэстро
+    if (data.completedRect) {
+      setTimeout(() => spawnFlyingTile(data.completedId, data.completedRect), 80);
+    }
+  }
+
+  function spawnFlyingTile(roomId, startRect) {
+    const room = ROOMS.find(r => r.id === roomId);
+    if (!room || !startRect) return;
+
+    const maestroSvg = document.querySelector('.maestro-svg');
+    if (!maestroSvg) return;
+
+    const maestroRect = maestroSvg.getBoundingClientRect();
+
+    // Создаём клон
+    const ghost = document.createElement('div');
+    ghost.className = 'flying-tile';
+    ghost.innerHTML = `<div class="flying-tile-inner">${room.icon || roomId}</div>`;
+    ghost.style.position = 'fixed';
+    ghost.style.left = startRect.left + 'px';
+    ghost.style.top = startRect.top + 'px';
+    ghost.style.width = startRect.width + 'px';
+    ghost.style.height = startRect.height + 'px';
+    ghost.style.zIndex = '6000';
+    document.body.appendChild(ghost);
+
+    const startX = startRect.left + startRect.width / 2;
+    const startY = startRect.top + startRect.height / 2;
+    // Цель — "карман" Маэстро (центр нижней части его фигуры)
+    const targetX = maestroRect.left + maestroRect.width * 0.52;
+    const targetY = maestroRect.top + maestroRect.height * 0.6;
+
+    const dx = targetX - startX;
+    const dy = targetY - startY;
+
+    Sound.swoosh();
+
+    requestAnimationFrame(() => {
+      ghost.style.transition =
+        'transform 1.15s cubic-bezier(0.55, 0, 0.75, 0.35), opacity 0.45s ease 0.85s';
+      ghost.style.transform =
+        `translate(${dx}px, ${dy}px) scale(0.12) rotate(720deg)`;
+      ghost.style.opacity = '0';
+    });
+
+    setTimeout(() => {
+      ghost.remove();
+      maestroReact('pickup');
+      Sound.coin();
+    }, 1200);
   }
 
   // ──────────────────────────────────────────────
@@ -565,22 +681,25 @@
     const idle = MAESTRO_IDLE[act] || MAESTRO_IDLE[1];
     setMaestroSpeech(idle[Math.floor(Math.random() * idle.length)]);
 
+    // ✅ Рендерим только НЕ-done комнаты (пройденные — в трекере)
     ROOMS.forEach(room => {
+      if (STATE.completedRooms.includes(room.id)) return;
+
       const tile = document.createElement('div');
       tile.className = 'room-tile';
-      const isDone = STATE.completedRooms.includes(room.id);
-      const isLocked = room.id > STATE.currentRoomId;
-      const isCurrent = room.id === STATE.currentRoomId && !isDone;
+      tile.dataset.roomId = String(room.id);
 
-      if (isDone) tile.classList.add('done');
-      else if (isLocked) tile.classList.add('locked');
+      const isLocked = room.id > STATE.currentRoomId;
+      const isCurrent = room.id === STATE.currentRoomId;
+
+      if (isLocked) tile.classList.add('locked');
       else if (isCurrent) tile.classList.add('current');
       if (room.chatType) tile.classList.add('chat-room');
       if (room.isFinal) tile.classList.add('final-room');
 
       const num = document.createElement('div');
       num.className = 'room-num';
-      num.textContent = isDone ? '✓' : (room.icon || String(room.id).padStart(2, '0'));
+      num.textContent = room.icon || String(room.id).padStart(2, '0');
 
       const name = document.createElement('div');
       name.className = 'room-name';
@@ -589,7 +708,7 @@
       tile.appendChild(num);
       tile.appendChild(name);
 
-      if (!isDone && !room.isFinal && room.cost > 0) {
+      if (!room.isFinal && room.cost > 0) {
         const diff = DIFFICULTY[room.difficulty];
         const badge = document.createElement('div');
         badge.className = 'room-difficulty ' + diff.class;
@@ -611,7 +730,7 @@
         }
       }
 
-      if (room.chatType && !isDone) {
+      if (room.chatType) {
         const hint = document.createElement('div');
         hint.className = 'room-reward-hint';
         hint.textContent = '🎁 приз зрителю';
@@ -625,6 +744,10 @@
       grid.appendChild(tile);
     });
 
+    // Трекер пройденных
+    renderCompletedTracker();
+
+    // Code progress
     const codeProgress = $('codeProgress');
     codeProgress.innerHTML = `
       <div class="lbl">ЦИФРЫ КОДА (${STATE.collectedDigits.filter(Boolean).length}/4)</div>
@@ -655,6 +778,26 @@
         debouncedSave();
       };
     }
+
+    // ✅ FLIP-анимация после рендера (если была завершена комната)
+    if (pendingFlipData) {
+      const flipData = pendingFlipData;
+      pendingFlipData = null;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => runFlipAnimation(flipData));
+      });
+    }
+  }
+
+  function renderCompletedTracker() {
+    const tracker = $('completedTracker');
+    if (!tracker) return;
+    const ids = STATE.completedRooms.slice().sort((a, b) => a - b);
+    tracker.innerHTML = ids.map(id => {
+      const r = ROOMS.find(x => x.id === id);
+      if (!r) return '';
+      return `<div class="completed-chip" data-room-id="${id}" title="${r.title}">${r.icon || id}</div>`;
+    }).join('');
   }
 
   function setMaestroSpeech(text) {
@@ -884,7 +1027,6 @@
           return;
         }
         const after = Number(val);
-        // ✅ Defensive: отклоняем NaN, Infinity, отрицательные
         if (!Number.isFinite(after) || after < 0) {
           $('roomPreview').textContent = '✕ Введи корректный баланс (≥ 0)';
           $('roomPreview').className = 'room-preview negative';
@@ -1018,6 +1160,9 @@
     STATE.currentRoomId = room.id + 1;
     if (STATE.currentRoomId > 20) STATE.currentRoomId = 20;
     debouncedSave();
+
+    // ✅ Захватываем позиции плиток ДО overlay, для FLIP после
+    pendingFlipData = captureRoomPositions(room.id);
 
     showResultOverlay(room, { profit, success, viewerReward });
   }
@@ -1165,7 +1310,7 @@
   }
 
   // ──────────────────────────────────────────────
-  // FINALE — ЗАПЕЧАТАННАЯ ДВЕРЬ
+  // FINALE
   // ──────────────────────────────────────────────
   function startFinale() {
     const door = $('finalDoor');
@@ -1260,7 +1405,7 @@
   }
 
   // ──────────────────────────────────────────────
-  // BOOT + ПАНЕЛЬ БАЛАНСА
+  // BOOT
   // ──────────────────────────────────────────────
   function initBalancePanel() {
     const panel = $('balancePanel');
