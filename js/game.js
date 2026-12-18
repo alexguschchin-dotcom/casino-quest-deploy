@@ -1201,4 +1201,243 @@
           <label>СТАВКА (₽) — расход</label>
           <input type="number" id="betInput" placeholder="По умолчанию 120 000" min="0">
         `;
-        $('chatDesc').textContent = 'Зритель называет слот и ставку
+        $('chatDesc').textContent = 'Зритель называет слот и ставку. Цель — заработать сверх ставки (50%).';
+      } else if (room.chatType === 'two_slots') {
+        extra.innerHTML = `
+          <label>СЛОТ №1</label>
+          <input type="text" id="slotInput" placeholder="Первый слот">
+          <label>СЛОТ №2 (альтернатива)</label>
+          <input type="text" id="slotInput2" placeholder="Второй слот">
+        `;
+        $('chatDesc').textContent = 'Зритель называет два слота. Ты играешь бонус за 250 000 ₽. Удвой.';
+      } else if (room.chatType === 'mirror') {
+        extra.innerHTML = `<label>СЛОТ</label><input type="text" id="slotInput" placeholder="Название слота">`;
+        $('chatDesc').textContent = 'Зритель называет слот. Ты играешь бонус за 400 000 ₽. Удвой.';
+      }
+    };
+
+    $('viewerSubmit').onclick = onViewerSubmit;
+    $('viewerNameInput').onkeydown = (e) => { if (e.key === 'Enter') onViewerSubmit(); };
+
+    $('chatPickContinue').onclick = () => {
+      Sound.click();
+      const eff = getEffectiveRoom(room);
+
+      const slot1 = ($('slotInput')?.value || '').trim();
+      const slot2 = ($('slotInput2')?.value || '').trim();
+      const betRaw = $('betInput')?.value;
+      const bet = betRaw ? parseInt(betRaw, 10) : 0;
+
+      if (slot1 && slot2) eff.slot = slot1 + ' / ' + slot2;
+      else if (slot1) eff.slot = slot1;
+      else if (slot2) eff.slot = slot2;
+
+      if (room.chatType === 'slot' && slot1) {
+        eff.task = 'Бонус в ' + slot1 + ' за ' + formatMoney(eff.cost) + '. Окупи — верни потраченное.';
+      }
+      if (room.chatType === 'slot_and_bet') {
+        const finalBet = (bet > 0) ? bet : eff.cost;
+        eff.cost = finalBet;
+        eff.targetProfit = Math.round(finalBet * 0.5);
+        eff.task = 'Бонус в ' + (eff.slot || 'выбранном слоте') + ' за ' + formatMoney(finalBet) +
+                   '. Заработай ≥ ' + formatMoney(eff.targetProfit) + ' сверх (x1.5).';
+      }
+      if (room.chatType === 'two_slots') {
+        const slotsText = [slot1, slot2].filter(Boolean).join(' / ');
+        if (slotsText) eff.task = 'Слоты: ' + slotsText + '. Бонус за ' + formatMoney(eff.cost) + '. Удвой.';
+      }
+      if (room.chatType === 'mirror' && slot1) {
+        eff.task = 'Бонус в ' + slot1 + ' за ' + formatMoney(eff.cost) + '. Удвой.';
+      }
+
+      closeModal('modalChat');
+      renderRoom(eff);
+    };
+
+    $('chatClose').onclick = () => {
+      Sound.click();
+      customConfirm('Закрыть? Прогресс комнаты не сохранится.', () => {
+        closeModal('modalChat');
+        showScreen('hub');
+        setTimeout(renderHub, 400);
+      });
+    };
+  }
+
+  // ──────────────────────────────────────────────
+  // FINALE
+  // ──────────────────────────────────────────────
+  function startFinale() {
+    const door = $('finalDoor');
+    door.classList.remove('open');
+    $('codeWrap').classList.remove('hidden');
+    $('finaleEnding').classList.add('hidden');
+    $('finaleText').classList.remove('hidden');
+    $('codeInput').value = '';
+
+    STATE.collectedDigits.forEach((d, i) => {
+      if (d) setTimeout(() => {
+        $('codeInput').value += d;
+        Sound.digit();
+      }, i * 350);
+    });
+
+    $('codeSubmit').onclick = () => {
+      const val = $('codeInput').value.trim();
+      if (val === FINAL_CODE) {
+        Sound.door();
+        door.classList.add('open');
+        unlockAchievement('vault_opened');
+        setTimeout(() => showEnding(), 1800);
+      } else {
+        Sound.lose();
+        shakeScreen();
+        flashScreen('red');
+        $('codeInput').value = '';
+        $('codeInput').placeholder = 'неверно';
+        setTimeout(() => $('codeInput').placeholder = '0000', 1500);
+      }
+    };
+  }
+
+  function showEnding() {
+    const mod = STATE.endingMod || 'self';
+    const endings = {
+      self: {
+        title: 'СВОБОДА',
+        color: 'linear-gradient(135deg, #1a2040, #1e1028)',
+        border: '2px solid #4a7aff',
+        text: 'Ты выходишь. За спиной закрывается дверь. В руках — сумма, которую ты заработал. Но когда ты оборачиваешься, заведения уже нет. Только пустая улица. И где-то там, в темноте, Маэстро остаётся ждать следующего игрока. Ты свободен. Он — нет.'
+      },
+      maestro: {
+        title: 'ОСВОБОЖДЕНИЕ',
+        color: 'linear-gradient(135deg, #4a3520, #1e1028)',
+        border: '2px solid #f5c542',
+        text: 'Дверь открывается, и из неё выходит свет. Маэстро делает шаг — и впервые за пятнадцать лет его ноги ступают по улице. Он оборачивается, смотрит на тебя долгим взглядом. «Ты не такой, как остальные. Спасибо». И исчезает в рассвете. Ты стоишь один. Но у тебя есть то, чего не было у него — будущее.'
+      },
+      greed: {
+        title: 'ТОРГ',
+        color: 'linear-gradient(135deg, #2a0a0a, #1e1028)',
+        border: '2px solid #ff3b3b',
+        text: 'Дверь открывается. За ней — пусто. Только записка: «Ты торговался со мной. Я торговался с тобой. Ничья». Маэстро остаётся на месте. Ты выходишь с деньгами, но без ответа. И навсегда запомнишь этот взгляд — взгляд того, кому ты мог помочь, но не стал.'
+      }
+    };
+    const e = endings[mod] || endings.self;
+    const endingEl = $('finaleEnding');
+    endingEl.classList.remove('hidden');
+    $('finaleText').classList.add('hidden');
+    $('codeWrap').classList.add('hidden');
+    endingEl.style.background = e.color;
+    endingEl.style.border = e.border;
+    endingEl.innerHTML = `
+      <h2>${e.title}</h2>
+      <p>${e.text}</p>
+      <div class="ending-stats">
+        <strong>Баланс:</strong> ${formatMoney(STATE.balance)}<br>
+        <strong>Уважение Маэстро:</strong> ${Math.round(STATE.favor)} / 100<br>
+        <strong>Максимальный стрик:</strong> ${STATE.maxStreak || 0}<br>
+        <strong>Комнат пройдено:</strong> ${STATE.completedRooms.length} / 19<br>
+        <strong>Достижений:</strong> ${Object.keys(STATE.achievements).length} / ${Object.keys(ACHIEVEMENTS).length}
+      </div>
+      <button class="btn-gold btn-large" id="playAgain" style="margin-top:20px;">Сыграть заново</button>
+    `;
+    spawnGoldParticles(80);
+    flashScreen('gold');
+
+    $('playAgain').onclick = () => {
+      Sound.click();
+      customConfirm('Начать заново? Достижения и статистика сохранятся.', () => {
+        const keep = {
+          achievements: STATE.achievements || {},
+          playCount: STATE.playCount || 0,
+          soundEnabled: STATE.soundEnabled
+        };
+        localStorage.removeItem(SAVE_KEY);
+        localStorage.setItem(SAVE_KEY, JSON.stringify(keep));
+        location.reload();
+      });
+    };
+  }
+
+  // ──────────────────────────────────────────────
+  // BOOT
+  // ──────────────────────────────────────────────
+  function initBalancePanel() {
+    const panel = $('balancePanel');
+    const toggle = $('bpToggle');
+    if (!panel || !toggle) return;
+
+    toggle.onclick = () => {
+      Sound.click();
+      panel.classList.toggle('open');
+    };
+
+    document.querySelectorAll('[data-bd]').forEach(btn => {
+      btn.onclick = () => {
+        const delta = Number(btn.dataset.bd);
+        if (!Number.isFinite(delta) || delta === 0) return;
+        Sound.coin();
+        changeBalance(delta, true);
+      };
+    });
+
+    const input = $('bpInput');
+    const setBtn = $('bpSet');
+
+    setBtn.onclick = () => {
+      const target = Math.round(Number(input.value));
+      if (!Number.isFinite(target) || target < 0) {
+        input.classList.add('error');
+        setTimeout(() => input.classList.remove('error'), 500);
+        return;
+      }
+      Sound.coin();
+      changeBalance(target - STATE.balance, true);
+      input.value = '';
+    };
+    input.onkeydown = (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        setBtn.click();
+      }
+    };
+  }
+
+  function boot() {
+    const floaters = $('bgFloaters');
+    if (floaters) {
+      const symbols = ['♠','♥','♦','♣','🎲','🃏','💰','⭐','✦'];
+      for (let i = 0; i < 12; i++) {
+        const f = document.createElement('div');
+        f.className = 'floater ' + (['card','die','chip'][i % 3]);
+        f.textContent = symbols[i % symbols.length];
+        f.style.left = (Math.random() * 100) + '%';
+        f.style.animationDelay = (Math.random() * 25) + 's';
+        f.style.animationDuration = (20 + Math.random() * 15) + 's';
+        floaters.appendChild(f);
+      }
+    }
+
+    if (OBS_MODE) document.body.classList.add('obs-mode');
+
+    initBalancePanel();
+
+    const hasSave = loadState();
+    if (hasSave && STATE.started) {
+      updateTopBars();
+      renderHub();
+      showScreen('hub');
+    } else {
+      runIntro();
+    }
+
+    document.addEventListener('click', () => Sound.init(), { once: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
