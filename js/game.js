@@ -521,72 +521,76 @@
     });
   }
 
-  // ✅ ПОЛНОЦЕННЫЙ ВЫХОД: 4 фазы через await + уникальные id в клоне
-  async function animateMaestroPickup(roomId) {
-    const origWrapper = document.querySelector('.maestro-container .maestro-wrapper');
-    const tile = document.querySelector(`.room-tile[data-room-id="${roomId}"]`);
+  // ✅ ФИНАЛЬНАЯ ВЕРСИЯ: setTimeout-тайминг (надёжно в Safari) + без animation.finished
+  function animateMaestroPickup(roomId) {
+    return new Promise(resolve => {
+      const origWrapper = document.querySelector('.maestro-container .maestro-wrapper');
+      const tile = document.querySelector(`.room-tile[data-room-id="${roomId}"]`);
 
-    if (!origWrapper || !tile) {
-      console.warn('[Maestro] Не нашёл wrapper или плитку', { origWrapper: !!origWrapper, tile: !!tile, roomId });
-      return;
-    }
+      if (!origWrapper || !tile) {
+        console.warn('[Maestro] не нашёл wrapper или плитку', {
+          origWrapper: !!origWrapper,
+          tile: !!tile,
+          roomId,
+          tilesInDom: document.querySelectorAll('.room-tile').length
+        });
+        resolve();
+        return;
+      }
 
-    const origRect = origWrapper.getBoundingClientRect();
-    const tileRect = tile.getBoundingClientRect();
+      const origRect = origWrapper.getBoundingClientRect();
+      const tileRect = tile.getBoundingClientRect();
 
-    if (!origRect.width || !tileRect.width) {
-      console.warn('[Maestro] Нулевые размеры', { origRect, tileRect });
-      return;
-    }
+      if (!origRect.width || !tileRect.width) {
+        console.warn('[Maestro] нулевые размеры', { origRect, tileRect });
+        resolve();
+        return;
+      }
 
-    // ─── 1. Создаём клон с УНИКАЛЬНЫМИ id (критично для градиентов!) ───
-    const clone = document.createElement('div');
-    clone.className = 'maestro-flyer';
-    clone.style.position = 'fixed';
-    clone.style.left = origRect.left + 'px';
-    clone.style.top = origRect.top + 'px';
-    clone.style.width = origRect.width + 'px';
-    clone.style.height = origRect.height + 'px';
-    clone.style.zIndex = '5500';
-    clone.style.pointerEvents = 'none';
-    clone.style.transformOrigin = 'center bottom';
+      // Клон
+      const clone = document.createElement('div');
+      clone.className = 'maestro-flyer';
+      clone.style.position = 'fixed';
+      clone.style.left = origRect.left + 'px';
+      clone.style.top = origRect.top + 'px';
+      clone.style.width = origRect.width + 'px';
+      clone.style.height = origRect.height + 'px';
+      clone.style.zIndex = '5500';
+      clone.style.pointerEvents = 'none';
+      clone.style.transformOrigin = 'center bottom';
 
-    // Уникальный префикс — иначе url(#skinGrad) в клоне резолвится к ПЕРВОМУ id (оригиналу)
-    const clonePrefix = 'cl_' + Date.now() + '_' + Math.floor(Math.random() * 10000) + '_';
-    clone.innerHTML = origWrapper.innerHTML
-      .replace(/id="([^"]+)"/g, (_, id) => `id="${clonePrefix}${id}"`)
-      .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${clonePrefix}${id})`);
+      const clonePrefix = 'cl_' + Date.now() + '_' + Math.floor(Math.random() * 10000) + '_';
+      clone.innerHTML = origWrapper.innerHTML
+        .replace(/id="([^"]+)"/g, (_, id) => `id="${clonePrefix}${id}"`)
+        .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${clonePrefix}${id})`);
 
-    const svg = clone.querySelector('.maestro-svg');
-    if (svg) {
-      svg.style.width = '100%';
-      svg.style.height = '100%';
-      svg.style.maxWidth = '100%';
-      svg.style.maxHeight = '100%';
-      svg.style.animation = 'none'; // отключаем maestroIdle — не нужна, чтоб не мешала
-      svg.style.display = 'block';
-    }
+      const svg = clone.querySelector('.maestro-svg');
+      if (svg) {
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+        svg.style.maxWidth = '100%';
+        svg.style.maxHeight = '100%';
+        svg.style.animation = 'none';
+        svg.style.display = 'block';
+      }
 
-    document.body.appendChild(clone);
-    origWrapper.style.opacity = '0';
+      document.body.appendChild(clone);
+      origWrapper.style.opacity = '0';
 
-    // ─── 2. Вектор движения ───
-    const startX = origRect.left + origRect.width / 2;
-    const startY = origRect.top + origRect.height / 2;
-    const targetX = tileRect.left + tileRect.width / 2;
-    const targetY = tileRect.top + tileRect.height / 2;
-    const tx = targetX - startX;
-    const ty = targetY - startY;
+      if (svg) svg.classList.add('aura-pulse');
 
-    console.log('[Maestro] pickup start', { tx, ty, roomId, clonePrefix });
+      const startX = origRect.left + origRect.width / 2;
+      const startY = origRect.top + origRect.height / 2;
+      const targetX = tileRect.left + tileRect.width / 2;
+      const targetY = tileRect.top + tileRect.height / 2;
+      const tx = targetX - startX;
+      const ty = targetY - startY;
 
-    // ─── 3. Пульс ауры ───
-    if (svg) svg.classList.add('aura-pulse');
+      console.log('[Maestro] pickup start', { tx, ty, roomId });
 
-    try {
-      // ═══ ФАЗА 1: Выход и движение к плитке (1.6s) ═══
+      // Фаза 1: идёт к плитке (0-1600ms)
       Sound.swoosh();
-      await clone.animate([
+      clone.animate([
         { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
         { transform: 'translate(0px, 8px) rotate(-2deg) scale(0.97)', offset: 0.15 },
         { transform: `translate(${tx * 0.7}px, ${ty * 0.7}px) rotate(-3deg) scale(0.82)`, offset: 0.6 },
@@ -595,60 +599,65 @@
         duration: 1600,
         easing: 'ease-in-out',
         fill: 'forwards'
-      }).finished;
+      });
 
-      // ═══ ФАЗА 2: Наклон к плитке (0.7s) ═══
-      await clone.animate([
-        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` },
-        { transform: `translate(${tx}px, ${ty - 10}px) rotate(20deg) scale(0.68)` }
-      ], {
-        duration: 700,
-        easing: 'ease-in-out',
-        fill: 'forwards'
-      }).finished;
+      // Фаза 2: наклон (1600-2300ms)
+      setTimeout(() => {
+        clone.animate([
+          { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` },
+          { transform: `translate(${tx}px, ${ty - 10}px) rotate(20deg) scale(0.68)` }
+        ], {
+          duration: 700,
+          easing: 'ease-in-out',
+          fill: 'forwards'
+        });
+      }, 1600);
 
-      // ─── Момент захвата: плитка исчезает ───
-      tile.style.transition = 'transform 0.55s cubic-bezier(0.5, 0, 0.75, 0.4), opacity 0.5s ease 0.1s';
-      tile.style.transform = 'scale(0.05) rotate(-720deg)';
-      tile.style.opacity = '0';
-      Sound.coin();
+      // Плитка исчезает (1950ms — в момент пика наклона)
+      setTimeout(() => {
+        tile.style.transition = 'transform 0.55s cubic-bezier(0.5, 0, 0.75, 0.4), opacity 0.5s ease 0.1s';
+        tile.style.transform = 'scale(0.05) rotate(-720deg)';
+        tile.style.opacity = '0';
+        Sound.coin();
+      }, 1950);
 
-      // ─── Пауза на пике (0.4s) — "схватил, задержался" ───
-      await new Promise(r => setTimeout(r, 400));
+      // Фаза 3: выпрямление (2700-3300ms)
+      setTimeout(() => {
+        clone.animate([
+          { transform: `translate(${tx}px, ${ty - 10}px) rotate(20deg) scale(0.68)` },
+          { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` }
+        ], {
+          duration: 600,
+          easing: 'ease-in-out',
+          fill: 'forwards'
+        });
+      }, 2700);
 
-      // ═══ ФАЗА 3: Выпрямление (0.6s) ═══
-      await clone.animate([
-        { transform: `translate(${tx}px, ${ty - 10}px) rotate(20deg) scale(0.68)` },
-        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` }
-      ], {
-        duration: 600,
-        easing: 'ease-in-out',
-        fill: 'forwards'
-      }).finished;
+      // Фаза 4: возврат (3300-4800ms)
+      setTimeout(() => {
+        clone.animate([
+          { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` },
+          { transform: `translate(${tx * 0.6}px, ${ty * 0.6}px) rotate(3deg) scale(0.82)`, offset: 0.4 },
+          { transform: 'translate(0px, 6px) rotate(1.5deg) scale(0.97)', offset: 0.85 },
+          { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }
+        ], {
+          duration: 1500,
+          easing: 'ease-in-out',
+          fill: 'forwards'
+        });
+      }, 3300);
 
-      // ═══ ФАЗА 4: Возврат домой (1.5s) ═══
-      await clone.animate([
-        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.72)` },
-        { transform: `translate(${tx * 0.6}px, ${ty * 0.6}px) rotate(3deg) scale(0.82)`, offset: 0.4 },
-        { transform: 'translate(0px, 6px) rotate(1.5deg) scale(0.97)', offset: 0.85 },
-        { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }
-      ], {
-        duration: 1500,
-        easing: 'ease-in-out',
-        fill: 'forwards'
-      }).finished;
-
-    } catch (e) {
-      // Анимация прервана (пользователь ушёл со страницы / закрыл вкладку)
-      console.warn('[Maestro] Анимация прервана', e);
-    }
-
-    // ─── 4. Уборка ───
-    clone.remove();
-    origWrapper.style.opacity = '';
-    tile.style.transition = '';
-    tile.style.transform = '';
-    tile.style.opacity = '';
+      // Уборка (4800ms)
+      setTimeout(() => {
+        try { clone.remove(); } catch (e) {}
+        origWrapper.style.opacity = '';
+        tile.style.transition = '';
+        tile.style.transform = '';
+        tile.style.opacity = '';
+        console.log('[Maestro] pickup done', roomId);
+        resolve();
+      }, 4800);
+    });
   }
 
   // ══════════════════════════════════════════════
@@ -1159,7 +1168,6 @@
 
     pendingRoomForPickup = room;
     pendingFlipData = captureRoomPositions(room.id);
-
     showResultOverlay(room, { profit, success, viewerReward });
   }
 
@@ -1192,7 +1200,14 @@
       Sound.click();
       overlay.remove();
       showScreen('hub');
-      await new Promise(r => setTimeout(r, 400));
+      await new Promise(r => setTimeout(r, 500));
+
+      console.log('[Maestro] resultContinue clicked', {
+        pendingRoomForPickup: !!pendingRoomForPickup,
+        pendingFlipData: !!pendingFlipData,
+        tilesInDom: document.querySelectorAll('.room-tile').length,
+        maestroWrapper: !!document.querySelector('.maestro-container .maestro-wrapper')
+      });
 
       if (pendingRoomForPickup) {
         const r = pendingRoomForPickup;
