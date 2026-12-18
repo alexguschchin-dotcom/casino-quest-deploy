@@ -28,24 +28,20 @@
   let maestroIdCounter = 0;
   let lastAct = null;
 
-  // Данные для FLIP-анимации после захвата плитки
   let pendingFlipData = null;
   let pendingRoomForPickup = null;
 
   const $ = (id) => document.getElementById(id);
 
-  // ──────────────────────────────────────────────
-  // TYPING CLEANUP
-  // ──────────────────────────────────────────────
   function clearTyping() {
     if (!typingTimer) return;
     clearTimeout(typingTimer);
     typingTimer = null;
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // SOUND
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   const Sound = {
     ctx: null,
     init() {
@@ -82,9 +78,6 @@
     }
   };
 
-  // ──────────────────────────────────────────────
-  // UTILS
-  // ──────────────────────────────────────────────
   function formatMoney(n) {
     const sign = n < 0 ? '−' : '';
     const abs = Math.abs(Math.round(n));
@@ -152,9 +145,9 @@
     lastAct = act;
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // BALANCE / FAVOR
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function animateNumber(el, from, to, duration = 800) {
     const start = performance.now();
     function step(t) {
@@ -276,9 +269,6 @@
     setTimeout(() => document.body.classList.remove('shake'), 500);
   }
 
-  // ──────────────────────────────────────────────
-  // ACHIEVEMENTS
-  // ──────────────────────────────────────────────
   function unlockAchievement(id) {
     if (STATE.achievements[id]) return;
     const a = ACHIEVEMENTS[id];
@@ -299,9 +289,9 @@
     setTimeout(() => toast.remove(), 4200);
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // MAESTRO SVG
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function buildMaestroSvg() {
     maestroIdCounter++;
     const u = 'mtr' + maestroIdCounter + '_';
@@ -362,13 +352,11 @@
               fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.5" stroke-linejoin="round"/>
 
         <path d="M 172 195 Q 200 210 228 195 L 232 260 L 200 380 L 168 260 Z" fill="#f0e5d0"/>
-
         <path d="M 140 195 L 175 198 L 180 280 L 145 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
         <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
 
         <path d="M 194 200 L 206 200 L 208 230 L 200 380 L 192 230 Z" fill="#a82424" stroke="#5a0a0a" stroke-width="0.8"/>
         <circle cx="200" cy="220" r="4.5" fill="url(#goldGrad)"/>
-
         <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
         <circle cx="200" cy="440" r="3" fill="url(#goldGrad)"/>
 
@@ -391,7 +379,6 @@
         <ellipse cx="200" cy="112" rx="36" ry="46" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1.2"/>
 
         <path d="M 172 130 Q 200 165 228 130" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
-
         <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z" fill="#7a5038" opacity="0.35"/>
 
         <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
@@ -428,10 +415,23 @@
           <path d="M 178 50 Q 190 44 205 44" stroke="#6a5a7a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
         </g>
 
-        <g class="cane">
-          <line x1="133" y1="362" x2="88" y2="578" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round"/>
-          <circle cx="133" cy="360" r="8" fill="url(#goldGrad)"/>
-          <circle cx="133" cy="360" r="3.5" fill="#0a0510"/>
+        <!-- Левая рука с тростью -->
+        <g class="left-arm">
+          <path d="M 80 425 Q 72 365 105 335" stroke="url(#coatGrad)" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <circle cx="108" cy="328" r="15" fill="url(#skinGrad)"/>
+          <circle cx="108" cy="328" r="15" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
+          <g class="cane">
+            <line x1="112" y1="332" x2="60" y2="498" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="112" cy="328" r="11" fill="url(#goldGrad)"/>
+            <circle cx="112" cy="328" r="5" fill="#0a0510"/>
+          </g>
+        </g>
+
+        <!-- Правая рука — в отдельной группе для анимации -->
+        <g class="right-arm">
+          <path d="M 320 425 Q 328 365 295 335" stroke="url(#coatGrad)" stroke-width="30" fill="none" stroke-linecap="round"/>
+          <circle cx="292" cy="328" r="15" fill="url(#skinGrad)"/>
+          <circle cx="292" cy="328" r="15" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
         </g>
 
       </g>
@@ -462,12 +462,10 @@
   function mountMaestro(selector) {
     const el = document.querySelector(selector);
     if (!el) return;
-
     document.querySelectorAll('.maestro-container, .dialogue-maestro').forEach(c => {
       if (c !== el) c.innerHTML = '';
     });
     el.innerHTML = '';
-
     el.insertAdjacentHTML('beforeend', `<div class="maestro-wrapper">${buildMaestroSvg()}</div>`);
   }
 
@@ -478,13 +476,13 @@
     setTimeout(() => svg.classList.remove('reacting-' + type), 1500);
   }
 
-  // ═══════════════════════════════════════════════════════════
-  // ЗАХВАТ ПЛИТКИ МАЭСТРО (Маэстро летит к плитке)
-  // ═══════════════════════════════════════════════════════════
+  // ══════════════════════════════════════════════
+  // АНИМАЦИЯ МАЭСТРО "ЗАБИРАЕТ РУКОЙ"
+  // ══════════════════════════════════════════════
+
   function captureRoomPositions(completedId) {
     const grid = $('roomsGrid');
     if (!grid) return null;
-
     const rects = new Map();
     grid.querySelectorAll('.room-tile').forEach(tile => {
       const id = Number(tile.dataset.roomId);
@@ -524,73 +522,67 @@
     });
   }
 
-  // ✅ НОВАЯ АНИМАЦИЯ: Маэстро летит к плитке, "хватает", возвращается
+  // ✅ НОВАЯ: телекинез — рука вытягивается, плитка летит к руке
   function animateMaestroPickup(roomId) {
     return new Promise(resolve => {
-      const origWrapper = document.querySelector('.maestro-container .maestro-wrapper');
+      const svg = document.querySelector('.maestro-container .maestro-svg');
       const tile = document.querySelector(`.room-tile[data-room-id="${roomId}"]`);
-      if (!origWrapper || !tile) { resolve(); return; }
+      if (!svg || !tile) { resolve(); return; }
 
-      const origRect = origWrapper.getBoundingClientRect();
-      const tileRect = tile.getBoundingClientRect();
+      // 1) Рука вытягивается (телекинез)
+      svg.classList.add('arm-reach');
+      Sound.swoosh();
 
-      // Создаём клон Маэстро — position: fixed, поверх всего
-      const clone = document.createElement('div');
-      clone.className = 'maestro-flyer';
-      clone.innerHTML = origWrapper.innerHTML;
-      clone.style.left = origRect.left + 'px';
-      clone.style.top = origRect.top + 'px';
-      clone.style.width = origRect.width + 'px';
-      clone.style.height = origRect.height + 'px';
-      document.body.appendChild(clone);
-
-      // Скрываем оригинал (чтобы не было двух Маэстро одновременно)
-      origWrapper.style.opacity = '0';
-
-      // Куда лететь (центр плитки)
-      const targetX = tileRect.left + tileRect.width / 2;
-      const targetY = tileRect.top + tileRect.height / 2;
-      const startX = origRect.left + origRect.width / 2;
-      const startY = origRect.top + origRect.height / 2;
-      const dx = targetX - startX;
-      const dy = targetY - startY;
-
-      // 1) Летит к плитке (0.8с)
-      requestAnimationFrame(() => {
-        clone.style.transition = 'transform 0.85s cubic-bezier(0.45, 0, 0.2, 1)';
-        clone.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
-        Sound.swoosh();
-      });
-
-      // 2) "Хватает" плитку
+      // 2) Через 400ms — плитка летит к руке
       setTimeout(() => {
-        const cloneSvg = clone.querySelector('.maestro-svg');
-        if (cloneSvg) {
-          cloneSvg.classList.add('reacting-pickup');
-        }
-        tile.style.transition = 'transform 0.4s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.35s ease 0.1s';
-        tile.style.transform = 'scale(0.2) rotate(-12deg)';
+        const svgRect = svg.getBoundingClientRect();
+        const tileRect = tile.getBoundingClientRect();
+
+        // Цель — кисть правой руки (73% ширины SVG, 55% высоты)
+        const targetX = svgRect.left + svgRect.width * 0.73;
+        const targetY = svgRect.top + svgRect.height * 0.55;
+
+        const startX = tileRect.left + tileRect.width / 2;
+        const startY = tileRect.top + tileRect.height / 2;
+
+        const dx = targetX - startX;
+        const dy = targetY - startY;
+
+        // Анимируем саму плитку
+        tile.style.position = 'relative';
+        tile.style.zIndex = '9999';
+        tile.style.transition =
+          'transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.4), opacity 0.35s ease 0.4s';
+        tile.style.transform =
+          `translate(${dx}px, ${dy}px) scale(0.15) rotate(720deg)`;
         tile.style.opacity = '0';
-        Sound.coin();
 
-        // 3) Возвращается обратно (0.75с)
+        // 3) В момент "втягивания" — звук монетки
         setTimeout(() => {
-          clone.style.transition = 'transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1)';
-          clone.style.transform = 'translate(0, 0) scale(1)';
+          Sound.coin();
 
+          // 4) Возвращаем руку через 100ms
           setTimeout(() => {
-            clone.remove();
-            origWrapper.style.opacity = '';
-            resolve();
-          }, 780);
-        }, 400);
-      }, 880);
+            svg.classList.remove('arm-reach');
+
+            // 5) Чистим inline-стили (renderHub всё равно пересоздаст сетку)
+            setTimeout(() => {
+              tile.style.position = '';
+              tile.style.zIndex = '';
+              tile.style.transition = '';
+              tile.style.transform = '';
+              tile.style.opacity = '';
+              resolve();
+            }, 800);
+          }, 100);
+        }, 700);
+      }, 400);
     });
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // INTRO
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function runIntro() {
     showScreen('intro');
     document.querySelectorAll('.intro-line').forEach(line => {
@@ -615,9 +607,9 @@
     setTimeout(renderHub, 400);
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // HUB
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function renderHub(opts = {}) {
     const grid = $('roomsGrid');
     grid.innerHTML = '';
@@ -633,7 +625,7 @@
     const idle = MAESTRO_IDLE[act] || MAESTRO_IDLE[1];
     setMaestroSpeech(idle[Math.floor(Math.random() * idle.length)]);
 
-    // Рендерим только НЕ-пройденные комнаты (пройденные — в трекере)
+    // Рендер только НЕ-пройденных
     ROOMS.forEach(room => {
       if (STATE.completedRooms.includes(room.id)) return;
 
@@ -651,42 +643,26 @@
 
       const num = document.createElement('div');
       num.className = 'room-num';
+      // Для locked — только иконка без спойлера названия
       num.textContent = room.icon || String(room.id).padStart(2, '0');
-
-      const name = document.createElement('div');
-      name.className = 'room-name';
-      name.textContent = room.title;
-
       tile.appendChild(num);
-      tile.appendChild(name);
 
-      if (!room.isFinal && room.cost > 0) {
-        const diff = DIFFICULTY[room.difficulty];
-        const badge = document.createElement('div');
-        badge.className = 'room-difficulty ' + diff.class;
-        badge.textContent = diff.label;
-        tile.appendChild(badge);
+      // Для locked — НЕ показываем название, сложность, тип
+      // Только иконка + замок (через CSS)
 
-        if (room.checkType === 'profit' && room.targetProfit) {
-          const mult = document.createElement('div');
-          mult.className = 'room-mult';
-          const m = (room.targetProfit / room.cost) + 1;
-          mult.textContent = 'x' + (m % 1 === 0 ? m : m.toFixed(1));
-          tile.appendChild(mult);
-        } else if (room.checkType === 'recover') {
-          const badge2 = document.createElement('div');
-          badge2.className = 'room-mult';
-          badge2.style.color = 'var(--gold)';
-          badge2.textContent = 'окупить';
-          tile.appendChild(badge2);
+      if (!isLocked) {
+        const name = document.createElement('div');
+        name.className = 'room-name';
+        name.textContent = room.title;
+        tile.appendChild(name);
+
+        if (!room.isFinal && room.cost > 0) {
+          const diff = DIFFICULTY[room.difficulty];
+          const badge = document.createElement('div');
+          badge.className = 'room-difficulty ' + diff.class;
+          badge.textContent = diff.label;
+          tile.appendChild(badge);
         }
-      }
-
-      if (room.chatType) {
-        const hint = document.createElement('div');
-        hint.className = 'room-reward-hint';
-        hint.textContent = '🎁 приз зрителю';
-        tile.appendChild(hint);
       }
 
       if (isCurrent) {
@@ -729,7 +705,6 @@
       };
     }
 
-    // FLIP после перерисовки
     if (opts.flip && pendingFlipData) {
       const fd = pendingFlipData;
       pendingFlipData = null;
@@ -766,15 +741,14 @@
     renderRoom(room);
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // DIALOGUE
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function startDialogue(dialogueId, room) {
     currentDialogueId = dialogueId;
     pendingRoomAfterDialogue = room;
     const d = DIALOGUES[dialogueId];
     if (!d) { finishDialogue(); return; }
-
     showScreen('dialogue');
     setTimeout(() => {
       mountMaestro('#dialogueMaestro');
@@ -848,19 +822,15 @@
     const asked = STATE.askedFollowUps[currentDialogueId] || [];
     const nextIdx = dialogue.followUps.findIndex((_, i) => !asked.includes(i));
     if (nextIdx === -1) return;
-
     asked.push(nextIdx);
     STATE.askedFollowUps[currentDialogueId] = asked;
     debouncedSave();
     Sound.click();
-
     const fu = dialogue.followUps[nextIdx];
     $('dialogueChoices').innerHTML = '';
     $('dialogueContinue').classList.add('hidden');
     const combined = '— ' + fu.text + '\n\n' + fu.reply;
-    typeText(combined, () => {
-      renderChoices(dialogue);
-    });
+    typeText(combined, () => renderChoices(dialogue));
   }
 
   function selectChoice(dialogue, idx, choice) {
@@ -893,9 +863,9 @@
     renderRoom(room);
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // ROOM
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function getEffectiveRoom(room) {
     const o = STATE.roomOverrides[room.id];
     if (o) return Object.assign({}, room, {
@@ -961,67 +931,83 @@
       $('balanceBefore').textContent = formatMoney(eff._balanceBefore);
 
       const input = $('balanceAfterInput');
-      input.value = '';
-      $('roomPreview').textContent = '';
-      $('roomPreview').className = 'room-preview';
-      $('btnCheck').disabled = true;
+      const btnWin = $('btnWin');
+      const btnFail = $('btnFail');
+      const preview = $('roomPreview');
 
+      input.value = '';
+      preview.textContent = '';
+      preview.className = 'room-preview';
+      btnWin.disabled = true;
+      btnFail.disabled = true;
+
+      // ✅ НОВАЯ ЛОГИКА: ввод баланса активирует кнопки. Preview — нейтральный.
       input.oninput = () => {
         const val = input.value.trim();
         if (val === '') {
-          $('roomPreview').textContent = '';
-          $('roomPreview').className = 'room-preview';
-          $('btnCheck').disabled = true;
+          preview.textContent = '';
+          preview.className = 'room-preview';
+          btnWin.disabled = true;
+          btnFail.disabled = true;
           return;
         }
         const after = Number(val);
         if (!Number.isFinite(after) || after < 0) {
-          $('roomPreview').textContent = '✕ Введи корректный баланс (≥ 0)';
-          $('roomPreview').className = 'room-preview negative';
-          $('btnCheck').disabled = true;
+          preview.textContent = 'Введи корректный баланс (≥ 0)';
+          preview.className = 'room-preview negative';
+          btnWin.disabled = true;
+          btnFail.disabled = true;
           return;
         }
         const profit = after - eff._balanceBefore;
-        const success = evaluateSuccess(eff, profit);
-        const preview = $('roomPreview');
         const profitStr = (profit >= 0 ? '+' : '') + formatMoney(profit);
+        const autoSuccess = evaluateSuccess(eff, profit);
 
-        if (success) {
-          let label = '';
-          if (eff.checkType === 'simple') label = 'комната пройдена';
-          else if (eff.checkType === 'recover') label = 'окупил';
-          else if (eff.checkType === 'profit') label = 'цель достигнута';
-          preview.textContent = '✓ ' + profitStr + ' · ' + label;
-          preview.className = 'room-preview positive';
-        } else {
-          const deficit = (eff.targetProfit || 0) - profit;
-          preview.textContent = '✕ ' + profitStr + ' · не хватает ' + formatMoney(deficit);
-          preview.className = 'room-preview negative';
-        }
-        $('btnCheck').disabled = false;
+        // Нейтральный preview — просто профит + мнение системы
+        preview.textContent = 'Профит: ' + profitStr +
+          ' · по расчёту: ' + (autoSuccess ? 'проходит' : 'не проходит');
+        preview.className = 'room-preview ' + (profit >= 0 ? 'positive' : 'negative');
+
+        btnWin.disabled = false;
+        btnFail.disabled = false;
       };
 
-      $('btnCheck').onclick = () => {
+      // Две кнопки — стример сам решает
+      btnWin.onclick = () => {
+        Sound.click();
         const after = Number(input.value);
         if (!Number.isFinite(after) || after < 0) return;
-        checkResult(eff, after);
+        checkResult(eff, after, true);
       };
+      btnFail.onclick = () => {
+        Sound.click();
+        const after = Number(input.value);
+        if (!Number.isFinite(after) || after < 0) return;
+        checkResult(eff, after, false);
+      };
+
       $('roomClose').onclick = () => { Sound.click(); closeModal('modalRoom'); };
 
       openModal('modalRoom');
     }, 300);
   }
 
-  function checkResult(room, balanceAfter) {
+  // ✅ checkResult теперь принимает userSuccess
+  function checkResult(room, balanceAfter, userSuccess) {
     const profit = balanceAfter - room._balanceBefore;
-    const success = evaluateSuccess(room, profit);
     closeModal('modalRoom');
-    processRoomResult(room, balanceAfter, profit, success);
+    processRoomResult(room, balanceAfter, profit, userSuccess);
   }
 
   function processRoomResult(room, balanceAfter, profit, success) {
     STATE.balance = balanceAfter;
-    STATE.results[room.id] = { balanceBefore: room._balanceBefore, balanceAfter, profit, success, title: room.title };
+    STATE.results[room.id] = {
+      balanceBefore: room._balanceBefore,
+      balanceAfter,
+      profit,
+      success,
+      title: room.title
+    };
     if (!STATE.completedRooms.includes(room.id)) STATE.completedRooms.push(room.id);
 
     if (profit !== 0) {
@@ -1078,7 +1064,8 @@
       }
     }
 
-    if (room.digit) {
+    // Цифра кода — только если стример решил "выполнено"
+    if (room.digit && success) {
       const expectedOrder = ['4', '8', '2', '1'];
       const idx = expectedOrder.indexOf(room.digit);
       if (idx >= 0 && !STATE.collectedDigits[idx]) {
@@ -1109,7 +1096,6 @@
     if (STATE.currentRoomId > 20) STATE.currentRoomId = 20;
     debouncedSave();
 
-    // Сохраняем для анимации после "Дальше"
     pendingRoomForPickup = room;
     pendingFlipData = captureRoomPositions(room.id);
 
@@ -1122,7 +1108,7 @@
 
     let title = success ? 'ПОБЕДА' : 'ПРОВАЛ';
     let icon = success ? '★' : '✕';
-    if (room.checkType === 'simple') {
+    if (room.checkType === 'simple' && success) {
       title = 'КОМНАТА ПРОЙДЕНА';
       icon = '◆';
     }
@@ -1145,19 +1131,12 @@
       Sound.click();
       overlay.remove();
       showScreen('hub');
-
-      // Ждём перехода на хаб
       await new Promise(r => setTimeout(r, 400));
 
-      // Если есть комната для захвата — запускаем анимацию
       if (pendingRoomForPickup) {
         const r = pendingRoomForPickup;
         pendingRoomForPickup = null;
-
-        // Маэстро летит к плитке, хватает, возвращается
         await animateMaestroPickup(r.id);
-
-        // Перерисовываем хаб (плитка исчезнет, остальные перестроятся через FLIP)
         renderHub({ flip: true });
       } else {
         renderHub();
@@ -1165,9 +1144,9 @@
     };
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // CHAT PICK
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function startChatPick(room) {
     openModal('modalChat');
     $('chatStep1').classList.remove('hidden');
@@ -1222,7 +1201,6 @@
     $('chatPickContinue').onclick = () => {
       Sound.click();
       const eff = getEffectiveRoom(room);
-
       const slot1 = ($('slotInput')?.value || '').trim();
       const slot2 = ($('slotInput2')?.value || '').trim();
       const betRaw = $('betInput')?.value;
@@ -1264,9 +1242,9 @@
     };
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // FINALE
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function startFinale() {
     const door = $('finalDoor');
     door.classList.remove('open');
@@ -1359,18 +1337,15 @@
     };
   }
 
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   // BOOT
-  // ──────────────────────────────────────────────
+  // ══════════════════════════════════════════════
   function initBalancePanel() {
     const panel = $('balancePanel');
     const toggle = $('bpToggle');
     if (!panel || !toggle) return;
 
-    toggle.onclick = () => {
-      Sound.click();
-      panel.classList.toggle('open');
-    };
+    toggle.onclick = () => { Sound.click(); panel.classList.toggle('open'); };
 
     document.querySelectorAll('[data-bd]').forEach(btn => {
       btn.onclick = () => {
@@ -1396,10 +1371,7 @@
       input.value = '';
     };
     input.onkeydown = (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        setBtn.click();
-      }
+      if (e.key === 'Enter') { e.preventDefault(); setBtn.click(); }
     };
   }
 
@@ -1419,7 +1391,6 @@
     }
 
     if (OBS_MODE) document.body.classList.add('obs-mode');
-
     initBalancePanel();
 
     const hasSave = loadState();
