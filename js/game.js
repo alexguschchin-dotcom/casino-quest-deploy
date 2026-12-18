@@ -338,19 +338,42 @@
 
       <g class="maestro-body">
 
+        <!-- Ботинки -->
         <path d="M 142 570 Q 140 582 160 584 L 190 584 Q 196 582 195 575 L 192 568 Z" fill="#0a0510"/>
         <path d="M 258 570 Q 260 582 240 584 L 210 584 Q 204 582 205 575 L 208 568 Z" fill="#0a0510"/>
         <path d="M 150 575 Q 165 578 185 578" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
         <path d="M 215 578 Q 235 578 250 575" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
 
+        <!-- Брюки -->
         <path d="M 158 475 L 192 475 L 192 570 L 158 570 Z" fill="#1a0a2e"/>
         <path d="M 208 475 L 242 475 L 242 570 L 208 570 Z" fill="#1a0a2e"/>
         <path d="M 175 480 L 175 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
         <path d="M 225 480 L 225 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
 
+        <!-- Левая рука (с тростью) -->
+        <g class="left-arm">
+          <path d="M 138 200 Q 105 250 108 358"
+                stroke="#0a0510" stroke-opacity="0.6" stroke-width="1.2"
+                fill="none" stroke-linecap="round"/>
+          <path d="M 138 200 Q 105 250 108 358"
+                stroke="url(#coatGrad)" stroke-width="28"
+                fill="none" stroke-linecap="round"/>
+          <rect x="92" y="346" width="30" height="9" rx="2"
+                fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
+          <circle cx="108" cy="365" r="14" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
+          <g class="cane">
+            <line x1="112" y1="368" x2="60" y2="560"
+                  stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="112" cy="365" r="10" fill="url(#goldGrad)"/>
+            <circle cx="112" cy="365" r="4.5" fill="#0a0510"/>
+          </g>
+        </g>
+
+        <!-- Пиджак -->
         <path d="M 132 195 Q 138 188 150 185 Q 200 178 250 185 Q 262 188 268 195 L 272 340 Q 274 400 272 478 L 248 478 L 245 350 L 155 350 L 152 478 L 128 478 Q 126 400 128 340 Z"
               fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.5" stroke-linejoin="round"/>
 
+        <!-- Рубашка / лацканы / галстук -->
         <path d="M 172 195 Q 200 210 228 195 L 232 260 L 200 380 L 168 260 Z" fill="#f0e5d0"/>
         <path d="M 140 195 L 175 198 L 180 280 L 145 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
         <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
@@ -360,30 +383,36 @@
         <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
         <circle cx="200" cy="440" r="3" fill="url(#goldGrad)"/>
 
-        <path d="M 132 195 Q 118 220 116 270 L 118 340 Q 118 355 128 358 L 140 358 Q 148 350 148 340 L 145 270 Q 145 225 152 200 Z"
-              fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
-        <path d="M 268 195 Q 282 220 284 270 L 282 340 Q 282 355 272 358 L 260 358 Q 252 350 252 340 L 255 270 Q 255 225 248 200 Z"
-              fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.2"/>
+        <!-- Правая рука -->
+        <g class="right-arm">
+          <path d="M 262 200 Q 295 250 292 358"
+                stroke="#0a0510" stroke-opacity="0.6" stroke-width="1.2"
+                fill="none" stroke-linecap="round"/>
+          <path d="M 262 200 Q 295 250 292 358"
+                stroke="url(#coatGrad)" stroke-width="28"
+                fill="none" stroke-linecap="round"/>
+          <rect x="278" y="346" width="30" height="9" rx="2"
+                fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
+          <circle cx="292" cy="365" r="14" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
+        </g>
 
-        <rect x="118" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
-        <rect x="252" y="340" width="30" height="8" rx="2" fill="#f0e5d0"/>
-
-        <ellipse cx="133" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
-        <ellipse cx="267" cy="360" rx="13" ry="11" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
-
+        <!-- Шея -->
         <rect x="185" y="150" width="30" height="45" fill="url(#skinGrad)"/>
         <path d="M 185 165 Q 200 175 215 165" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.5"/>
 
+        <!-- Воротник -->
         <path d="M 180 192 L 200 210 L 220 192 L 218 185 L 200 200 L 182 185 Z" fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
 
+        <!-- Голова -->
         <ellipse cx="200" cy="112" rx="36" ry="46" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1.2"/>
-
         <path d="M 172 130 Q 200 165 228 130" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
         <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z" fill="#7a5038" opacity="0.35"/>
 
+        <!-- Уши -->
         <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
         <ellipse cx="235" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
 
+        <!-- Глаза -->
         <g class="eye-group">
           <ellipse cx="184" cy="115" rx="7" ry="5" fill="#ffffff"/>
           <ellipse cx="216" cy="115" rx="7" ry="5" fill="#ffffff"/>
@@ -395,17 +424,22 @@
           <circle cx="216" cy="114" r="0.9" fill="#ffffff"/>
         </g>
 
+        <!-- Брови -->
         <path d="M 172 104 Q 184 99 196 104" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <path d="M 204 104 Q 216 99 228 104" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 
+        <!-- Нос -->
         <path d="M 196 122 Q 200 120 204 122 L 202 138 Q 200 140 198 138 Z" fill="#a87c5e" stroke="#8a6a50" stroke-width="0.6"/>
         <circle cx="196" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
         <circle cx="204" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
 
+        <!-- Усы -->
         <path d="M 172 145 Q 186 138 200 142 Q 214 138 228 145 Q 216 152 200 149 Q 184 152 172 145 Z" fill="#2a1a10"/>
 
+        <!-- Улыбка -->
         <path d="M 188 158 Q 200 164 212 158" stroke="#5a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
+        <!-- Цилиндр -->
         <g class="maestro-hat">
           <ellipse cx="200" cy="86" rx="56" ry="10" fill="#0a0510"/>
           <ellipse cx="200" cy="84" rx="56" ry="10" fill="url(#hatGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
@@ -415,27 +449,9 @@
           <path d="M 178 50 Q 190 44 205 44" stroke="#6a5a7a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
         </g>
 
-        <!-- Левая рука с тростью -->
-        <g class="left-arm">
-          <path d="M 80 425 Q 72 365 105 335" stroke="url(#coatGrad)" stroke-width="30" fill="none" stroke-linecap="round"/>
-          <circle cx="108" cy="328" r="15" fill="url(#skinGrad)"/>
-          <circle cx="108" cy="328" r="15" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
-          <g class="cane">
-            <line x1="112" y1="332" x2="60" y2="498" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round"/>
-            <circle cx="112" cy="328" r="11" fill="url(#goldGrad)"/>
-            <circle cx="112" cy="328" r="5" fill="#0a0510"/>
-          </g>
-        </g>
-
-        <!-- Правая рука — в отдельной группе для анимации -->
-        <g class="right-arm">
-          <path d="M 320 425 Q 328 365 295 335" stroke="url(#coatGrad)" stroke-width="30" fill="none" stroke-linecap="round"/>
-          <circle cx="292" cy="328" r="15" fill="url(#skinGrad)"/>
-          <circle cx="292" cy="328" r="15" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-opacity="0.4"/>
-        </g>
-
       </g>
 
+      <!-- Карты -->
       <g class="floating-card card-a">
         <rect x="272" y="345" width="36" height="52" rx="3" fill="#f5c542" stroke="#a3801f" stroke-width="1.2"/>
         <text x="290" y="362" font-family="serif" font-size="14" fill="#0a0510" text-anchor="middle">♠</text>
@@ -447,6 +463,7 @@
         <text x="263" y="402" font-family="serif" font-size="22" fill="#ffe08a" text-anchor="middle" font-weight="bold">K</text>
       </g>
 
+      <!-- Искры -->
       <circle class="spark" cx="200" cy="8" r="2.5" fill="#ffe08a"/>
       <circle class="spark" cx="155" cy="20" r="2" fill="#f5c542"/>
       <circle class="spark" cx="248" cy="18" r="2.2" fill="#ffe08a"/>
@@ -477,7 +494,7 @@
   }
 
   // ══════════════════════════════════════════════
-  // АНИМАЦИЯ МАЭСТРО "ЗАБИРАЕТ РУКОЙ"
+  // АНИМАЦИЯ МАЭСТРО "ВЫХОД ЗА ПЛИТКОЙ"
   // ══════════════════════════════════════════════
 
   function captureRoomPositions(completedId) {
@@ -522,61 +539,64 @@
     });
   }
 
-  // ✅ НОВАЯ: телекинез — рука вытягивается, плитка летит к руке
+  // ✅ ПОЛНОЦЕННЫЙ ВЫХОД: Маэстро идёт к плитке, наклоняется, хватает, возвращается
   function animateMaestroPickup(roomId) {
     return new Promise(resolve => {
-      const svg = document.querySelector('.maestro-container .maestro-svg');
+      const origWrapper = document.querySelector('.maestro-container .maestro-wrapper');
       const tile = document.querySelector(`.room-tile[data-room-id="${roomId}"]`);
-      if (!svg || !tile) { resolve(); return; }
+      if (!origWrapper || !tile) { resolve(); return; }
 
-      // 1) Рука вытягивается (телекинез)
-      svg.classList.add('arm-reach');
+      const origRect = origWrapper.getBoundingClientRect();
+      const tileRect = tile.getBoundingClientRect();
+
+      // Клон Маэстро — fixed поверх всего
+      const clone = document.createElement('div');
+      clone.className = 'maestro-flyer';
+      clone.innerHTML = origWrapper.innerHTML;
+      clone.style.left = origRect.left + 'px';
+      clone.style.top = origRect.top + 'px';
+      clone.style.width = origRect.width + 'px';
+      clone.style.height = origRect.height + 'px';
+      document.body.appendChild(clone);
+
+      // Оригинал скрываем
+      origWrapper.style.opacity = '0';
+
+      // Куда идти (центр плитки)
+      const startX = origRect.left + origRect.width / 2;
+      const startY = origRect.top + origRect.height / 2;
+      const targetX = tileRect.left + tileRect.width / 2;
+      const targetY = tileRect.top + tileRect.height / 2;
+      const tx = targetX - startX;
+      const ty = targetY - startY;
+
+      clone.style.setProperty('--tx', tx + 'px');
+      clone.style.setProperty('--ty', ty + 'px');
+
+      clone.style.animation = 'maestroWalkPickup 2.4s cubic-bezier(0.4, 0, 0.2, 1)';
+
+      const cloneSvg = clone.querySelector('.maestro-svg');
+      if (cloneSvg) cloneSvg.classList.add('aura-pulse');
+
       Sound.swoosh();
 
-      // 2) Через 400ms — плитка летит к руке
+      // В момент наклона (1080ms от старта — соответствует 45-55% от 2400ms)
       setTimeout(() => {
-        const svgRect = svg.getBoundingClientRect();
-        const tileRect = tile.getBoundingClientRect();
-
-        // Цель — кисть правой руки (73% ширины SVG, 55% высоты)
-        const targetX = svgRect.left + svgRect.width * 0.73;
-        const targetY = svgRect.top + svgRect.height * 0.55;
-
-        const startX = tileRect.left + tileRect.width / 2;
-        const startY = tileRect.top + tileRect.height / 2;
-
-        const dx = targetX - startX;
-        const dy = targetY - startY;
-
-        // Анимируем саму плитку
-        tile.style.position = 'relative';
-        tile.style.zIndex = '9999';
-        tile.style.transition =
-          'transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.4), opacity 0.35s ease 0.4s';
-        tile.style.transform =
-          `translate(${dx}px, ${dy}px) scale(0.15) rotate(720deg)`;
+        tile.style.transition = 'transform 0.45s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.4s ease 0.05s';
+        tile.style.transform = 'scale(0.08) rotate(-540deg)';
         tile.style.opacity = '0';
+        Sound.coin();
+      }, 1080);
 
-        // 3) В момент "втягивания" — звук монетки
-        setTimeout(() => {
-          Sound.coin();
-
-          // 4) Возвращаем руку через 100ms
-          setTimeout(() => {
-            svg.classList.remove('arm-reach');
-
-            // 5) Чистим inline-стили (renderHub всё равно пересоздаст сетку)
-            setTimeout(() => {
-              tile.style.position = '';
-              tile.style.zIndex = '';
-              tile.style.transition = '';
-              tile.style.transform = '';
-              tile.style.opacity = '';
-              resolve();
-            }, 800);
-          }, 100);
-        }, 700);
-      }, 400);
+      // Через 2.5 сек — анимация завершена
+      setTimeout(() => {
+        clone.remove();
+        origWrapper.style.opacity = '';
+        tile.style.transition = '';
+        tile.style.transform = '';
+        tile.style.opacity = '';
+        resolve();
+      }, 2500);
     });
   }
 
@@ -643,12 +663,8 @@
 
       const num = document.createElement('div');
       num.className = 'room-num';
-      // Для locked — только иконка без спойлера названия
       num.textContent = room.icon || String(room.id).padStart(2, '0');
       tile.appendChild(num);
-
-      // Для locked — НЕ показываем название, сложность, тип
-      // Только иконка + замок (через CSS)
 
       if (!isLocked) {
         const name = document.createElement('div');
@@ -941,7 +957,6 @@
       btnWin.disabled = true;
       btnFail.disabled = true;
 
-      // ✅ НОВАЯ ЛОГИКА: ввод баланса активирует кнопки. Preview — нейтральный.
       input.oninput = () => {
         const val = input.value.trim();
         if (val === '') {
@@ -963,7 +978,6 @@
         const profitStr = (profit >= 0 ? '+' : '') + formatMoney(profit);
         const autoSuccess = evaluateSuccess(eff, profit);
 
-        // Нейтральный preview — просто профит + мнение системы
         preview.textContent = 'Профит: ' + profitStr +
           ' · по расчёту: ' + (autoSuccess ? 'проходит' : 'не проходит');
         preview.className = 'room-preview ' + (profit >= 0 ? 'positive' : 'negative');
@@ -972,7 +986,6 @@
         btnFail.disabled = false;
       };
 
-      // Две кнопки — стример сам решает
       btnWin.onclick = () => {
         Sound.click();
         const after = Number(input.value);
@@ -992,7 +1005,6 @@
     }, 300);
   }
 
-  // ✅ checkResult теперь принимает userSuccess
   function checkResult(room, balanceAfter, userSuccess) {
     const profit = balanceAfter - room._balanceBefore;
     closeModal('modalRoom');
@@ -1064,7 +1076,6 @@
       }
     }
 
-    // Цифра кода — только если стример решил "выполнено"
     if (room.digit && success) {
       const expectedOrder = ['4', '8', '2', '1'];
       const idx = expectedOrder.indexOf(room.digit);
