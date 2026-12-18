@@ -12,7 +12,6 @@
 </head>
 <body data-act="1">
 
-  <!-- ═══════════════ ФОН — SVG-СЦЕНА КАЗИНО ═══════════════ -->
   <div class="bg-layer">
     <svg class="casino-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -72,121 +71,80 @@
           <stop offset="30%" stop-color="#ffd050" stop-opacity="0.7"/>
           <stop offset="100%" stop-color="#ffd050" stop-opacity="0"/>
         </radialGradient>
-        <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="8"/>
-        </filter>
-        <filter id="bigGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="25"/>
-        </filter>
+        <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+        <filter id="bigGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25"/></filter>
       </defs>
 
-      <!-- Стена -->
       <rect width="1600" height="900" fill="url(#wallBg)"/>
 
-      <!-- Узор обоев -->
       <g opacity="0.12" stroke="#8a5010" stroke-width="1" fill="none" stroke-dasharray="2 8">
-        <line x1="200" y1="0" x2="200" y2="700"/>
-        <line x1="260" y1="0" x2="260" y2="700"/>
-        <line x1="320" y1="0" x2="320" y2="700"/>
-        <line x1="380" y1="0" x2="380" y2="700"/>
-        <line x1="1220" y1="0" x2="1220" y2="700"/>
-        <line x1="1280" y1="0" x2="1280" y2="700"/>
-        <line x1="1340" y1="0" x2="1340" y2="700"/>
-        <line x1="1400" y1="0" x2="1400" y2="700"/>
+        <line x1="200" y1="0" x2="200" y2="700"/><line x1="260" y1="0" x2="260" y2="700"/>
+        <line x1="320" y1="0" x2="320" y2="700"/><line x1="380" y1="0" x2="380" y2="700"/>
+        <line x1="1220" y1="0" x2="1220" y2="700"/><line x1="1280" y1="0" x2="1280" y2="700"/>
+        <line x1="1340" y1="0" x2="1340" y2="700"/><line x1="1400" y1="0" x2="1400" y2="700"/>
       </g>
 
-      <!-- Витражное окно -->
       <g id="window">
         <ellipse cx="800" cy="380" rx="380" ry="420" fill="url(#windowGlow)" filter="url(#bigGlow)" opacity="0.85"/>
-
-        <path d="M 600 620 L 600 340 Q 600 180 800 140 Q 1000 180 1000 340 L 1000 620 Z"
-              fill="#0a0412" stroke="url(#gold)" stroke-width="6"/>
-
-        <path d="M 615 610 L 615 350 Q 615 195 800 160 Q 985 195 985 350 L 985 610 Z"
-              fill="url(#nightSky)"/>
-
-        <!-- Звёзды -->
+        <path d="M 600 620 L 600 340 Q 600 180 800 140 Q 1000 180 1000 340 L 1000 620 Z" fill="#0a0412" stroke="url(#gold)" stroke-width="6"/>
+        <path d="M 615 610 L 615 350 Q 615 195 800 160 Q 985 195 985 350 L 985 610 Z" fill="url(#nightSky)"/>
         <g fill="#fff8e0" class="stars">
-          <circle cx="700" cy="280" r="1.5" opacity="0.9"/>
-          <circle cx="850" cy="240" r="2" opacity="0.8"/>
-          <circle cx="750" cy="200" r="1.2" opacity="0.7"/>
-          <circle cx="900" cy="300" r="1.5" opacity="0.85"/>
-          <circle cx="680" cy="360" r="1" opacity="0.6"/>
-          <circle cx="920" cy="220" r="1.8" opacity="0.75"/>
-          <circle cx="800" cy="180" r="1.5" opacity="0.9"/>
-          <circle cx="720" cy="330" r="1" opacity="0.5"/>
+          <circle cx="700" cy="280" r="1.5" opacity="0.9"/><circle cx="850" cy="240" r="2" opacity="0.8"/>
+          <circle cx="750" cy="200" r="1.2" opacity="0.7"/><circle cx="900" cy="300" r="1.5" opacity="0.85"/>
+          <circle cx="680" cy="360" r="1" opacity="0.6"/><circle cx="920" cy="220" r="1.8" opacity="0.75"/>
+          <circle cx="800" cy="180" r="1.5" opacity="0.9"/><circle cx="720" cy="330" r="1" opacity="0.5"/>
           <circle cx="880" cy="340" r="1.2" opacity="0.7"/>
         </g>
-
-        <!-- Луна -->
         <circle cx="800" cy="320" r="45" fill="#fff8d0" opacity="0.95"/>
         <circle cx="800" cy="320" r="55" fill="#fff8d0" opacity="0.3" filter="url(#glowBlur)"/>
-
-        <!-- Перекладины -->
         <g stroke="url(#gold)" stroke-width="2" fill="none" opacity="0.9">
-          <line x1="800" y1="160" x2="800" y2="610"/>
-          <line x1="615" y1="400" x2="985" y2="400"/>
-          <line x1="615" y1="500" x2="985" y2="500"/>
-          <line x1="700" y1="220" x2="800" y2="320"/>
-          <line x1="900" y1="220" x2="800" y2="320"/>
-          <line x1="615" y1="350" x2="800" y2="320"/>
+          <line x1="800" y1="160" x2="800" y2="610"/><line x1="615" y1="400" x2="985" y2="400"/>
+          <line x1="615" y1="500" x2="985" y2="500"/><line x1="700" y1="220" x2="800" y2="320"/>
+          <line x1="900" y1="220" x2="800" y2="320"/><line x1="615" y1="350" x2="800" y2="320"/>
           <line x1="985" y1="350" x2="800" y2="320"/>
         </g>
-
-        <!-- Витражные стёкла -->
         <g opacity="0.35">
           <path d="M 615 400 L 800 400 L 800 500 L 615 500 Z" fill="#6a2a8a"/>
           <path d="M 800 400 L 985 400 L 985 500 L 800 500 Z" fill="#4a2060"/>
         </g>
       </g>
 
-      <!-- Портьеры -->
       <g id="curtain-left">
-        <path d="M 460 60 Q 540 100 520 260 Q 500 400 530 540 Q 560 640 540 720 L 620 720 Q 600 600 610 440 Q 620 280 600 140 Q 580 60 540 60 Z"
-              fill="url(#curtain)"/>
+        <path d="M 460 60 Q 540 100 520 260 Q 500 400 530 540 Q 560 640 540 720 L 620 720 Q 600 600 610 440 Q 620 280 600 140 Q 580 60 540 60 Z" fill="url(#curtain)"/>
         <path d="M 480 100 Q 500 280 490 460" stroke="#1a0410" stroke-width="2" fill="none" opacity="0.5"/>
         <path d="M 520 100 Q 540 280 530 480" stroke="#1a0410" stroke-width="2" fill="none" opacity="0.5"/>
         <path d="M 500 380 Q 530 385 560 380" stroke="url(#gold)" stroke-width="4" fill="none"/>
         <circle cx="530" cy="720" r="6" fill="url(#gold)"/>
       </g>
       <g transform="translate(1600, 0) scale(-1, 1)">
-        <path d="M 460 60 Q 540 100 520 260 Q 500 400 530 540 Q 560 640 540 720 L 620 720 Q 600 600 610 440 Q 620 280 600 140 Q 580 60 540 60 Z"
-              fill="url(#curtain)"/>
+        <path d="M 460 60 Q 540 100 520 260 Q 500 400 530 540 Q 560 640 540 720 L 620 720 Q 600 600 610 440 Q 620 280 600 140 Q 580 60 540 60 Z" fill="url(#curtain)"/>
         <path d="M 480 100 Q 500 280 490 460" stroke="#1a0410" stroke-width="2" fill="none" opacity="0.5"/>
         <path d="M 520 100 Q 540 280 530 480" stroke="#1a0410" stroke-width="2" fill="none" opacity="0.5"/>
         <path d="M 500 380 Q 530 385 560 380" stroke="url(#gold)" stroke-width="4" fill="none"/>
         <circle cx="530" cy="720" r="6" fill="url(#gold)"/>
       </g>
 
-      <!-- Пол -->
       <g id="floor">
         <polygon points="0,900 600,620 1000,620 1600,900" fill="url(#floorGrad)"/>
         <polygon points="700,900 760,620 840,620 900,900" fill="url(#carpet)"/>
         <g stroke="url(#gold)" stroke-width="1.5" fill="none" opacity="0.6">
-          <line x1="720" y1="900" x2="765" y2="640"/>
-          <line x1="880" y1="900" x2="835" y2="640"/>
+          <line x1="720" y1="900" x2="765" y2="640"/><line x1="880" y1="900" x2="835" y2="640"/>
           <line x1="800" y1="900" x2="800" y2="640"/>
         </g>
         <g stroke="#3a2050" stroke-width="1" opacity="0.5">
-          <line x1="200" y1="900" x2="650" y2="640"/>
-          <line x1="400" y1="900" x2="700" y2="640"/>
-          <line x1="1200" y1="900" x2="950" y2="640"/>
-          <line x1="1400" y1="900" x2="900" y2="640"/>
-          <line x1="500" y1="700" x2="1100" y2="700"/>
-          <line x1="400" y1="780" x2="1200" y2="780"/>
+          <line x1="200" y1="900" x2="650" y2="640"/><line x1="400" y1="900" x2="700" y2="640"/>
+          <line x1="1200" y1="900" x2="950" y2="640"/><line x1="1400" y1="900" x2="900" y2="640"/>
+          <line x1="500" y1="700" x2="1100" y2="700"/><line x1="400" y1="780" x2="1200" y2="780"/>
           <line x1="300" y1="850" x2="1300" y2="850"/>
         </g>
       </g>
 
-      <!-- Колонны -->
       <g id="column-left">
         <ellipse cx="120" cy="730" rx="60" ry="10" fill="#000" opacity="0.5"/>
         <rect x="80" y="180" width="80" height="550" fill="url(#column)"/>
         <g stroke="#0a0412" stroke-width="1.5" opacity="0.4">
-          <line x1="90" y1="180" x2="90" y2="730"/>
-          <line x1="105" y1="180" x2="105" y2="730"/>
-          <line x1="120" y1="180" x2="120" y2="730"/>
-          <line x1="135" y1="180" x2="135" y2="730"/>
+          <line x1="90" y1="180" x2="90" y2="730"/><line x1="105" y1="180" x2="105" y2="730"/>
+          <line x1="120" y1="180" x2="120" y2="730"/><line x1="135" y1="180" x2="135" y2="730"/>
           <line x1="150" y1="180" x2="150" y2="730"/>
         </g>
         <path d="M 60 180 L 180 180 L 170 130 L 70 130 Z" fill="url(#goldH)"/>
@@ -199,10 +157,8 @@
         <ellipse cx="120" cy="730" rx="60" ry="10" fill="#000" opacity="0.5"/>
         <rect x="80" y="180" width="80" height="550" fill="url(#column)"/>
         <g stroke="#0a0412" stroke-width="1.5" opacity="0.4">
-          <line x1="90" y1="180" x2="90" y2="730"/>
-          <line x1="105" y1="180" x2="105" y2="730"/>
-          <line x1="120" y1="180" x2="120" y2="730"/>
-          <line x1="135" y1="180" x2="135" y2="730"/>
+          <line x1="90" y1="180" x2="90" y2="730"/><line x1="105" y1="180" x2="105" y2="730"/>
+          <line x1="120" y1="180" x2="120" y2="730"/><line x1="135" y1="180" x2="135" y2="730"/>
           <line x1="150" y1="180" x2="150" y2="730"/>
         </g>
         <path d="M 60 180 L 180 180 L 170 130 L 70 130 Z" fill="url(#goldH)"/>
@@ -212,104 +168,64 @@
         <path d="M 65 730 L 175 730 L 185 745 L 55 745 Z" fill="url(#gold)"/>
       </g>
 
-      <!-- Центральная люстра -->
       <g class="chandelier">
         <ellipse cx="800" cy="150" rx="180" ry="120" fill="url(#lampLight)" opacity="0.5" filter="url(#bigGlow)"/>
         <line x1="800" y1="0" x2="800" y2="70" stroke="url(#gold)" stroke-width="3"/>
         <ellipse cx="800" cy="90" rx="45" ry="18" fill="url(#gold)"/>
         <g stroke="url(#gold)" stroke-width="4" fill="none" stroke-linecap="round">
-          <path d="M 755 90 Q 730 120 740 140"/>
-          <path d="M 845 90 Q 870 120 860 140"/>
-          <path d="M 775 100 Q 750 135 760 155"/>
-          <path d="M 825 100 Q 850 135 840 155"/>
+          <path d="M 755 90 Q 730 120 740 140"/><path d="M 845 90 Q 870 120 860 140"/>
+          <path d="M 775 100 Q 750 135 760 155"/><path d="M 825 100 Q 850 135 840 155"/>
         </g>
         <g fill="#fff8d0">
-          <rect x="736" y="140" width="8" height="25"/>
-          <rect x="856" y="140" width="8" height="25"/>
-          <rect x="756" y="155" width="8" height="25"/>
-          <rect x="836" y="155" width="8" height="25"/>
+          <rect x="736" y="140" width="8" height="25"/><rect x="856" y="140" width="8" height="25"/>
+          <rect x="756" y="155" width="8" height="25"/><rect x="836" y="155" width="8" height="25"/>
         </g>
         <g class="flames">
-          <ellipse cx="740" cy="132" rx="5" ry="10" fill="#ffe080"/>
-          <ellipse cx="860" cy="132" rx="5" ry="10" fill="#ffe080"/>
-          <ellipse cx="760" cy="147" rx="5" ry="10" fill="#ffe080"/>
-          <ellipse cx="840" cy="147" rx="5" ry="10" fill="#ffe080"/>
+          <ellipse cx="740" cy="132" rx="5" ry="10" fill="#ffe080"/><ellipse cx="860" cy="132" rx="5" ry="10" fill="#ffe080"/>
+          <ellipse cx="760" cy="147" rx="5" ry="10" fill="#ffe080"/><ellipse cx="840" cy="147" rx="5" ry="10" fill="#ffe080"/>
         </g>
         <g fill="#ffe080">
-          <circle cx="740" cy="175" r="4"/>
-          <circle cx="860" cy="175" r="4"/>
-          <circle cx="760" cy="190" r="4"/>
-          <circle cx="840" cy="190" r="4"/>
+          <circle cx="740" cy="175" r="4"/><circle cx="860" cy="175" r="4"/>
+          <circle cx="760" cy="190" r="4"/><circle cx="840" cy="190" r="4"/>
           <circle cx="800" cy="200" r="5"/>
         </g>
       </g>
 
-      <!-- Левая люстра -->
       <g class="chandelier" transform="translate(320, 0) scale(0.65)">
         <ellipse cx="0" cy="150" rx="140" ry="100" fill="url(#lampLight)" opacity="0.4" filter="url(#bigGlow)"/>
         <line x1="0" y1="0" x2="0" y2="70" stroke="url(#gold)" stroke-width="3"/>
         <ellipse cx="0" cy="90" rx="40" ry="15" fill="url(#gold)"/>
         <g stroke="url(#gold)" stroke-width="3" fill="none">
-          <path d="M -35 90 Q -55 115 -45 135"/>
-          <path d="M 35 90 Q 55 115 45 135"/>
+          <path d="M -35 90 Q -55 115 -45 135"/><path d="M 35 90 Q 55 115 45 135"/>
         </g>
-        <g fill="#fff8d0">
-          <rect x="-49" y="135" width="7" height="22"/>
-          <rect x="42" y="135" width="7" height="22"/>
-        </g>
-        <g class="flames">
-          <ellipse cx="-45" cy="128" rx="4" ry="9" fill="#ffe080"/>
-          <ellipse cx="45" cy="128" rx="4" ry="9" fill="#ffe080"/>
-        </g>
-        <g fill="#ffe080">
-          <circle cx="-45" cy="165" r="4"/>
-          <circle cx="45" cy="165" r="4"/>
-          <circle cx="0" cy="190" r="5"/>
-        </g>
+        <g fill="#fff8d0"><rect x="-49" y="135" width="7" height="22"/><rect x="42" y="135" width="7" height="22"/></g>
+        <g class="flames"><ellipse cx="-45" cy="128" rx="4" ry="9" fill="#ffe080"/><ellipse cx="45" cy="128" rx="4" ry="9" fill="#ffe080"/></g>
+        <g fill="#ffe080"><circle cx="-45" cy="165" r="4"/><circle cx="45" cy="165" r="4"/><circle cx="0" cy="190" r="5"/></g>
       </g>
 
-      <!-- Правая люстра -->
       <g class="chandelier" transform="translate(1280, 0) scale(0.65)">
         <ellipse cx="0" cy="150" rx="140" ry="100" fill="url(#lampLight)" opacity="0.4" filter="url(#bigGlow)"/>
         <line x1="0" y1="0" x2="0" y2="70" stroke="url(#gold)" stroke-width="3"/>
         <ellipse cx="0" cy="90" rx="40" ry="15" fill="url(#gold)"/>
         <g stroke="url(#gold)" stroke-width="3" fill="none">
-          <path d="M -35 90 Q -55 115 -45 135"/>
-          <path d="M 35 90 Q 55 115 45 135"/>
+          <path d="M -35 90 Q -55 115 -45 135"/><path d="M 35 90 Q 55 115 45 135"/>
         </g>
-        <g fill="#fff8d0">
-          <rect x="-49" y="135" width="7" height="22"/>
-          <rect x="42" y="135" width="7" height="22"/>
-        </g>
-        <g class="flames">
-          <ellipse cx="-45" cy="128" rx="4" ry="9" fill="#ffe080"/>
-          <ellipse cx="45" cy="128" rx="4" ry="9" fill="#ffe080"/>
-        </g>
-        <g fill="#ffe080">
-          <circle cx="-45" cy="165" r="4"/>
-          <circle cx="45" cy="165" r="4"/>
-          <circle cx="0" cy="190" r="5"/>
-        </g>
+        <g fill="#fff8d0"><rect x="-49" y="135" width="7" height="22"/><rect x="42" y="135" width="7" height="22"/></g>
+        <g class="flames"><ellipse cx="-45" cy="128" rx="4" ry="9" fill="#ffe080"/><ellipse cx="45" cy="128" rx="4" ry="9" fill="#ffe080"/></g>
+        <g fill="#ffe080"><circle cx="-45" cy="165" r="4"/><circle cx="45" cy="165" r="4"/><circle cx="0" cy="190" r="5"/></g>
       </g>
 
-      <!-- Световые лучи из окна -->
       <g opacity="0.1" fill="#ffe080">
         <polygon points="800,340 500,900 700,900"/>
         <polygon points="800,340 900,900 1100,900"/>
       </g>
 
-      <!-- Пылинки -->
       <g fill="#ffe8a0" class="dust">
-        <circle cx="200" cy="300" r="1.5" opacity="0.5"/>
-        <circle cx="400" cy="200" r="1" opacity="0.4"/>
-        <circle cx="600" cy="450" r="1.2" opacity="0.5"/>
-        <circle cx="1100" cy="350" r="1.5" opacity="0.5"/>
-        <circle cx="1300" cy="500" r="1" opacity="0.4"/>
-        <circle cx="1000" cy="250" r="1.2" opacity="0.45"/>
-        <circle cx="500" cy="350" r="1" opacity="0.4"/>
-        <circle cx="1200" cy="280" r="1.3" opacity="0.5"/>
-        <circle cx="300" cy="450" r="1" opacity="0.4"/>
-        <circle cx="900" cy="500" r="1.5" opacity="0.45"/>
+        <circle cx="200" cy="300" r="1.5" opacity="0.5"/><circle cx="400" cy="200" r="1" opacity="0.4"/>
+        <circle cx="600" cy="450" r="1.2" opacity="0.5"/><circle cx="1100" cy="350" r="1.5" opacity="0.5"/>
+        <circle cx="1300" cy="500" r="1" opacity="0.4"/><circle cx="1000" cy="250" r="1.2" opacity="0.45"/>
+        <circle cx="500" cy="350" r="1" opacity="0.4"/><circle cx="1200" cy="280" r="1.3" opacity="0.5"/>
+        <circle cx="300" cy="450" r="1" opacity="0.4"/><circle cx="900" cy="500" r="1.5" opacity="0.45"/>
       </g>
     </svg>
 
@@ -448,6 +364,8 @@
         <div class="room-task" id="roomTask"></div>
         <div class="room-hint" id="roomHint"></div>
       </div>
+
+      <!-- ═══ НОВЫЙ БЛОК: ВВОД БАЛАНСА + ДВЕ КНОПКИ ═══ -->
       <div class="balance-input-block">
         <div class="balance-row">
           <span class="balance-row-lbl">БАЛАНС ДО:</span>
@@ -456,7 +374,22 @@
         <label class="input-lbl" for="balanceAfterInput">БАЛАНС ПОСЛЕ СЕССИИ</label>
         <input type="number" id="balanceAfterInput" placeholder="0" min="0">
         <div class="room-preview" id="roomPreview"></div>
-        <button class="btn-success" id="btnCheck" disabled>Подтвердить результат</button>
+
+        <div class="room-status-hint">
+          Введи баланс → выбери статус задания:<br>
+          <em>даже если по расчёту вышло «в минус», ты сам решаешь — выполнил или нет</em>
+        </div>
+
+        <div class="room-action-buttons">
+          <button class="btn-win" id="btnWin" disabled>
+            <span class="btn-win-icon">✓</span>
+            <span>ВЫПОЛНЕНО</span>
+          </button>
+          <button class="btn-fail" id="btnFail" disabled>
+            <span class="btn-fail-icon">✕</span>
+            <span>ПРОВАЛЕНО</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -486,37 +419,36 @@
       <div class="modal-title">КАЗИНО НОЛЬ</div>
       <div class="rules-intro">
         Интерактивный квест для стримера онлайн-казино.<br>
-        Ты — игрок. Маэстро — проводник. Ты проходишь двадцать комнат, собираешь код от двери и решаешь, что делать в финале.
+        Ты — игрок. Маэстро — проводник. Двадцать комнат. Один выход.
       </div>
 
       <div class="rules-sections">
         <div class="rules-section">
           <h3>ЦЕЛЬ</h3>
-          <p>Пройти <strong>20 комнат</strong>, собрать <strong>4 цифры кода</strong> и открыть запечатанную дверь на выход. Что за дверью — узнаешь в конце. Дойти до финала — уже победа.</p>
+          <p>Пройти <strong>20 комнат</strong>, собрать <strong>4 цифры кода</strong> и открыть запечатанную дверь на выход.</p>
         </div>
 
         <div class="rules-section">
           <h3>КАК ИГРАТЬ</h3>
-          <p>В каждой комнате — реальное задание в казино: купить бонус, сделать спины, сыграть у стола. Ты выполняешь задание <strong>вживую на стриме</strong>. Когда закончил — вводишь в модалку свой <strong>реальный баланс после сессии</strong>. Система сама считает профит и засчитывает результат.</p>
-          <p class="rules-note">Можно покупать несколько бонусок подряд — просто введи итоговый баланс, когда решишь закончить. Баланс до сессии фиксируется автоматически — это точка отсчёта.</p>
+          <p>В каждой комнате — реальное задание: купить бонус, сделать спины, сыграть у стола. Ты делаешь задание <strong>вживую на стриме</strong>. Когда закончил — вводишь <strong>свой реальный баланс</strong> в модалку.</p>
+          <p>После ввода баланса система считает профит (разницу). Но <strong>успех/провал решаешь ты сам</strong> — нажимаешь «Выполнено» или «Провалено». Потому что в казино бывает всякое: 10 попыток, промежуточные минусы, отыгрыш.</p>
         </div>
 
         <div class="rules-section">
           <h3>ТИПЫ КОМНАТ</h3>
           <ul>
-            <li><span class="rules-tag tag-simple">просто</span> Сыграй. Любой результат засчитывается.</li>
-            <li><span class="rules-tag tag-recover">окупить</span> Профит должен быть ≥ 0 (вернуть потраченное).</li>
-            <li><span class="rules-tag tag-profit">заработать</span> Профит должен быть ≥ указанной суммы сверх.</li>
+            <li><span class="rules-tag tag-simple">просто</span> Сыграй. Любой результат.</li>
+            <li><span class="rules-tag tag-recover">окупить</span> По задумке — вернуть потраченное.</li>
+            <li><span class="rules-tag tag-profit">заработать</span> По задумке — заработать сверх.</li>
           </ul>
         </div>
 
         <div class="rules-section">
           <h3>УВАЖЕНИЕ МАЭСТРО</h3>
-          <p>Шкала 0–100. Растёт за победы и вдумчивые ответы в диалогах. Что даёт:</p>
           <ul>
             <li><strong>50+</strong> — подсказки в комнатах.</li>
-            <li><strong>50+</strong> — повышенные призы зрителям в чат-комнатах.</li>
-            <li>При <strong>80+</strong> и <strong>20−</strong> открываются особые достижения.</li>
+            <li><strong>50+</strong> — повышенные призы зрителям.</li>
+            <li><strong>80+</strong> / <strong>20−</strong> — особые достижения.</li>
           </ul>
         </div>
 
@@ -526,23 +458,13 @@
         </div>
 
         <div class="rules-section">
-          <h3>ПОСЛЕДОВАТЕЛЬНОСТЬ</h3>
-          <p>Комнаты открываются по одной. Пропустить нельзя. Провал не блокирует — просто идёшь дальше с потерянным балансом.</p>
-        </div>
-
-        <div class="rules-section">
           <h3>ФИНАЛ</h3>
-          <p>Перед последней партией ты сделаешь выбор: играть за себя, за Маэстро, или торговаться. От этого зависит <strong>одна из трёх концовок</strong>. Все три — разные. Увидишь, когда дойдёшь.</p>
+          <p>Перед последней партией ты сделаешь выбор: за себя, за Маэстро, или торговаться. От этого зависит <strong>одна из трёх концовок</strong>.</p>
         </div>
 
         <div class="rules-section">
-          <h3>ДИАЛОГИ И ИСТОРИЯ</h3>
-          <p>Маэстро говорит с тобой между комнатами. Отвечай вдумчиво — иногда под диалогом есть кнопка <strong>«Спросить ещё»</strong>, чтобы узнать больше о нём и об этом месте. Это влияет на уважение и на то, каким ты увидишь финал.</p>
-        </div>
-
-        <div class="rules-section">
-          <h3>ДОСТИЖЕНИЯ</h3>
-          <p>За стрики, крупные выигрыши, провалы и открытия кода — тосты с бейджами. Всего их 13. Собери все — если хватит духу.</p>
+          <h3>ДИАЛОГИ</h3>
+          <p>Между комнатами Маэстро говорит с тобой. Иногда под диалогом есть кнопка <strong>«Спросить ещё»</strong> — чтобы узнать больше о нём и об этом месте.</p>
         </div>
       </div>
     </div>
