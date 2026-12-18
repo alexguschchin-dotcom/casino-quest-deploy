@@ -338,19 +338,16 @@
 
       <g class="maestro-body">
 
-        <!-- Ботинки -->
         <path d="M 142 570 Q 140 582 160 584 L 190 584 Q 196 582 195 575 L 192 568 Z" fill="#0a0510"/>
         <path d="M 258 570 Q 260 582 240 584 L 210 584 Q 204 582 205 575 L 208 568 Z" fill="#0a0510"/>
         <path d="M 150 575 Q 165 578 185 578" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
         <path d="M 215 578 Q 235 578 250 575" stroke="#3a2a4a" stroke-width="1" fill="none" opacity="0.6"/>
 
-        <!-- Брюки -->
         <path d="M 158 475 L 192 475 L 192 570 L 158 570 Z" fill="#1a0a2e"/>
         <path d="M 208 475 L 242 475 L 242 570 L 208 570 Z" fill="#1a0a2e"/>
         <path d="M 175 480 L 175 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
         <path d="M 225 480 L 225 565" stroke="#3a2060" stroke-width="1" opacity="0.7"/>
 
-        <!-- Левая рука (с тростью) -->
         <g class="left-arm">
           <path d="M 138 200 Q 105 250 108 358"
                 stroke="#0a0510" stroke-opacity="0.6" stroke-width="1.2"
@@ -369,11 +366,9 @@
           </g>
         </g>
 
-        <!-- Пиджак -->
         <path d="M 132 195 Q 138 188 150 185 Q 200 178 250 185 Q 262 188 268 195 L 272 340 Q 274 400 272 478 L 248 478 L 245 350 L 155 350 L 152 478 L 128 478 Q 126 400 128 340 Z"
               fill="url(#coatGrad)" stroke="#0a0510" stroke-width="1.5" stroke-linejoin="round"/>
 
-        <!-- Рубашка / лацканы / галстук -->
         <path d="M 172 195 Q 200 210 228 195 L 232 260 L 200 380 L 168 260 Z" fill="#f0e5d0"/>
         <path d="M 140 195 L 175 198 L 180 280 L 145 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
         <path d="M 260 195 L 225 198 L 220 280 L 255 285 Z" fill="url(#coatTieGrad)" stroke="#0a0510" stroke-width="1"/>
@@ -383,7 +378,6 @@
         <circle cx="200" cy="400" r="3" fill="url(#goldGrad)"/>
         <circle cx="200" cy="440" r="3" fill="url(#goldGrad)"/>
 
-        <!-- Правая рука -->
         <g class="right-arm">
           <path d="M 262 200 Q 295 250 292 358"
                 stroke="#0a0510" stroke-opacity="0.6" stroke-width="1.2"
@@ -396,23 +390,18 @@
           <circle cx="292" cy="365" r="14" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1"/>
         </g>
 
-        <!-- Шея -->
         <rect x="185" y="150" width="30" height="45" fill="url(#skinGrad)"/>
         <path d="M 185 165 Q 200 175 215 165" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.5"/>
 
-        <!-- Воротник -->
         <path d="M 180 192 L 200 210 L 220 192 L 218 185 L 200 200 L 182 185 Z" fill="#f0e5d0" stroke="#c0b0a0" stroke-width="0.5"/>
 
-        <!-- Голова -->
         <ellipse cx="200" cy="112" rx="36" ry="46" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="1.2"/>
         <path d="M 172 130 Q 200 165 228 130" stroke="#9a6e52" stroke-width="1" fill="none" opacity="0.35"/>
         <path d="M 165 90 Q 200 100 235 90 Q 232 104 200 106 Q 168 104 165 90 Z" fill="#7a5038" opacity="0.35"/>
 
-        <!-- Уши -->
         <ellipse cx="165" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
         <ellipse cx="235" cy="118" rx="6" ry="9" fill="url(#skinGrad)" stroke="#7a5a48" stroke-width="0.8"/>
 
-        <!-- Глаза -->
         <g class="eye-group">
           <ellipse cx="184" cy="115" rx="7" ry="5" fill="#ffffff"/>
           <ellipse cx="216" cy="115" rx="7" ry="5" fill="#ffffff"/>
@@ -424,22 +413,17 @@
           <circle cx="216" cy="114" r="0.9" fill="#ffffff"/>
         </g>
 
-        <!-- Брови -->
         <path d="M 172 104 Q 184 99 196 104" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
         <path d="M 204 104 Q 216 99 228 104" stroke="#2a1a10" stroke-width="2.5" fill="none" stroke-linecap="round"/>
 
-        <!-- Нос -->
         <path d="M 196 122 Q 200 120 204 122 L 202 138 Q 200 140 198 138 Z" fill="#a87c5e" stroke="#8a6a50" stroke-width="0.6"/>
         <circle cx="196" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
         <circle cx="204" cy="138" r="1.5" fill="#7a5a40" opacity="0.5"/>
 
-        <!-- Усы -->
         <path d="M 172 145 Q 186 138 200 142 Q 214 138 228 145 Q 216 152 200 149 Q 184 152 172 145 Z" fill="#2a1a10"/>
 
-        <!-- Улыбка -->
         <path d="M 188 158 Q 200 164 212 158" stroke="#5a3a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
-        <!-- Цилиндр -->
         <g class="maestro-hat">
           <ellipse cx="200" cy="86" rx="56" ry="10" fill="#0a0510"/>
           <ellipse cx="200" cy="84" rx="56" ry="10" fill="url(#hatGrad)" stroke="url(#goldGrad)" stroke-width="1.5"/>
@@ -451,7 +435,6 @@
 
       </g>
 
-      <!-- Карты -->
       <g class="floating-card card-a">
         <rect x="272" y="345" width="36" height="52" rx="3" fill="#f5c542" stroke="#a3801f" stroke-width="1.2"/>
         <text x="290" y="362" font-family="serif" font-size="14" fill="#0a0510" text-anchor="middle">♠</text>
@@ -463,7 +446,6 @@
         <text x="263" y="402" font-family="serif" font-size="22" fill="#ffe08a" text-anchor="middle" font-weight="bold">K</text>
       </g>
 
-      <!-- Искры -->
       <circle class="spark" cx="200" cy="8" r="2.5" fill="#ffe08a"/>
       <circle class="spark" cx="155" cy="20" r="2" fill="#f5c542"/>
       <circle class="spark" cx="248" cy="18" r="2.2" fill="#ffe08a"/>
@@ -494,7 +476,7 @@
   }
 
   // ══════════════════════════════════════════════
-  // АНИМАЦИЯ МАЭСТРО "ВЫХОД ЗА ПЛИТКОЙ"
+  // АНИМАЦИЯ МАЭСТРО "ВЫХОД ЗА ПЛИТКОЙ" (WAAPI)
   // ══════════════════════════════════════════════
 
   function captureRoomPositions(completedId) {
@@ -539,30 +521,51 @@
     });
   }
 
-  // ✅ ПОЛНОЦЕННЫЙ ВЫХОД: Маэстро идёт к плитке, наклоняется, хватает, возвращается
+  // ✅ ПОЛНОЦЕННЫЙ ВЫХОД: WAAPI-анимация + явные размеры SVG
   function animateMaestroPickup(roomId) {
     return new Promise(resolve => {
       const origWrapper = document.querySelector('.maestro-container .maestro-wrapper');
       const tile = document.querySelector(`.room-tile[data-room-id="${roomId}"]`);
-      if (!origWrapper || !tile) { resolve(); return; }
+
+      if (!origWrapper || !tile) {
+        console.warn('[Maestro] Не нашёл wrapper или плитку', { origWrapper: !!origWrapper, tile: !!tile, roomId });
+        resolve();
+        return;
+      }
 
       const origRect = origWrapper.getBoundingClientRect();
       const tileRect = tile.getBoundingClientRect();
 
-      // Клон Маэстро — fixed поверх всего
+      if (!origRect.width || !tileRect.width) {
+        console.warn('[Maestro] Нулевые размеры', { origRect, tileRect });
+        resolve();
+        return;
+      }
+
       const clone = document.createElement('div');
       clone.className = 'maestro-flyer';
-      clone.innerHTML = origWrapper.innerHTML;
+      clone.style.position = 'fixed';
       clone.style.left = origRect.left + 'px';
       clone.style.top = origRect.top + 'px';
       clone.style.width = origRect.width + 'px';
       clone.style.height = origRect.height + 'px';
-      document.body.appendChild(clone);
+      clone.style.zIndex = '5500';
+      clone.style.pointerEvents = 'none';
 
-      // Оригинал скрываем
+      clone.innerHTML = origWrapper.innerHTML;
+
+      const svg = clone.querySelector('.maestro-svg');
+      if (svg) {
+        svg.style.width = '100%';
+        svg.style.height = '100%';
+        svg.style.maxWidth = '100%';
+        svg.style.maxHeight = '100%';
+        svg.style.display = 'block';
+      }
+
+      document.body.appendChild(clone);
       origWrapper.style.opacity = '0';
 
-      // Куда идти (центр плитки)
       const startX = origRect.left + origRect.width / 2;
       const startY = origRect.top + origRect.height / 2;
       const targetX = tileRect.left + tileRect.width / 2;
@@ -570,17 +573,27 @@
       const tx = targetX - startX;
       const ty = targetY - startY;
 
-      clone.style.setProperty('--tx', tx + 'px');
-      clone.style.setProperty('--ty', ty + 'px');
+      console.log('[Maestro] start pickup', { tx, ty, roomId });
 
-      clone.style.animation = 'maestroWalkPickup 2.4s cubic-bezier(0.4, 0, 0.2, 1)';
+      if (svg) svg.classList.add('aura-pulse');
 
-      const cloneSvg = clone.querySelector('.maestro-svg');
-      if (cloneSvg) cloneSvg.classList.add('aura-pulse');
+      const animation = clone.animate([
+        { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' },
+        { transform: 'translate(0px, 6px) rotate(-2deg) scale(0.98)' },
+        { transform: `translate(${tx * 0.5}px, ${ty * 0.5}px) rotate(-3deg) scale(0.87)` },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.75)` },
+        { transform: `translate(${tx}px, ${ty - 8}px) rotate(12deg) scale(0.72)` },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(0.75)` },
+        { transform: `translate(${tx * 0.5}px, ${ty * 0.5}px) rotate(3deg) scale(0.87)` },
+        { transform: 'translate(0px, 0px) rotate(0deg) scale(1)' }
+      ], {
+        duration: 2400,
+        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+        fill: 'forwards'
+      });
 
       Sound.swoosh();
 
-      // В момент наклона (1080ms от старта — соответствует 45-55% от 2400ms)
       setTimeout(() => {
         tile.style.transition = 'transform 0.45s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.4s ease 0.05s';
         tile.style.transform = 'scale(0.08) rotate(-540deg)';
@@ -588,7 +601,6 @@
         Sound.coin();
       }, 1080);
 
-      // Через 2.5 сек — анимация завершена
       setTimeout(() => {
         clone.remove();
         origWrapper.style.opacity = '';
@@ -597,6 +609,10 @@
         tile.style.opacity = '';
         resolve();
       }, 2500);
+
+      if (animation && animation.finished) {
+        animation.finished.catch(() => {});
+      }
     });
   }
 
@@ -645,7 +661,6 @@
     const idle = MAESTRO_IDLE[act] || MAESTRO_IDLE[1];
     setMaestroSpeech(idle[Math.floor(Math.random() * idle.length)]);
 
-    // Рендер только НЕ-пройденных
     ROOMS.forEach(room => {
       if (STATE.completedRooms.includes(room.id)) return;
 
