@@ -38,29 +38,11 @@
   50% { box-shadow: 0 0 50px var(--accent, rgba(245,197,66,.5)), inset 0 0 40px rgba(245,197,66,.1); }
 }
 
-/* ─── ОРБЫ ─── */
-@keyframes orbFloat1 {
-  0%, 100% { transform: translate(0, 0); }
-  33% { transform: translate(80px, 60px); }
-  66% { transform: translate(-40px, 120px); }
-}
-@keyframes orbFloat2 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-100px, -80px); }
-}
-@keyframes orbFloat3 {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
-  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; }
-}
-@keyframes glitchFlash {
-  0%, 92%, 100% { opacity: 0; }
-  94% { opacity: 0.12; }
-  96% { opacity: 0; }
-  97% { opacity: 0.08; }
-  98% { opacity: 0; }
-}
-
-/* ─── ФЛОАТЕРЫ ─── */
+/* ─── ОРБЫ / ГЛИТЧ / ФЛОАТЕРЫ ─── */
+@keyframes orbFloat1 { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(80px, 60px); } 66% { transform: translate(-40px, 120px); } }
+@keyframes orbFloat2 { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-100px, -80px); } }
+@keyframes orbFloat3 { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; } 50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.5; } }
+@keyframes glitchFlash { 0%, 92%, 100% { opacity: 0; } 94% { opacity: 0.12; } 96% { opacity: 0; } 97% { opacity: 0.08; } 98% { opacity: 0; } }
 @keyframes floaterDrift {
   0% { opacity: 0; transform: translate(0, 100vh) rotate(0deg); }
   10% { opacity: 0.6; }
@@ -68,30 +50,21 @@
   100% { opacity: 0; transform: translate(60px, -100px) rotate(360deg); }
 }
 
-/* ─── АНИМАЦИИ SVG-ФОНА ─── */
+/* ─── АНИМАЦИИ ФОНА ─── */
 @keyframes flameFlicker {
   0%, 100% { opacity: 1; transform: scaleY(1); }
   25% { opacity: 0.85; transform: scaleY(0.9) translateY(1px); }
   50% { opacity: 1; transform: scaleY(1.05) translateY(-1px); }
   75% { opacity: 0.9; transform: scaleY(0.95); }
 }
-.casino-scene .flames ellipse {
-  transform-origin: center bottom;
-  transform-box: fill-box;
-  animation: flameFlicker 1.2s ease-in-out infinite;
-}
+.casino-scene .flames ellipse { transform-origin: center bottom; transform-box: fill-box; animation: flameFlicker 1.2s ease-in-out infinite; }
 .casino-scene .flames ellipse:nth-child(1) { animation-delay: 0s; }
 .casino-scene .flames ellipse:nth-child(2) { animation-delay: 0.3s; }
 .casino-scene .flames ellipse:nth-child(3) { animation-delay: 0.6s; }
 .casino-scene .flames ellipse:nth-child(4) { animation-delay: 0.9s; }
 
-@keyframes starTwinkle {
-  0%, 100% { opacity: 0.9; }
-  50% { opacity: 0.3; }
-}
-.casino-scene .stars circle {
-  animation: starTwinkle 3s ease-in-out infinite;
-}
+@keyframes starTwinkle { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.3; } }
+.casino-scene .stars circle { animation: starTwinkle 3s ease-in-out infinite; }
 .casino-scene .stars circle:nth-child(1) { animation-delay: 0s; }
 .casino-scene .stars circle:nth-child(2) { animation-delay: 0.4s; }
 .casino-scene .stars circle:nth-child(3) { animation-delay: 0.8s; }
@@ -106,52 +79,28 @@
   0%, 100% { transform: translate(0, 0); opacity: 0.5; }
   50% { transform: translate(8px, -12px); opacity: 0.8; }
 }
-.casino-scene .dust circle {
-  animation: dustDrift 6s ease-in-out infinite;
-}
+.casino-scene .dust circle { animation: dustDrift 6s ease-in-out infinite; }
 .casino-scene .dust circle:nth-child(odd) { animation-delay: 1s; }
 .casino-scene .dust circle:nth-child(even) { animation-delay: 3s; }
 
-/* ─── МАЭСТРО ─── */
-@keyframes maestroIdle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-@keyframes eyeGlowPulse {
-  0%, 100% { opacity: 0.85; }
-  50% { opacity: 1; }
-}
-@keyframes auraGlow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.05); }
-}
-@keyframes maestroShadowPulse {
-  0%, 100% { transform: scale(1); opacity: 0.7; }
-  50% { transform: scale(0.9); opacity: 0.45; }
-}
-@keyframes hatTilt {
-  0%, 100% { transform: rotate(-1deg); }
-  50% { transform: rotate(1deg); }
-}
-@keyframes caneTilt {
-  0%, 100% { transform: rotate(-0.5deg); }
-  50% { transform: rotate(0.5deg); }
-}
-@keyframes cardOrbitA {
-  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-  50% { transform: translate(-8px, -16px) rotate(4deg); }
-}
-@keyframes cardOrbitB {
-  0%, 100% { transform: translate(0, 0) rotate(4deg); }
-  50% { transform: translate(8px, -12px) rotate(-4deg); }
-}
+/* ═══════════════════════════════════════════════════════════
+   МАЭСТРО
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes maestroIdle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes eyeGlowPulse { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes auraGlow { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 0.9; transform: scale(1.05); } }
+@keyframes maestroShadowPulse { 0%, 100% { transform: scale(1); opacity: 0.7; } 50% { transform: scale(0.9); opacity: 0.45; } }
+@keyframes hatTilt { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+@keyframes caneTilt { 0%, 100% { transform: rotate(-0.5deg); } 50% { transform: rotate(0.5deg); } }
+@keyframes cardOrbitA { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 50% { transform: translate(-8px, -16px) rotate(4deg); } }
+@keyframes cardOrbitB { 0%, 100% { transform: translate(0, 0) rotate(4deg); } 50% { transform: translate(8px, -12px) rotate(-4deg); } }
 @keyframes sparkRise {
   0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
   20% { opacity: 1; }
   100% { opacity: 0; transform: translate(10px, -80px) scale(0.8); }
 }
 
-/* Пульс реакций */
 @keyframes auraBurst {
   0% { opacity: 0.6; transform: scale(1); }
   30% { opacity: 1; transform: scale(1.3); }
@@ -167,13 +116,37 @@
   70% { opacity: 0.2; transform: scale(0.85); }
   100% { opacity: 0; transform: scale(0.7); }
 }
-@keyframes maestroPickup {
-  0% { transform: translateY(0) rotate(0) scale(1); }
-  20% { transform: translateY(-8px) rotate(-3deg) scale(1.05); }
-  45% { transform: translateY(2px) rotate(4deg) scale(0.94); }
-  70% { transform: translateY(-4px) rotate(-1.5deg) scale(1.02); }
-  100% { transform: translateY(0) rotate(0) scale(1); }
+
+/* ═══════════════════════════════════════════════════════════
+   НОВАЯ АНИМАЦИЯ: РУКА ТЯНЕТСЯ К ПЛИТКЕ (ТЕЛЕКИНЕЗ)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes armReach {
+  0%   { transform: rotate(0deg); }
+  20%  { transform: rotate(45deg); }
+  30%  { transform: rotate(50deg); }
+  70%  { transform: rotate(50deg); }
+  80%  { transform: rotate(45deg); }
+  100% { transform: rotate(0deg); }
 }
+
+.maestro-svg.arm-reach .right-arm {
+  transform-origin: 80% 80%;
+  transform-box: fill-box;
+  animation: armReach 1.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Лёгкая вспышка ауры в момент "притягивания" */
+@keyframes auraPull {
+  0%   { opacity: 0.6; transform: scale(1); }
+  40%  { opacity: 1; transform: scale(1.25); }
+  100% { opacity: 0.6; transform: scale(1); }
+}
+.maestro-svg.arm-reach .aura {
+  animation: auraPull 1.7s ease-in-out;
+}
+
+/* ─── БАЗОВЫЕ АНИМАЦИИ SVG ─── */
 
 .maestro-svg {
   animation: maestroIdle 7s ease-in-out infinite;
@@ -204,9 +177,8 @@
 .maestro-svg.reacting-win .maestro-hat { animation: maestroNod 0.8s ease; }
 .maestro-svg.reacting-lose { opacity: 0.6; transition: opacity 0.8s ease; }
 .maestro-svg.reacting-final { animation: maestroDisappear 2.4s ease forwards; }
-.maestro-svg.reacting-pickup { animation: maestroPickup 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important; }
 
-/* ─── ЧАСТИЦЫ / ВСПЫШКИ ─── */
+/* ─── ЧАСТИЦЫ / ВСПЫШКИ / ЧИСЛА ─── */
 @keyframes goldParticleFall {
   0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translateY(120vh) rotate(720deg) scale(0.5); }
@@ -223,16 +195,9 @@
 }
 .gold-particle.diamond { border-radius: 1px; background: var(--gold-bright); transform: rotate(45deg); }
 
-@keyframes flashRed {
-  0%, 100% { background-color: transparent; }
-  30% { background-color: rgba(255, 59, 59, 0.35); }
-}
+@keyframes flashRed { 0%, 100% { background-color: transparent; } 30% { background-color: rgba(255, 59, 59, 0.35); } }
 .flash-red { animation: flashRed 0.55s ease; }
-
-@keyframes flashGold {
-  0%, 100% { background-color: transparent; }
-  30% { background-color: rgba(245, 197, 66, 0.25); }
-}
+@keyframes flashGold { 0%, 100% { background-color: transparent; } 30% { background-color: rgba(245, 197, 66, 0.25); } }
 .flash-gold { animation: flashGold 0.7s ease; }
 
 @keyframes shake {
@@ -244,7 +209,6 @@
 }
 .shake { animation: shake 0.45s ease; }
 
-/* ─── ЧИСЛА / BUMP / TOAST ─── */
 @keyframes floatUpFade {
   0% { opacity: 0; transform: translateY(0) scale(0.8); }
   20% { opacity: 1; transform: translateY(-20px) scale(1.1); }
@@ -264,9 +228,7 @@
 .floating-number.favor-gain { color: var(--gold-bright); text-shadow: 0 0 15px var(--gold); font-size: 1.3rem; }
 .floating-number.favor-loss { color: #ff7a7a; text-shadow: 0 0 15px var(--red-glow); font-size: 1.3rem; }
 
-@keyframes bump {
-  50% { transform: scale(1.12); color: var(--gold-bright); text-shadow: 0 0 25px var(--gold); }
-}
+@keyframes bump { 50% { transform: scale(1.12); color: var(--gold-bright); text-shadow: 0 0 25px var(--gold); } }
 .balance-value.bump { animation: bump 0.4s ease; }
 .favor-value.bump { animation: bump 0.4s ease; }
 
@@ -310,10 +272,7 @@
   0%, 100% { box-shadow: 0 0 22px rgba(255,216,120,.28), inset 0 0 18px rgba(0,0,0,.45); }
   50% { box-shadow: 0 0 44px rgba(255,216,120,.58), inset 0 0 22px rgba(0,0,0,.55); }
 }
-@keyframes doorLightSweep {
-  0%, 100% { opacity: 0.15; }
-  50% { opacity: 0.35; }
-}
+@keyframes doorLightSweep { 0%, 100% { opacity: 0.15; } 50% { opacity: 0.35; } }
 @keyframes chipPop {
   0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
   60% { opacity: 1; transform: scale(1.18) rotate(4deg); }
