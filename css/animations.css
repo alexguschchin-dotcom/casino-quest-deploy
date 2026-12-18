@@ -68,124 +68,113 @@
   100% { opacity: 0; transform: translate(60px, -100px) rotate(360deg); }
 }
 
-/* ═══════════════════════════════════════════════════════════
-   КАЗИНО-АТМОСФЕРА (светлая тема)
-   ═══════════════════════════════════════════════════════════ */
-
-@keyframes chandelierGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 8px rgba(255,216,120,.45));
-    opacity: .78;
-  }
-  50% {
-    filter: drop-shadow(0 0 22px rgba(255,216,120,.72));
-    opacity: 1;
-  }
+/* ─── АНИМАЦИИ SVG-ФОНА ─── */
+@keyframes flameFlicker {
+  0%, 100% { opacity: 1; transform: scaleY(1); }
+  25% { opacity: 0.85; transform: scaleY(0.9) translateY(1px); }
+  50% { opacity: 1; transform: scaleY(1.05) translateY(-1px); }
+  75% { opacity: 0.9; transform: scaleY(0.95); }
 }
-
-@keyframes neonBreathe {
-  0%, 100% {
-    opacity: .16;
-    text-shadow:
-      0 0 14px rgba(255,216,120,.16),
-      0 0 38px rgba(245,197,66,.12);
-  }
-  50% {
-    opacity: .28;
-    text-shadow:
-      0 0 20px rgba(255,216,120,.32),
-      0 0 58px rgba(245,197,66,.24);
-  }
+.casino-scene .flames ellipse {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: flameFlicker 1.2s ease-in-out infinite;
 }
+.casino-scene .flames ellipse:nth-child(1) { animation-delay: 0s; }
+.casino-scene .flames ellipse:nth-child(2) { animation-delay: 0.3s; }
+.casino-scene .flames ellipse:nth-child(3) { animation-delay: 0.6s; }
+.casino-scene .flames ellipse:nth-child(4) { animation-delay: 0.9s; }
 
-@keyframes archShimmer {
-  0%, 100% { box-shadow: inset 0 0 35px rgba(255,216,120,.08), 0 0 35px rgba(176,108,255,.08); }
-  50%      { box-shadow: inset 0 0 55px rgba(255,216,120,.18), 0 0 55px rgba(176,108,255,.18); }
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.9; }
+  50% { opacity: 0.3; }
 }
-
-@keyframes carpetPulse {
-  0%, 100% { opacity: 0.85; }
-  50%      { opacity: 1; }
+.casino-scene .stars circle {
+  animation: starTwinkle 3s ease-in-out infinite;
 }
+.casino-scene .stars circle:nth-child(1) { animation-delay: 0s; }
+.casino-scene .stars circle:nth-child(2) { animation-delay: 0.4s; }
+.casino-scene .stars circle:nth-child(3) { animation-delay: 0.8s; }
+.casino-scene .stars circle:nth-child(4) { animation-delay: 1.2s; }
+.casino-scene .stars circle:nth-child(5) { animation-delay: 1.6s; }
+.casino-scene .stars circle:nth-child(6) { animation-delay: 2.0s; }
+.casino-scene .stars circle:nth-child(7) { animation-delay: 2.4s; }
+.casino-scene .stars circle:nth-child(8) { animation-delay: 2.8s; }
+.casino-scene .stars circle:nth-child(9) { animation-delay: 3.2s; }
 
-/* ═══════════════════════════════════════════════════════════
-   МАЭСТРО
-   ═══════════════════════════════════════════════════════════ */
+@keyframes dustDrift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(8px, -12px); opacity: 0.8; }
+}
+.casino-scene .dust circle {
+  animation: dustDrift 6s ease-in-out infinite;
+}
+.casino-scene .dust circle:nth-child(odd) { animation-delay: 1s; }
+.casino-scene .dust circle:nth-child(even) { animation-delay: 3s; }
 
+/* ─── МАЭСТРО ─── */
 @keyframes maestroIdle {
   0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
+  50% { transform: translateY(-8px); }
 }
-
 @keyframes eyeGlowPulse {
   0%, 100% { opacity: 0.85; }
-  50%      { opacity: 1; }
+  50% { opacity: 1; }
 }
-
 @keyframes auraGlow {
   0%, 100% { opacity: 0.6; transform: scale(1); }
-  50%      { opacity: 0.9; transform: scale(1.05); }
+  50% { opacity: 0.9; transform: scale(1.05); }
 }
-
 @keyframes maestroShadowPulse {
   0%, 100% { transform: scale(1); opacity: 0.7; }
-  50%      { transform: scale(0.9); opacity: 0.45; }
+  50% { transform: scale(0.9); opacity: 0.45; }
 }
-
 @keyframes hatTilt {
   0%, 100% { transform: rotate(-1deg); }
-  50%      { transform: rotate(1deg); }
+  50% { transform: rotate(1deg); }
 }
-
 @keyframes caneTilt {
   0%, 100% { transform: rotate(-0.5deg); }
-  50%      { transform: rotate(0.5deg); }
+  50% { transform: rotate(0.5deg); }
 }
-
 @keyframes cardOrbitA {
   0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-  50%      { transform: translate(-8px, -16px) rotate(4deg); }
+  50% { transform: translate(-8px, -16px) rotate(4deg); }
 }
-
 @keyframes cardOrbitB {
   0%, 100% { transform: translate(0, 0) rotate(4deg); }
-  50%      { transform: translate(8px, -12px) rotate(-4deg); }
+  50% { transform: translate(8px, -12px) rotate(-4deg); }
 }
-
 @keyframes sparkRise {
-  0%   { opacity: 0; transform: translate(0, 0) scale(0.5); }
-  20%  { opacity: 1; }
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  20% { opacity: 1; }
   100% { opacity: 0; transform: translate(10px, -80px) scale(0.8); }
 }
 
-/* Путешествие Маэстро по акту (короткий «шаг») */
-@keyframes maestroStep {
-  0%   { transform: translateX(var(--maestro-x, 0px)) translateY(0) rotate(0); }
-  30%  { transform: translateX(calc(var(--maestro-x, 0px) - 4px)) translateY(-6px) rotate(-1.5deg); }
-  60%  { transform: translateX(calc(var(--maestro-x, 0px) + 4px)) translateY(0) rotate(1.5deg); }
-  100% { transform: translateX(var(--maestro-x, 0px)) translateY(0) rotate(0); }
-}
-
-/* Реакции Маэстро */
+/* Пульс реакций */
 @keyframes auraBurst {
-  0%   { opacity: 0.6; transform: scale(1); }
-  30%  { opacity: 1; transform: scale(1.3); }
+  0% { opacity: 0.6; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.3); }
   100% { opacity: 0.6; transform: scale(1); }
 }
-
 @keyframes maestroNod {
   0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(2deg) translateY(3px); }
-  70%      { transform: rotate(-1deg); }
+  35% { transform: rotate(2deg) translateY(3px); }
+  70% { transform: rotate(-1deg); }
 }
-
 @keyframes maestroDisappear {
-  0%   { opacity: 1; transform: scale(1); }
-  70%  { opacity: 0.2; transform: scale(0.85); }
+  0% { opacity: 1; transform: scale(1); }
+  70% { opacity: 0.2; transform: scale(0.85); }
   100% { opacity: 0; transform: scale(0.7); }
 }
+@keyframes maestroPickup {
+  0% { transform: translateY(0) rotate(0) scale(1); }
+  20% { transform: translateY(-8px) rotate(-3deg) scale(1.05); }
+  45% { transform: translateY(2px) rotate(4deg) scale(0.94); }
+  70% { transform: translateY(-4px) rotate(-1.5deg) scale(1.02); }
+  100% { transform: translateY(0) rotate(0) scale(1); }
+}
 
-/* SVG (без filter на корне — фикс прозрачности) */
 .maestro-svg {
   animation: maestroIdle 7s ease-in-out infinite;
   width: 100%;
@@ -195,113 +184,29 @@
   shape-rendering: geometricPrecision;
 }
 
-.maestro-svg .eye-group {
-  animation: eyeGlowPulse 3s ease-in-out infinite;
-}
-
-.maestro-svg .aura {
-  animation: auraGlow 7s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.maestro-svg .maestro-shadow {
-  animation: maestroShadowPulse 7s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-
-.maestro-svg .maestro-hat {
-  animation: hatTilt 9s ease-in-out infinite;
-  transform-origin: center bottom;
-  transform-box: fill-box;
-}
-
-.maestro-svg .cane {
-  animation: caneTilt 6s ease-in-out infinite;
-  transform-origin: top center;
-  transform-box: fill-box;
-}
-
-.maestro-svg .floating-card {
-  transform-origin: center;
-  transform-box: fill-box;
-}
+.maestro-svg .eye-group { animation: eyeGlowPulse 3s ease-in-out infinite; }
+.maestro-svg .aura { animation: auraGlow 7s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.maestro-svg .maestro-shadow { animation: maestroShadowPulse 7s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.maestro-svg .maestro-hat { animation: hatTilt 9s ease-in-out infinite; transform-origin: center bottom; transform-box: fill-box; }
+.maestro-svg .cane { animation: caneTilt 6s ease-in-out infinite; transform-origin: top center; transform-box: fill-box; }
+.maestro-svg .floating-card { transform-origin: center; transform-box: fill-box; }
 .maestro-svg .card-a { animation: cardOrbitA 8s ease-in-out infinite; }
 .maestro-svg .card-b { animation: cardOrbitB 9s ease-in-out infinite; }
-
-.maestro-svg .spark {
-  animation: sparkRise 4s ease-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
+.maestro-svg .spark { animation: sparkRise 4s ease-out infinite; transform-origin: center; transform-box: fill-box; }
 .maestro-svg .spark:nth-child(1) { animation-delay: 0s; }
 .maestro-svg .spark:nth-child(2) { animation-delay: 0.8s; }
 .maestro-svg .spark:nth-child(3) { animation-delay: 1.6s; }
 .maestro-svg .spark:nth-child(4) { animation-delay: 2.4s; }
 .maestro-svg .spark:nth-child(5) { animation-delay: 3.2s; }
 
-.maestro-svg.reacting-win .aura {
-  animation: auraBurst 1.5s ease-out;
-}
-.maestro-svg.reacting-win .eye-group {
-  animation: eyeGlowPulse 0.5s ease-in-out 3;
-}
-.maestro-svg.reacting-win .maestro-hat {
-  animation: maestroNod 0.8s ease;
-}
-.maestro-svg.reacting-lose {
-  opacity: 0.6;
-  transition: opacity 0.8s ease;
-}
-.maestro-svg.reacting-final {
-  animation: maestroDisappear 2.4s ease forwards;
-}
+.maestro-svg.reacting-win .aura { animation: auraBurst 1.5s ease-out; }
+.maestro-svg.reacting-win .eye-group { animation: eyeGlowPulse 0.5s ease-in-out 3; }
+.maestro-svg.reacting-win .maestro-hat { animation: maestroNod 0.8s ease; }
+.maestro-svg.reacting-lose { opacity: 0.6; transition: opacity 0.8s ease; }
+.maestro-svg.reacting-final { animation: maestroDisappear 2.4s ease forwards; }
+.maestro-svg.reacting-pickup { animation: maestroPickup 1.2s cubic-bezier(0.4, 0, 0.2, 1) !important; }
 
-/* Шаг Маэстро при смене акта */
-body.maestro-stepping .maestro-wrapper {
-  animation: maestroStep 1.1s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   ФИНАЛЬНАЯ ДВЕРЬ
-   ═══════════════════════════════════════════════════════════ */
-
-@keyframes doorLockGlow {
-  0%, 100% {
-    box-shadow:
-      0 0 22px rgba(255,216,120,.28),
-      inset 0 0 18px rgba(0,0,0,.45);
-  }
-  50% {
-    box-shadow:
-      0 0 44px rgba(255,216,120,.58),
-      inset 0 0 22px rgba(0,0,0,.55);
-  }
-}
-
-@keyframes doorLightSweep {
-  0%, 100% { opacity: 0.15; }
-  50%      { opacity: 0.35; }
-}
-
-@keyframes doorBurst {
-  0%   { opacity: 0; transform: scale(0.7); }
-  50%  { opacity: 1; transform: scale(1.2); }
-  100% { opacity: 0; transform: scale(1.8); }
-}
-
-.final-door .door-lock {
-  animation: doorLockGlow 3.2s ease-in-out infinite;
-}
-.final-door .door-light {
-  animation: doorLightSweep 4s ease-in-out infinite;
-}
-
-/* ═══════════════════════════════════════════════════════════
-   ЧАСТИЦЫ / ВСПЫШКИ / ЧИСЛА
-   ═══════════════════════════════════════════════════════════ */
-
+/* ─── ЧАСТИЦЫ / ВСПЫШКИ ─── */
 @keyframes goldParticleFall {
   0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
   100% { opacity: 0; transform: translateY(120vh) rotate(720deg) scale(0.5); }
@@ -339,6 +244,7 @@ body.maestro-stepping .maestro-wrapper {
 }
 .shake { animation: shake 0.45s ease; }
 
+/* ─── ЧИСЛА / BUMP / TOAST ─── */
 @keyframes floatUpFade {
   0% { opacity: 0; transform: translateY(0) scale(0.8); }
   20% { opacity: 1; transform: translateY(-20px) scale(1.1); }
@@ -398,49 +304,21 @@ body.maestro-stepping .maestro-wrapper {
   color: var(--text);
   font-style: italic;
 }
-/* ═══════════════════════════════════════════════════════════
-   ЗАХВАТ ПЛИТКИ МАЭСТРО (новая анимация)
-   ═══════════════════════════════════════════════════════════ */
 
+/* ─── ДВЕРЬ / ДОСТИЖЕНИЯ / CHIP ─── */
+@keyframes doorLockGlow {
+  0%, 100% { box-shadow: 0 0 22px rgba(255,216,120,.28), inset 0 0 18px rgba(0,0,0,.45); }
+  50% { box-shadow: 0 0 44px rgba(255,216,120,.58), inset 0 0 22px rgba(0,0,0,.55); }
+}
+@keyframes doorLightSweep {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.35; }
+}
 @keyframes chipPop {
-  0%   { opacity: 0; transform: scale(0.3) rotate(-15deg); }
-  60%  { opacity: 1; transform: scale(1.18) rotate(4deg); }
+  0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
+  60% { opacity: 1; transform: scale(1.18) rotate(4deg); }
   100% { opacity: 1; transform: scale(1) rotate(0); }
 }
 
-@keyframes maestroPickup {
-  0%   { transform: translateY(0) rotate(0) scale(1); }
-  15%  { transform: translateY(-10px) rotate(-2.5deg) scale(1.03); }
-  35%  { transform: translateY(-4px) rotate(3.5deg) scale(0.96); }
-  55%  { transform: translateY(-7px) rotate(-1.5deg) scale(1.02); }
-  75%  { transform: translateY(-3px) rotate(2deg) scale(0.98); }
-  100% { transform: translateY(0) rotate(0) scale(1); }
-}
-
-.maestro-svg.reacting-pickup {
-  animation: maestroPickup 1.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-/* Пульс плитки перед "улетанием" */
-@keyframes tileAboutToFly {
-  0%   { transform: scale(1) rotate(0); }
-  30%  { transform: scale(1.08) rotate(-2deg); box-shadow: 0 0 40px var(--accent); }
-  60%  { transform: scale(0.95) rotate(2deg); }
-  100% { transform: scale(1) rotate(0); }
-}
-
-.room-tile.about-to-fly {
-  animation: tileAboutToFly 0.5s ease;
-  z-index: 50;
-}
-
-/* Сдвиг при "засасывании" (для соседних плиток) */
-@keyframes tileNudge {
-  0%   { transform: translate(0, 0); }
-  40%  { transform: translate(-4px, -4px); }
-  100% { transform: translate(0, 0); }
-}
-
-.room-tile.nudging {
-  animation: tileNudge 0.45s ease;
-}
+.final-door .door-lock { animation: doorLockGlow 3.2s ease-in-out infinite; }
+.final-door .door-light { animation: doorLightSweep 4s ease-in-out infinite; }
